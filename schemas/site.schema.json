@@ -1,0 +1,393 @@
+{
+  "title": "Site Configuration",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 80
+    },
+    "shortName": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 24
+    },
+    "tagline": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 180
+    },
+    "description": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 280
+    },
+    "url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "language": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 10
+    },
+    "locale": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 15
+    },
+    "timezone": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 60
+    },
+    "identity": {
+      "type": "object",
+      "properties": {
+        "logo": {
+          "type": "string",
+          "format": "starts_with",
+          "pattern": "^\\/.*"
+        },
+        "favicon": {
+          "type": "string",
+          "format": "starts_with",
+          "pattern": "^\\/.*"
+        },
+        "socialImage": {
+          "type": "string",
+          "format": "starts_with",
+          "pattern": "^\\/.*"
+        }
+      },
+      "required": [
+        "logo",
+        "favicon",
+        "socialImage"
+      ],
+      "additionalProperties": false
+    },
+    "navigation": {
+      "minItems": 1,
+      "maxItems": 8,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "href": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "label",
+          "href"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "footer": {
+      "type": "object",
+      "properties": {
+        "secondaryLinks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40
+              },
+              "href": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "label",
+              "href"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "externalLinks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40
+              },
+              "href": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "label",
+              "href"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "secondaryLinks",
+        "externalLinks"
+      ],
+      "additionalProperties": false
+    },
+    "posts": {
+      "type": "object",
+      "properties": {
+        "pageSize": {
+          "type": "integer",
+          "minimum": 4,
+          "maximum": 48
+        },
+        "homeRecentLimit": {
+          "type": "integer",
+          "minimum": 3,
+          "maximum": 24
+        },
+        "relatedLimit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        }
+      },
+      "required": [
+        "pageSize",
+        "homeRecentLimit",
+        "relatedLimit"
+      ],
+      "additionalProperties": false
+    },
+    "features": {
+      "type": "object",
+      "properties": {
+        "search": {
+          "type": "boolean"
+        },
+        "darkMode": {
+          "type": "boolean"
+        },
+        "readingTime": {
+          "type": "boolean"
+        },
+        "tableOfContents": {
+          "type": "boolean"
+        },
+        "relatedPosts": {
+          "type": "boolean"
+        },
+        "rss": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "search",
+        "darkMode",
+        "readingTime",
+        "tableOfContents",
+        "relatedPosts",
+        "rss"
+      ],
+      "additionalProperties": false
+    },
+    "integrations": {
+      "type": "object",
+      "properties": {
+        "analytics": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "cloudflareWebAnalyticsToken": {
+              "default": null,
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "googleSearchConsoleVerification": {
+              "default": null,
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "enabled",
+            "cloudflareWebAnalyticsToken",
+            "googleSearchConsoleVerification"
+          ],
+          "additionalProperties": false
+        },
+        "advertising": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "provider": {
+              "type": "string",
+              "minLength": 1
+            },
+            "clientId": {
+              "default": null,
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "adsTxt": {
+              "default": null,
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "slots": {
+              "type": "object",
+              "properties": {
+                "inFeed": {
+                  "type": "object",
+                  "properties": {
+                    "enabled": {
+                      "default": false,
+                      "type": "boolean"
+                    },
+                    "slotId": {
+                      "default": null,
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "enabled",
+                    "slotId"
+                  ],
+                  "additionalProperties": false
+                },
+                "articleInline": {
+                  "type": "object",
+                  "properties": {
+                    "enabled": {
+                      "default": false,
+                      "type": "boolean"
+                    },
+                    "slotId": {
+                      "default": null,
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "enabled",
+                    "slotId"
+                  ],
+                  "additionalProperties": false
+                },
+                "articleEnd": {
+                  "type": "object",
+                  "properties": {
+                    "enabled": {
+                      "default": false,
+                      "type": "boolean"
+                    },
+                    "slotId": {
+                      "default": null,
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "enabled",
+                    "slotId"
+                  ],
+                  "additionalProperties": false
+                },
+                "sidebar": {
+                  "type": "object",
+                  "properties": {
+                    "enabled": {
+                      "default": false,
+                      "type": "boolean"
+                    },
+                    "slotId": {
+                      "default": null,
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "enabled",
+                    "slotId"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "inFeed",
+                "articleInline",
+                "articleEnd",
+                "sidebar"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "enabled",
+            "provider",
+            "clientId",
+            "adsTxt",
+            "slots"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "analytics",
+        "advertising"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "name",
+    "shortName",
+    "tagline",
+    "description",
+    "url",
+    "language",
+    "locale",
+    "timezone",
+    "identity",
+    "navigation",
+    "footer",
+    "posts",
+    "features",
+    "integrations"
+  ],
+  "additionalProperties": false
+}

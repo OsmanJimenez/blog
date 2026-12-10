@@ -1,0 +1,66 @@
+{
+  "$schema": "../schemas/site.schema.json",
+  "name": "Osman Jimenez Blog",
+  "shortName": "OJ Blog",
+  "tagline": "Ingeniería de software, inteligencia artificial y sistemas en producción.",
+  "description": "Portal editorial sobre arquitectura de software, ingeniería web, inteligencia artificial, infraestructura y herramientas digitales.",
+  "url": "https://blog.osmanjimenez.dev",
+  "language": "es",
+  "locale": "es-CO",
+  "timezone": "America/Bogota",
+  "identity": {
+    "logo": "/identity/logo.svg",
+    "favicon": "/identity/favicon.svg",
+    "socialImage": "/identity/social.svg"
+  },
+  "navigation": [
+    { "label": "Inicio", "href": "/" },
+    { "label": "Artículos", "href": "/posts/" },
+    { "label": "Categorías", "href": "/categories/" },
+    { "label": "Acerca de", "href": "/about/" }
+  ],
+  "footer": {
+    "secondaryLinks": [
+      { "label": "Acerca de", "href": "/about/" },
+      { "label": "Política editorial", "href": "/editorial-policy/" },
+      { "label": "Privacidad", "href": "/privacy/" },
+      { "label": "RSS", "href": "/rss.xml" }
+    ],
+    "externalLinks": [
+      { "label": "Portafolio", "href": "https://osmanjimenez.dev" },
+      { "label": "GitHub", "href": "https://github.com/OsmanJimenez" }
+    ]
+  },
+  "posts": {
+    "pageSize": 12,
+    "homeRecentLimit": 6,
+    "relatedLimit": 4
+  },
+  "features": {
+    "search": true,
+    "darkMode": true,
+    "readingTime": true,
+    "tableOfContents": true,
+    "relatedPosts": true,
+    "rss": true
+  },
+  "integrations": {
+    "analytics": {
+      "enabled": false,
+      "cloudflareWebAnalyticsToken": null,
+      "googleSearchConsoleVerification": null
+    },
+    "advertising": {
+      "enabled": false,
+      "provider": "adsense",
+      "clientId": null,
+      "adsTxt": null,
+      "slots": {
+        "inFeed": { "enabled": false, "slotId": null },
+        "articleInline": { "enabled": false, "slotId": null },
+        "articleEnd": { "enabled": false, "slotId": null },
+        "sidebar": { "enabled": false, "slotId": null }
+      }
+    }
+  }
+}

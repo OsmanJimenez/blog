@@ -1,0 +1,20 @@
+---
+import { cn } from "@ui/utilities/cn";
+
+export interface Props {
+  class?: string;
+  orientation?: "horizontal" | "vertical";
+}
+
+const { class: className, orientation = "horizontal" } = Astro.props;
+---
+
+<div
+  role="separator"
+  aria-orientation={orientation}
+  class={cn(
+    "bg-border shrink-0",
+    orientation === "horizontal" ? "h-px w-full" : "w-px self-stretch",
+    className
+  )}
+/>

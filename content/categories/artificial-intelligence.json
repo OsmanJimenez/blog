@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/category.schema.json",
+  "id": "artificial-intelligence",
+  "slug": "inteligencia-artificial",
+  "name": "Inteligencia Artificial",
+  "description": "Flujos asistidos por agentes, automatización editorial y modelos aplicados a ingeniería.",
+  "icon": "cpu",
+  "color": "#7C3AED",
+  "order": 2
+}

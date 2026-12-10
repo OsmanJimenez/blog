@@ -1,0 +1,29 @@
+---
+import { editorialService } from "@infrastructure/composition";
+import BaseLayout from "@presentation/layouts/BaseLayout.astro";
+import PostsCatalogView from "@presentation/features/posts/PostsCatalogView.astro";
+
+const site = editorialService.getSiteConfig();
+const [allPosts, categories, tags] = await Promise.all([
+  editorialService.getPublicPosts(),
+  editorialService.getCategoriesWithCounts(false),
+  editorialService.getTagsWithCounts(false),
+]);
+
+const page = editorialService.paginate(allPosts, 1);
+---
+
+<BaseLayout
+  title="Artículos"
+  description="Archivo completo de artículos, guías técnicas y análisis publicados en el portal."
+>
+  <PostsCatalogView
+    site={site}
+    posts={page.items}
+    categories={categories}
+    tags={tags}
+    currentPage={page.currentPage}
+    totalPages={page.totalPages}
+    totalItems={page.totalItems}
+  />
+</BaseLayout>

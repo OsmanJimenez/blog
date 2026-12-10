@@ -1,0 +1,93 @@
+---
+import { ChevronLeft, ChevronRight } from "@lucide/astro";
+import { cn } from "@ui/utilities/cn";
+
+export interface Props {
+  currentPage: number;
+  totalPages: number;
+  getPageHref: (page: number) => string;
+  class?: string;
+}
+
+const { currentPage, totalPages, getPageHref, class: className } = Astro.props;
+
+if (totalPages <= 1) return;
+
+const pages: Array<number | "ellipsis"> = [];
+for (let i = 1; i <= totalPages; i++) {
+  if (i === 1 || i === totalPages || Math.abs(i - currentPage) <= 1) {
+    pages.push(i);
+  } else if (pages[pages.length - 1] !== "ellipsis") {
+    pages.push("ellipsis");
+  }
+}
+---
+
+<nav aria-label="Paginación" class={cn("flex items-center justify-center gap-1.5", className)}>
+  {
+    currentPage > 1 ? (
+      <a
+        href={getPageHref(currentPage - 1)}
+        rel="prev"
+        class="inline-flex h-9 items-center gap-1 rounded-[var(--radius-base)] border border-border bg-surface px-3 text-sm font-medium text-foreground hover:bg-surface-subtle transition-colors"
+      >
+        <ChevronLeft class="h-4 w-4" aria-hidden="true" />
+        <span class="hidden sm:inline">Anterior</span>
+      </a>
+    ) : (
+      <span
+        aria-disabled="true"
+        class="inline-flex h-9 items-center gap-1 rounded-[var(--radius-base)] border border-border/60 px-3 text-sm text-muted opacity-50 cursor-not-allowed"
+      >
+        <ChevronLeft class="h-4 w-4" aria-hidden="true" />
+        <span class="hidden sm:inline">Anterior</span>
+      </span>
+    )
+  }
+
+  <ul class="flex items-center gap-1">
+    {
+      pages.map((entry) =>
+        entry === "ellipsis" ? (
+          <li class="px-2 text-sm text-muted" aria-hidden="true">…</li>
+        ) : (
+          <li>
+            <a
+              href={getPageHref(entry)}
+              aria-current={entry === currentPage ? "page" : undefined}
+              class={cn(
+                "inline-flex h-9 min-w-9 items-center justify-center rounded-[var(--radius-base)] px-2.5 text-sm font-medium transition-colors",
+                entry === currentPage
+                  ? "bg-primary text-primary-foreground"
+                  : "border border-border bg-surface text-foreground hover:bg-surface-subtle"
+              )}
+            >
+              {entry}
+            </a>
+          </li>
+        )
+      )
+    }
+  </ul>
+
+  {
+    currentPage < totalPages ? (
+      <a
+        href={getPageHref(currentPage + 1)}
+        rel="next"
+        class="inline-flex h-9 items-center gap-1 rounded-[var(--radius-base)] border border-border bg-surface px-3 text-sm font-medium text-foreground hover:bg-surface-subtle transition-colors"
+      >
+        <span class="hidden sm:inline">Siguiente</span>
+        <ChevronRight class="h-4 w-4" aria-hidden="true" />
+      </a>
+    ) : (
+      <span
+        aria-disabled="true"
+        class="inline-flex h-9 items-center gap-1 rounded-[var(--radius-base)] border border-border/60 px-3 text-sm text-muted opacity-50 cursor-not-allowed"
+      >
+        <span class="hidden sm:inline">Siguiente</span>
+        <ChevronRight class="h-4 w-4" aria-hidden="true" />
+      </span>
+    )
+  }
+</nav>

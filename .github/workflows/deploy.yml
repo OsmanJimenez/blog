@@ -1,0 +1,87 @@
+name: Deploy Production (Cloudflare Pages)
+
+on:
+  push:
+    branches:
+      - main
+  schedule:
+    # Daily at 11:00 UTC (06:00 America/Bogota) to publish scheduled posts automatically
+    - cron: "0 11 * * *"
+  workflow_dispatch:
+    inputs:
+      force_deploy:
+        description: "Force build and deploy even if public state hash is unchanged"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  deployments: write
+
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build & Deploy Static Site
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: ".nvmrc"
+          cache: "pnpm"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Compute public state fingerprint
+        id: state
+        run: |
+          CURRENT_HASH=$(pnpm exec tsx scripts/compute-public-hash.ts)
+          PREV_HASH="${{ vars.LAST_DEPLOYED_PUBLIC_HASH }}"
+          echo "current_hash=$CURRENT_HASH" >> "$GITHUB_OUTPUT"
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$CURRENT_HASH" = "$PREV_HASH" ] && [ "${{ inputs.force_deploy }}" != "true" ]; then
+            echo "should_deploy=false" >> "$GITHUB_OUTPUT"
+            echo "No public content or configuration changes detected. Skipping deployment."
+          else
+            echo "should_deploy=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Validate content & build
+        if: steps.state.outputs.should_deploy == 'true'
+        env:
+          BUILD_REFERENCE_DATE: ${{ github.event.head_commit.timestamp }}
+        run: |
+          pnpm run content:validate
+          pnpm run check
+          pnpm run test
+          pnpm run build
+
+      - name: Verify production output integrity
+        if: steps.state.outputs.should_deploy == 'true'
+        run: |
+          test -f dist/index.html
+          test -f dist/404.html
+          test -f dist/rss.xml
+          test -f dist/robots.txt
+          test -f dist/sitemap-index.xml
+          test -f dist/pagefind/pagefind.js
+          test ! -d dist/playground
+
+      - name: Deploy static output to Cloudflare Pages
+        if: steps.state.outputs.should_deploy == 'true' && env.CF_TOKEN != ''
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=${{ vars.CLOUDFLARE_PAGES_PROJECT || 'blog-osmanjimenez-dev' }} --branch=main

@@ -1,0 +1,32 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@ui/utilities/cn";
+
+export interface Props extends HTMLAttributes<"input"> {
+  id: string;
+  label?: string;
+}
+
+const { id, label, class: className, ...rest } = Astro.props;
+---
+
+<div class="w-full">
+  {
+    label && (
+      <label for={id} class="mb-1.5 block text-xs font-medium text-muted">
+        {label}
+      </label>
+    )
+  }
+  <input
+    id={id}
+    class={cn(
+      "h-10 w-full rounded-[var(--radius-base)] border border-border bg-surface px-3.5 text-sm text-foreground",
+      "placeholder:text-muted/80 transition-colors",
+      "hover:border-foreground/30 focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-primary",
+      "disabled:cursor-not-allowed disabled:opacity-50",
+      className
+    )}
+    {...rest}
+  />
+</div>

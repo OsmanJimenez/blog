@@ -1,0 +1,60 @@
+---
+import { routes } from "@domain/urls";
+import { editorialService } from "@infrastructure/composition";
+import BaseLayout from "@presentation/layouts/BaseLayout.astro";
+import { buildBreadcrumbJsonLd } from "@presentation/seo/json-ld";
+import Container from "@ui/components/Container.astro";
+import Breadcrumbs from "@ui/components/Breadcrumbs.astro";
+import SectionHeader from "@ui/components/SectionHeader.astro";
+import PostCard from "@presentation/features/posts/PostCard.astro";
+
+export async function getStaticPaths() {
+  const tags = await editorialService.getTagsWithCounts(false);
+  return tags.map(({ tag }) => ({
+    params: { slug: tag.slug },
+  }));
+}
+
+const { slug } = Astro.params;
+const site = editorialService.getSiteConfig();
+const tag = slug ? await editorialService.getTagBySlug(slug) : null;
+
+if (!tag) {
+  return Astro.redirect("/404.html");
+}
+
+const posts = await editorialService.getPostsByTag(tag.slug);
+// Indexing policy: avoid indexing thin tag pages with fewer than 2 articles
+const shouldNoindex = posts.length < 2;
+
+const breadcrumbItems = [
+  { label: "Inicio", href: routes.home() },
+  { label: "Artículos", href: routes.posts() },
+  { label: `#${tag.name}` },
+];
+---
+
+<BaseLayout
+  title={`Etiqueta: ${tag.name}`}
+  description={tag.description}
+  noindex={shouldNoindex}
+  jsonLd={buildBreadcrumbJsonLd(
+    site,
+    breadcrumbItems.map((b) => ({ name: b.label, href: b.href }))
+  )}
+>
+  <Container class="py-8 sm:py-12 space-y-8">
+    <Breadcrumbs items={breadcrumbItems} />
+
+    <SectionHeader
+      headingLevel="h1"
+      eyebrow={`Etiqueta · ${posts.length} ${posts.length === 1 ? "publicación" : "publicaciones"}`}
+      title={`#${tag.name}`}
+      description={tag.description}
+    />
+
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {posts.map((post) => <PostCard post={post} site={site} />)}
+    </div>
+  </Container>
+</BaseLayout>

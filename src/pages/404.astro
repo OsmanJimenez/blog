@@ -1,0 +1,28 @@
+---
+import { routes } from "@domain/urls";
+import BaseLayout from "@presentation/layouts/BaseLayout.astro";
+import Container from "@ui/components/Container.astro";
+import Button from "@ui/components/Button.astro";
+---
+
+<BaseLayout
+  title="Página no encontrada"
+  description="El recurso solicitado no existe o fue movido."
+  noindex
+  nofollow
+>
+  <Container size="narrow" class="py-20 text-center space-y-5" data-pagefind-ignore>
+    <p class="font-mono text-sm font-semibold tracking-widest uppercase text-primary">Error 404</p>
+    <h1 class="font-heading text-3xl sm:text-5xl font-semibold tracking-tight text-foreground">
+      Esta página no existe
+    </h1>
+    <p class="mx-auto max-w-md text-sm sm:text-base text-muted">
+      Es posible que el enlace esté roto o que el artículo haya cambiado de dirección.
+    </p>
+    <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+      <Button href={routes.home()} variant="primary">Volver al inicio</Button>
+      <Button href={routes.posts()} variant="outline">Explorar artículos</Button>
+      <Button href={routes.search()} variant="ghost">Buscar</Button>
+    </div>
+  </Container>
+</BaseLayout>

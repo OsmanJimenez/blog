@@ -1,0 +1,190 @@
+{
+  "title": "Post Editorial Contract",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 120,
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "slug": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 120,
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 140
+    },
+    "description": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 280
+    },
+    "author": {
+      "type": "string",
+      "pattern": "^authors\\/[a-z0-9-]+\\.json$"
+    },
+    "category": {
+      "type": "string",
+      "pattern": "^categories\\/[a-z0-9-]+\\.json$"
+    },
+    "tags": {
+      "minItems": 1,
+      "maxItems": 8,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^tags\\/[a-z0-9-]+\\.json$"
+      }
+    },
+    "content": {
+      "type": "string",
+      "pattern": "^\\.\\/[a-zA-Z0-9._/-]+\\.md$"
+    },
+    "cover": {
+      "default": null,
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "src": {
+              "type": "string",
+              "minLength": 1
+            },
+            "alt": {
+              "type": "string",
+              "minLength": 5,
+              "maxLength": 220
+            },
+            "caption": {
+              "type": "string",
+              "maxLength": 240
+            },
+            "credit": {
+              "type": "string",
+              "maxLength": 160
+            }
+          },
+          "required": [
+            "src",
+            "alt"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "article",
+        "guide",
+        "tutorial",
+        "comparison",
+        "review",
+        "research"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "scheduled",
+        "published",
+        "archived"
+      ]
+    },
+    "featured": {
+      "default": false,
+      "type": "boolean"
+    },
+    "publishedAt": {
+      "default": null,
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "updatedAt": {
+      "default": null,
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sources": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 180
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "title",
+          "url"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "seo": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 120
+        },
+        "description": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 200
+        },
+        "canonicalUrl": {
+          "type": "string",
+          "format": "uri"
+        },
+        "noindex": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "id",
+    "slug",
+    "title",
+    "description",
+    "author",
+    "category",
+    "tags",
+    "content",
+    "cover",
+    "type",
+    "status",
+    "featured",
+    "publishedAt",
+    "updatedAt",
+    "sources"
+  ],
+  "additionalProperties": false
+}

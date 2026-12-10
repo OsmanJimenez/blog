@@ -1,0 +1,26 @@
+{
+  "$schema": "../../../schemas/post.schema.json",
+  "id": "seo-tecnico-portales-editoriales-estaticos",
+  "slug": "seo-tecnico-portales-editoriales-estaticos",
+  "title": "SEO técnico en portales editoriales: arquitectura antes que trucos",
+  "description": "Guía práctica sobre URLs canónicas, datos estructurados JSON-LD, política de indexación de taxonomías y coherencia entre sitemap y robots.txt.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/digital-tools.json",
+  "tags": [
+    "tags/seo.json",
+    "tags/web-performance.json"
+  ],
+  "content": "./content.md",
+  "cover": null,
+  "type": "article",
+  "status": "published",
+  "featured": true,
+  "publishedAt": "2026-04-04T08:15:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "Google Search Central — Structured Data",
+      "url": "https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data"
+    }
+  ]
+}

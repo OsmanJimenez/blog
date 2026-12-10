@@ -1,0 +1,35 @@
+---
+import type { StaticPage } from "@domain/entities";
+import { routes } from "@domain/urls";
+import Container from "@ui/components/Container.astro";
+import Breadcrumbs from "@ui/components/Breadcrumbs.astro";
+
+export interface Props {
+  page: StaticPage;
+}
+
+const { page } = Astro.props;
+---
+
+<Container size="narrow" class="py-8 sm:py-12 space-y-8" data-pagefind-ignore>
+  <Breadcrumbs
+    items={[
+      { label: "Inicio", href: routes.home() },
+      { label: page.title },
+    ]}
+  />
+
+  <header class="space-y-3 border-b border-border pb-6">
+    <h1 class="font-heading text-3xl sm:text-4xl font-semibold tracking-tight text-foreground">
+      {page.title}
+    </h1>
+    <p class="text-base text-muted leading-relaxed">{page.description}</p>
+    {
+      page.updatedAt && (
+        <p class="font-mono text-xs text-muted">Última actualización: {page.updatedAt}</p>
+      )
+    }
+  </header>
+
+  <div class="editorial-prose" set:html={page.html} />
+</Container>

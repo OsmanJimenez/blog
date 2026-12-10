@@ -1,0 +1,21 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@ui/utilities/cn";
+
+export interface Props extends HTMLAttributes<"div"> {
+  size?: "default" | "narrow" | "wide";
+}
+
+const { size = "default", class: className, ...rest } = Astro.props;
+
+const sizeClass =
+  size === "narrow"
+    ? "max-w-3xl"
+    : size === "wide"
+      ? "max-w-[var(--layout-max-width)]"
+      : "max-w-[var(--layout-max-width)]";
+---
+
+<div class={cn("mx-auto w-full px-4 sm:px-6 lg:px-8", sizeClass, className)} {...rest}>
+  <slot />
+</div>

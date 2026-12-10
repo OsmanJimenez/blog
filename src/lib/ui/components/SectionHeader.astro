@@ -1,0 +1,59 @@
+---
+import { ArrowRight } from "@lucide/astro";
+import { cn } from "@ui/utilities/cn";
+
+export interface Props {
+  title: string;
+  eyebrow?: string;
+  description?: string;
+  actionLabel?: string;
+  actionHref?: string;
+  headingLevel?: "h1" | "h2";
+  class?: string;
+}
+
+const {
+  title,
+  eyebrow,
+  description,
+  actionLabel,
+  actionHref,
+  headingLevel = "h2",
+  class: className,
+} = Astro.props;
+
+const Heading = headingLevel;
+---
+
+<div class={cn("flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between", className)}>
+  <div class="space-y-1.5">
+    {
+      eyebrow && (
+        <p class="font-mono text-xs font-medium tracking-wider uppercase text-primary">
+          {eyebrow}
+        </p>
+      )
+    }
+    <Heading
+      class={cn(
+        "font-heading font-semibold tracking-tight text-foreground",
+        headingLevel === "h1" ? "text-3xl sm:text-4xl lg:text-[2.6rem] leading-[1.15]" : "text-2xl sm:text-3xl leading-[1.2]"
+      )}
+    >
+      {title}
+    </Heading>
+    {description && <p class="max-w-2xl text-sm sm:text-base text-muted">{description}</p>}
+  </div>
+
+  {
+    actionLabel && actionHref && (
+      <a
+        href={actionHref}
+        class="group inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-primary hover:underline underline-offset-4"
+      >
+        <span>{actionLabel}</span>
+        <ArrowRight class="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+      </a>
+    )
+  }
+</div>

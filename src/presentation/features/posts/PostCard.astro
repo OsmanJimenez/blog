@@ -1,0 +1,127 @@
+---
+import type { PostSummary, SiteConfig } from "@domain/entities";
+import { routes } from "@domain/urls";
+import Badge from "@ui/components/Badge.astro";
+import Card from "@ui/components/Card.astro";
+import PostMetadata from "./PostMetadata.astro";
+
+export interface Props {
+  post: PostSummary;
+  site: SiteConfig;
+  variant?: "featured" | "standard" | "compact";
+  priority?: boolean;
+}
+
+const { post, site, variant = "standard", priority = false } = Astro.props;
+
+const TYPE_LABELS: Record<PostSummary["type"], string> = {
+  article: "Artículo",
+  guide: "Guía",
+  tutorial: "Tutorial",
+  comparison: "Comparativa",
+  review: "Análisis",
+  research: "Investigación",
+};
+
+const postHref = routes.post(post.slug);
+const categoryHref = routes.category(post.category.slug);
+---
+
+{
+  variant === "compact" ? (
+    <article class="group flex flex-col gap-2 py-4 first:pt-0 last:pb-0">
+      <div class="flex items-center gap-2">
+        <a
+          href={categoryHref}
+          class="font-mono text-xs font-medium text-primary hover:underline underline-offset-4"
+        >
+          {post.category.name}
+        </a>
+        <span class="text-border" aria-hidden="true">/</span>
+        <span class="font-mono text-[11px] text-muted uppercase">{TYPE_LABELS[post.type]}</span>
+      </div>
+      <h3 class="font-heading text-lg font-semibold leading-snug text-foreground group-hover:text-primary transition-colors">
+        <a href={postHref} class="focus-visible:outline-none">
+          {post.title}
+        </a>
+      </h3>
+      <p class="text-sm text-muted line-clamp-2">{post.description}</p>
+      <PostMetadata post={post} site={site} class="pt-1" />
+    </article>
+  ) : variant === "featured" ? (
+    <Card as="article" interactive padding="none" class="group flex flex-col overflow-hidden h-full">
+      {post.cover && (
+        <a href={postHref} class="block aspect-[16/9] overflow-hidden border-b border-border bg-surface-subtle">
+          <img
+            src={post.cover.src}
+            alt={post.cover.alt}
+            width={post.cover.width ?? 1200}
+            height={post.cover.height ?? 675}
+            loading={priority ? "eager" : "lazy"}
+            fetchpriority={priority ? "high" : undefined}
+            decoding="async"
+            class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+          />
+        </a>
+      )}
+      <div class="flex flex-1 flex-col justify-between p-6 sm:p-8">
+        <div class="space-y-3.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <Badge variant="primary" href={categoryHref}>
+              {post.category.name}
+            </Badge>
+            <Badge variant="outline">{TYPE_LABELS[post.type]}</Badge>
+          </div>
+
+          <h2 class="font-heading text-2xl sm:text-3xl font-semibold leading-[1.2] tracking-tight text-foreground group-hover:text-primary transition-colors">
+            <a href={postHref}>{post.title}</a>
+          </h2>
+
+          <p class="text-sm sm:text-base text-muted leading-relaxed line-clamp-3">
+            {post.description}
+          </p>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-border">
+          <PostMetadata post={post} site={site} />
+        </div>
+      </div>
+    </Card>
+  ) : (
+    <Card as="article" interactive padding="none" class="group flex flex-col overflow-hidden h-full">
+      {post.cover && (
+        <a href={postHref} class="block aspect-[16/9] overflow-hidden border-b border-border bg-surface-subtle">
+          <img
+            src={post.cover.src}
+            alt={post.cover.alt}
+            width={post.cover.width ?? 800}
+            height={post.cover.height ?? 450}
+            loading="lazy"
+            decoding="async"
+            class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+          />
+        </a>
+      )}
+      <div class="flex flex-1 flex-col justify-between p-5 sm:p-6">
+        <div class="space-y-2.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <Badge variant="primary" href={categoryHref}>
+              {post.category.name}
+            </Badge>
+            <span class="font-mono text-[11px] uppercase text-muted">{TYPE_LABELS[post.type]}</span>
+          </div>
+
+          <h3 class="font-heading text-xl font-semibold leading-snug tracking-tight text-foreground group-hover:text-primary transition-colors">
+            <a href={postHref}>{post.title}</a>
+          </h3>
+
+          <p class="text-sm text-muted leading-relaxed line-clamp-3">{post.description}</p>
+        </div>
+
+        <div class="mt-5 pt-3.5 border-t border-border">
+          <PostMetadata post={post} site={site} />
+        </div>
+      </div>
+    </Card>
+  )
+}

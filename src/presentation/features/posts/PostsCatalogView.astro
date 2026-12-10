@@ -1,0 +1,335 @@
+---
+import { Funnel, LayoutGrid, List, RotateCcw, Search } from "@lucide/astro";
+import type { CategoryWithCount, PostSummary, SiteConfig, TagWithCount } from "@domain/entities";
+import { routes } from "@domain/urls";
+import Container from "@ui/components/Container.astro";
+import SectionHeader from "@ui/components/SectionHeader.astro";
+import Breadcrumbs from "@ui/components/Breadcrumbs.astro";
+import Pagination from "@ui/components/Pagination.astro";
+import EmptyState from "@ui/components/EmptyState.astro";
+import PostCard from "@presentation/features/posts/PostCard.astro";
+import AdSlot from "@presentation/components/AdSlot.astro";
+
+export interface Props {
+  site: SiteConfig;
+  posts: readonly PostSummary[];
+  categories: readonly CategoryWithCount[];
+  tags: readonly TagWithCount[];
+  currentPage: number;
+  totalPages: number;
+  totalItems: number;
+}
+
+const { site, posts, categories, tags, currentPage, totalPages, totalItems } = Astro.props;
+---
+
+<Container class="py-8 sm:py-12 space-y-8">
+  <Breadcrumbs
+    items={[
+      { label: "Inicio", href: routes.home() },
+      { label: "Artículos" },
+    ]}
+  />
+
+  <SectionHeader
+    headingLevel="h1"
+    eyebrow="Catálogo editorial"
+    title="Artículos y guías técnicas"
+    description={`Explora ${totalItems} ${totalItems === 1 ? "publicación disponible" : "publicaciones disponibles"} sobre ingeniería de software, IA e infraestructura.`}
+  />
+
+  <!-- Interactive Filter & Search Bar (powered by Pagefind over the complete catalog) -->
+  <section
+    aria-label="Filtros y búsqueda del catálogo"
+    class="rounded-[var(--radius-base)] border border-border bg-surface p-4 sm:p-5 space-y-4"
+    data-catalog-filter-root
+    data-pagefind-ignore
+  >
+    <div class="grid gap-3 md:grid-cols-12">
+      <div class="relative md:col-span-5">
+        <label for="catalog-search" class="sr-only">Buscar en todo el catálogo</label>
+        <Search
+          class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
+          aria-hidden="true"
+        />
+        <input
+          id="catalog-search"
+          type="search"
+          placeholder="Buscar por título o contenido..."
+          class="h-10 w-full rounded-[var(--radius-base)] border border-border bg-background pl-9 pr-3 text-sm text-foreground placeholder:text-muted focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-primary"
+        />
+      </div>
+
+      <div class="md:col-span-3">
+        <label for="catalog-category" class="sr-only">Filtrar por categoría</label>
+        <select
+          id="catalog-category"
+          class="h-10 w-full rounded-[var(--radius-base)] border border-border bg-background px-3 text-sm text-foreground focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-primary"
+        >
+          <option value="">Todas las categorías</option>
+          {categories.map((c) => <option value={c.category.name}>{c.category.name} ({c.postCount})</option>)}
+        </select>
+      </div>
+
+      <div class="md:col-span-2">
+        <label for="catalog-tag" class="sr-only">Filtrar por etiqueta</label>
+        <select
+          id="catalog-tag"
+          class="h-10 w-full rounded-[var(--radius-base)] border border-border bg-background px-3 text-sm text-foreground focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-primary"
+        >
+          <option value="">Todas las etiquetas</option>
+          {tags.map((t) => <option value={t.tag.name}>#{t.tag.name}</option>)}
+        </select>
+      </div>
+
+      <div class="md:col-span-2">
+        <label for="catalog-sort" class="sr-only">Ordenar resultados</label>
+        <select
+          id="catalog-sort"
+          class="h-10 w-full rounded-[var(--radius-base)] border border-border bg-background px-3 text-sm text-foreground focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-primary"
+        >
+          <option value="desc">Más recientes</option>
+          <option value="asc">Más antiguos</option>
+          <option value="relevance">Relevancia</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-between gap-3 pt-1 text-xs text-muted">
+      <div class="flex items-center gap-2">
+        <Funnel class="h-3.5 w-3.5" aria-hidden="true" />
+        <span id="catalog-status" aria-live="polite">
+          Mostrando {posts.length} de {totalItems} publicaciones (página {currentPage} de {totalPages}).
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          id="catalog-reset"
+          hidden
+          class="inline-flex h-8 items-center gap-1 rounded-[var(--radius-base)] border border-border bg-background px-2.5 text-xs font-medium text-foreground hover:bg-surface-subtle cursor-pointer"
+        >
+          <RotateCcw class="h-3 w-3" aria-hidden="true" />
+          <span>Limpiar filtros</span>
+        </button>
+
+        <div class="inline-flex rounded-[var(--radius-base)] border border-border bg-background p-0.5" role="group" aria-label="Modo de visualización">
+          <button
+            type="button"
+            data-view-mode="grid"
+            aria-pressed="true"
+            aria-label="Vista en cuadrícula"
+            class="inline-flex h-7 w-7 items-center justify-center rounded-[calc(var(--radius-base)*0.6)] text-foreground bg-surface-subtle cursor-pointer"
+          >
+            <LayoutGrid class="h-3.5 w-3.5" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            data-view-mode="list"
+            aria-pressed="false"
+            aria-label="Vista compacta"
+            class="inline-flex h-7 w-7 items-center justify-center rounded-[calc(var(--radius-base)*0.6)] text-muted hover:text-foreground cursor-pointer"
+          >
+            <List class="h-3.5 w-3.5" aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dynamic Pagefind Filtered Results (hidden until filters/query active) -->
+  <section id="catalog-dynamic-results" hidden aria-live="polite" class="space-y-4">
+    <ul id="catalog-dynamic-list" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></ul>
+    <div id="catalog-dynamic-empty" hidden>
+      <EmptyState
+        title="Sin coincidencias"
+        description="Prueba con otros términos de búsqueda o limpia los filtros activos."
+      />
+    </div>
+  </section>
+
+  <!-- Static Paginated Listing (works 100% without JS and is crawlable by search engines) -->
+  <div id="catalog-static-view" class="space-y-8">
+    {
+      posts.length > 0 ? (
+        <div
+          id="catalog-static-grid"
+          class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+        >
+          {posts.map((post) => (
+            <PostCard post={post} site={site} variant="standard" />
+          ))}
+        </div>
+      ) : (
+        <EmptyState
+          title="No hay publicaciones en esta página"
+          description="Explora el resto del catálogo editorial."
+        />
+      )
+    }
+
+    <AdSlot placement="inFeed" advertising={site.integrations.advertising} />
+
+    <Pagination
+      currentPage={currentPage}
+      totalPages={totalPages}
+      getPageHref={(page) => routes.posts(page)}
+    />
+  </div>
+</Container>
+
+<script>
+  import { searchWithPagefind } from "@presentation/features/search/pagefind-client";
+
+  const searchInput = document.getElementById("catalog-search") as HTMLInputElement | null;
+  const categorySelect = document.getElementById("catalog-category") as HTMLSelectElement | null;
+  const tagSelect = document.getElementById("catalog-tag") as HTMLSelectElement | null;
+  const sortSelect = document.getElementById("catalog-sort") as HTMLSelectElement | null;
+  const statusEl = document.getElementById("catalog-status");
+  const resetBtn = document.getElementById("catalog-reset") as HTMLButtonElement | null;
+  const staticView = document.getElementById("catalog-static-view");
+  const staticGrid = document.getElementById("catalog-static-grid");
+  const dynamicSection = document.getElementById("catalog-dynamic-results");
+  const dynamicList = document.getElementById("catalog-dynamic-list");
+  const dynamicEmpty = document.getElementById("catalog-dynamic-empty");
+  const defaultStatus = statusEl?.textContent ?? "";
+
+  let debounceTimer: number | undefined;
+
+  function syncUrlParams() {
+    const url = new URL(window.location.href);
+    const q = searchInput?.value.trim() ?? "";
+    const cat = categorySelect?.value ?? "";
+    const tag = tagSelect?.value ?? "";
+    const sort = sortSelect?.value ?? "desc";
+
+    if (q) url.searchParams.set("q", q);
+    else url.searchParams.delete("q");
+    if (cat) url.searchParams.set("category", cat);
+    else url.searchParams.delete("category");
+    if (tag) url.searchParams.set("tag", tag);
+    else url.searchParams.delete("tag");
+    if (sort !== "desc") url.searchParams.set("sort", sort);
+    else url.searchParams.delete("sort");
+
+    window.history.replaceState({}, "", url.toString());
+  }
+
+  async function applyFilters() {
+    const q = searchInput?.value.trim() ?? "";
+    const category = categorySelect?.value ?? "";
+    const tag = tagSelect?.value ?? "";
+    const sort = sortSelect?.value ?? "desc";
+
+    const hasActiveFilters = Boolean(q || category || tag || sort !== "desc");
+    syncUrlParams();
+
+    if (resetBtn) resetBtn.hidden = !hasActiveFilters;
+
+    if (!hasActiveFilters) {
+      if (staticView) staticView.hidden = false;
+      if (dynamicSection) dynamicSection.hidden = true;
+      if (statusEl) statusEl.textContent = defaultStatus;
+      return;
+    }
+
+    if (staticView) staticView.hidden = true;
+    if (dynamicSection) dynamicSection.hidden = false;
+    if (statusEl) statusEl.textContent = "Filtrando catálogo completo...";
+
+    const sortByDate = sort === "relevance" ? null : (sort as "asc" | "desc");
+    const response = await searchWithPagefind(q, {
+      category: category || undefined,
+      tag: tag || undefined,
+      sortByDate,
+      limit: 50,
+    });
+
+    if (response.unavailable) {
+      if (statusEl) statusEl.textContent = "El índice Pagefind estará activo tras ejecutar pnpm build.";
+      if (dynamicList) dynamicList.innerHTML = "";
+      if (dynamicEmpty) dynamicEmpty.hidden = false;
+      return;
+    }
+
+    if (statusEl) {
+      statusEl.textContent = `${response.total} publicación(es) coinciden con los filtros en todo el catálogo.`;
+    }
+
+    if (response.results.length === 0) {
+      if (dynamicList) dynamicList.innerHTML = "";
+      if (dynamicEmpty) dynamicEmpty.hidden = false;
+      return;
+    }
+
+    if (dynamicEmpty) dynamicEmpty.hidden = true;
+    if (dynamicList) {
+      dynamicList.innerHTML = response.results
+        .map(
+          (item) => `
+        <li class="rounded-[var(--radius-base)] border border-border bg-surface p-5 hover:border-foreground/25 transition-colors flex flex-col justify-between gap-3">
+          <div class="space-y-2">
+            ${item.category ? `<span class="font-mono text-xs text-primary">${item.category}</span>` : ""}
+            <h3 class="font-heading text-lg font-semibold leading-snug text-foreground">
+              <a href="${item.url}" class="hover:text-primary transition-colors">${item.title}</a>
+            </h3>
+            <p class="text-sm text-muted line-clamp-3">${item.excerpt}</p>
+          </div>
+          ${item.author ? `<p class="text-xs text-muted pt-3 border-t border-border">${item.author}</p>` : ""}
+        </li>`
+        )
+        .join("");
+    }
+  }
+
+  // Hydrate initial state from URL params
+  const initialParams = new URLSearchParams(window.location.search);
+  if (searchInput && initialParams.get("q")) searchInput.value = initialParams.get("q") ?? "";
+  if (categorySelect && initialParams.get("category")) categorySelect.value = initialParams.get("category") ?? "";
+  if (tagSelect && initialParams.get("tag")) tagSelect.value = initialParams.get("tag") ?? "";
+  if (sortSelect && initialParams.get("sort")) sortSelect.value = initialParams.get("sort") ?? "desc";
+
+  if (initialParams.toString().length > 0) {
+    void applyFilters();
+  }
+
+  searchInput?.addEventListener("input", () => {
+    window.clearTimeout(debounceTimer);
+    debounceTimer = window.setTimeout(() => void applyFilters(), 180);
+  });
+  categorySelect?.addEventListener("change", () => void applyFilters());
+  tagSelect?.addEventListener("change", () => void applyFilters());
+  sortSelect?.addEventListener("change", () => void applyFilters());
+
+  resetBtn?.addEventListener("click", () => {
+    if (searchInput) searchInput.value = "";
+    if (categorySelect) categorySelect.value = "";
+    if (tagSelect) tagSelect.value = "";
+    if (sortSelect) sortSelect.value = "desc";
+    void applyFilters();
+  });
+
+  // Grid / List view toggle
+  document.querySelectorAll<HTMLButtonElement>("[data-view-mode]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const mode = btn.dataset.viewMode;
+      const isList = mode === "list";
+
+      document.querySelectorAll<HTMLButtonElement>("[data-view-mode]").forEach((other) => {
+        const active = other === btn;
+        other.setAttribute("aria-pressed", String(active));
+        other.classList.toggle("bg-surface-subtle", active);
+        other.classList.toggle("text-foreground", active);
+        other.classList.toggle("text-muted", !active);
+      });
+
+      [staticGrid, dynamicList].forEach((el) => {
+        if (!el) return;
+        el.classList.toggle("sm:grid-cols-2", !isList);
+        el.classList.toggle("lg:grid-cols-3", !isList);
+        el.classList.toggle("grid-cols-1", isList);
+      });
+    });
+  });
+</script>

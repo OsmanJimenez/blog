@@ -1,0 +1,77 @@
+---
+import { routes } from "@domain/urls";
+import { editorialService } from "@infrastructure/composition";
+import BaseLayout from "@presentation/layouts/BaseLayout.astro";
+import { buildAuthorJsonLd, buildBreadcrumbJsonLd } from "@presentation/seo/json-ld";
+import Container from "@ui/components/Container.astro";
+import Breadcrumbs from "@ui/components/Breadcrumbs.astro";
+import EmptyState from "@ui/components/EmptyState.astro";
+import AuthorCard from "@presentation/features/authors/AuthorCard.astro";
+import PostCard from "@presentation/features/posts/PostCard.astro";
+
+export async function getStaticPaths() {
+  const authors = await editorialService.getAuthorsWithCounts();
+  return authors.map(({ author }) => ({
+    params: { slug: author.slug },
+  }));
+}
+
+const { slug } = Astro.params;
+const site = editorialService.getSiteConfig();
+const author = slug ? await editorialService.getAuthorBySlug(slug) : null;
+
+if (!author) {
+  return Astro.redirect("/404.html");
+}
+
+const posts = await editorialService.getPostsByAuthor(author.slug);
+const breadcrumbItems = [
+  { label: "Inicio", href: routes.home() },
+  { label: "Autores" },
+  { label: author.name },
+];
+
+const jsonLd = [
+  buildAuthorJsonLd(site, author),
+  buildBreadcrumbJsonLd(
+    site,
+    breadcrumbItems.map((b) => ({ name: b.label, href: b.href }))
+  ),
+];
+---
+
+<BaseLayout
+  title={author.name}
+  description={`${author.name} (${author.role}). ${author.bio}`}
+  jsonLd={jsonLd}
+>
+  <Container class="py-8 sm:py-12 space-y-8">
+    <Breadcrumbs items={breadcrumbItems} />
+
+    <div class="space-y-4">
+      <h1 class="sr-only">{author.name}</h1>
+      <AuthorCard author={author} postCount={posts.length} />
+    </div>
+
+    <section aria-labelledby="author-posts-heading" class="space-y-5">
+      <h2 id="author-posts-heading" class="font-heading text-2xl font-semibold text-foreground">
+        Publicaciones de {author.name}
+      </h2>
+
+      {
+        posts.length > 0 ? (
+          <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {posts.map((post) => (
+              <PostCard post={post} site={site} />
+            ))}
+          </div>
+        ) : (
+          <EmptyState
+            title="Sin publicaciones públicas todavía"
+            description="Los artículos publicados por este autor aparecerán aquí automáticamente."
+          />
+        )
+      }
+    </section>
+  </Container>
+</BaseLayout>

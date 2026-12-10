@@ -1,0 +1,7 @@
+{
+  "$schema": "../../schemas/tag.schema.json",
+  "id": "astro",
+  "slug": "astro",
+  "name": "Astro",
+  "description": "Generación estática moderna y arquitectura orientada a contenido con Astro."
+}

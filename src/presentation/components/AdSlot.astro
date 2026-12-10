@@ -1,0 +1,41 @@
+---
+import type { SiteConfig } from "@domain/entities";
+
+export type AdPlacement = "inFeed" | "articleInline" | "articleEnd" | "sidebar";
+
+export interface Props {
+  placement: AdPlacement;
+  advertising: SiteConfig["integrations"]["advertising"];
+  class?: string;
+}
+
+const { placement, advertising, class: className } = Astro.props;
+const slotConfig = advertising.slots[placement];
+const isActive =
+  advertising.enabled &&
+  Boolean(advertising.clientId) &&
+  slotConfig.enabled &&
+  Boolean(slotConfig.slotId);
+---
+
+{
+  isActive && (
+    <aside
+      aria-label="Espacio publicitario"
+      data-ad-placement={placement}
+      class:list={[
+        "my-6 rounded-[var(--radius-base)] border border-border bg-surface-subtle/50 p-3 text-center",
+        className,
+      ]}
+    >
+      <p class="mb-2 font-mono text-[10px] tracking-widest uppercase text-muted">Publicidad</p>
+      <ins
+        class="adsbygoogle block min-h-[100px]"
+        data-ad-client={advertising.clientId}
+        data-ad-slot={slotConfig.slotId}
+        data-ad-format="auto"
+        data-full-width-responsive="true"
+      />
+    </aside>
+  )
+}

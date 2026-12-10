@@ -1,0 +1,40 @@
+---
+import { editorialService } from "@infrastructure/composition";
+import BaseLayout from "@presentation/layouts/BaseLayout.astro";
+import PostsCatalogView from "@presentation/features/posts/PostsCatalogView.astro";
+
+export async function getStaticPaths() {
+  const allPosts = await editorialService.getPublicPosts();
+  const site = editorialService.getSiteConfig();
+  const totalPages = Math.max(1, Math.ceil(allPosts.length / site.posts.pageSize));
+
+  return Array.from({ length: Math.max(0, totalPages - 1) }, (_, idx) => ({
+    params: { page: String(idx + 2) },
+  }));
+}
+
+const pageNum = Number(Astro.params.page ?? 2);
+const site = editorialService.getSiteConfig();
+const [allPosts, categories, tags] = await Promise.all([
+  editorialService.getPublicPosts(),
+  editorialService.getCategoriesWithCounts(false),
+  editorialService.getTagsWithCounts(false),
+]);
+
+const page = editorialService.paginate(allPosts, pageNum);
+---
+
+<BaseLayout
+  title={`Artículos — Página ${page.currentPage}`}
+  description={`Página ${page.currentPage} del catálogo editorial de ${site.name}.`}
+>
+  <PostsCatalogView
+    site={site}
+    posts={page.items}
+    categories={categories}
+    tags={tags}
+    currentPage={page.currentPage}
+    totalPages={page.totalPages}
+    totalItems={page.totalItems}
+  />
+</BaseLayout>

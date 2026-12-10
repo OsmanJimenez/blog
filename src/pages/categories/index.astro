@@ -1,0 +1,48 @@
+---
+import { routes } from "@domain/urls";
+import { editorialService } from "@infrastructure/composition";
+import BaseLayout from "@presentation/layouts/BaseLayout.astro";
+import Container from "@ui/components/Container.astro";
+import Breadcrumbs from "@ui/components/Breadcrumbs.astro";
+import SectionHeader from "@ui/components/SectionHeader.astro";
+import EmptyState from "@ui/components/EmptyState.astro";
+import CategoryCard from "@presentation/features/categories/CategoryCard.astro";
+
+const categories = await editorialService.getCategoriesWithCounts(false);
+---
+
+<BaseLayout
+  title="Categorías"
+  description="Explora todas las categorías editoriales disponibles con publicaciones activas."
+>
+  <Container class="py-8 sm:py-12 space-y-8">
+    <Breadcrumbs
+      items={[
+        { label: "Inicio", href: routes.home() },
+        { label: "Categorías" },
+      ]}
+    />
+
+    <SectionHeader
+      headingLevel="h1"
+      eyebrow="Taxonomía editorial"
+      title="Categorías"
+      description="Áreas temáticas activas del portal, generadas automáticamente desde la configuración de contenido."
+    />
+
+    {
+      categories.length > 0 ? (
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {categories.map((item) => (
+            <CategoryCard item={item} />
+          ))}
+        </div>
+      ) : (
+        <EmptyState
+          title="No hay categorías con contenido"
+          description="Las categorías aparecerán aquí automáticamente al publicar artículos asociados."
+        />
+      )
+    }
+  </Container>
+</BaseLayout>

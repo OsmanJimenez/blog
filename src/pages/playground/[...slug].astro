@@ -1,0 +1,110 @@
+---
+import BaseLayout from "@presentation/layouts/BaseLayout.astro";
+import Container from "@ui/components/Container.astro";
+import Button from "@ui/components/Button.astro";
+import Badge from "@ui/components/Badge.astro";
+import Card from "@ui/components/Card.astro";
+import Input from "@ui/components/Input.astro";
+import SectionHeader from "@ui/components/SectionHeader.astro";
+import Breadcrumbs from "@ui/components/Breadcrumbs.astro";
+import EmptyState from "@ui/components/EmptyState.astro";
+import Pagination from "@ui/components/Pagination.astro";
+import Separator from "@ui/components/Separator.astro";
+import ThemeToggle from "@ui/components/ThemeToggle.astro";
+
+/**
+ * Dev-only Component Playground.
+ * Returns empty static paths in production builds so `/playground/` is NEVER published.
+ */
+export function getStaticPaths() {
+  if (!import.meta.env.DEV) {
+    return [];
+  }
+  return [{ params: { slug: undefined } }];
+}
+---
+
+<BaseLayout
+  title="UI Playground (Dev Only)"
+  description="Catálogo interno de componentes, variantes, tokens y estados."
+  noindex
+  nofollow
+>
+  <Container class="py-10 space-y-12" data-pagefind-ignore>
+    <SectionHeader
+      headingLevel="h1"
+      eyebrow="Solo desarrollo"
+      title="Component Playground"
+      description="Validación visual de tokens, variantes, estados interactivos y modo claro/oscuro."
+    />
+
+    <section class="space-y-4">
+      <h2 class="font-heading text-xl font-semibold">Theme Toggle & Tokens</h2>
+      <div class="flex flex-wrap items-center gap-4">
+        <ThemeToggle />
+        <div class="flex flex-wrap gap-2 text-xs font-mono">
+          <span class="rounded border border-border bg-primary px-3 py-1.5 text-primary-foreground">primary</span>
+          <span class="rounded border border-border bg-background px-3 py-1.5 text-foreground">background</span>
+          <span class="rounded border border-border bg-surface px-3 py-1.5 text-foreground">surface</span>
+          <span class="rounded border border-border bg-surface-subtle px-3 py-1.5 text-foreground">surface-subtle</span>
+          <span class="rounded border border-border bg-accent px-3 py-1.5 text-white">accent</span>
+        </div>
+      </div>
+    </section>
+
+    <Separator />
+
+    <section class="space-y-4">
+      <h2 class="font-heading text-xl font-semibold">Buttons</h2>
+      <div class="flex flex-wrap items-center gap-3">
+        <Button variant="primary">Primary</Button>
+        <Button variant="secondary">Secondary</Button>
+        <Button variant="outline">Outline</Button>
+        <Button variant="ghost">Ghost</Button>
+        <Button variant="primary" disabled>Disabled</Button>
+        <Button variant="primary" size="sm">Small</Button>
+        <Button variant="primary" size="lg">Large</Button>
+      </div>
+    </section>
+
+    <Separator />
+
+    <section class="space-y-4">
+      <h2 class="font-heading text-xl font-semibold">Badges</h2>
+      <div class="flex flex-wrap items-center gap-2">
+        <Badge variant="default">Default</Badge>
+        <Badge variant="primary">Primary</Badge>
+        <Badge variant="accent">Accent</Badge>
+        <Badge variant="outline">Outline</Badge>
+      </div>
+    </section>
+
+    <Separator />
+
+    <section class="space-y-4">
+      <h2 class="font-heading text-xl font-semibold">Inputs, Cards & Navigation</h2>
+      <div class="grid gap-6 md:grid-cols-2">
+        <Card padding="md" class="space-y-4">
+          <Input id="pg-input" label="Campo de ejemplo" placeholder="Escribe un término..." />
+          <Input id="pg-input-disabled" label="Campo deshabilitado" value="No editable" disabled />
+        </Card>
+        <Card padding="md" class="space-y-4">
+          <Breadcrumbs items={[{ label: "Inicio", href: "/" }, { label: "Categoría", href: "/categories/" }, { label: "Actual" }]} />
+          <Pagination currentPage={2} totalPages={5} getPageHref={(p) => `#page-${p}`} />
+        </Card>
+      </div>
+    </section>
+
+    <Separator />
+
+    <section class="space-y-4">
+      <h2 class="font-heading text-xl font-semibold">Empty State</h2>
+      <EmptyState
+        title="Sin resultados"
+        description="Estado vacío reutilizable para búsquedas y filtros sin coincidencias."
+      >
+        <Button slot="action" variant="outline" size="sm">Restablecer</Button>
+      </EmptyState>
+    </section>
+  </Container>
+</BaseLayout>

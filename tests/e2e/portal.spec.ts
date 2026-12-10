@@ -1,0 +1,136 @@
+import { expect, test } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+
+test.describe("Editorial Portal E2E & Accessibility", () => {
+  test("home page renders featured posts, categories, and excludes drafts/scheduled", async ({ page }) => {
+    await page.goto("/");
+    await expect(page).toHaveTitle(/Osman Jimenez Blog/);
+    await expect(page.locator("h1")).toBeVisible();
+    await expect(page.getByText("Selección editorial")).toBeVisible();
+    await expect(page.getByText("Explorar por categoría")).toBeVisible();
+
+    // Draft and future scheduled posts must NOT appear publicly
+    const bodyText = await page.locator("body").innerText();
+    expect(bodyText).not.toContain("Borrador interno");
+    expect(bodyText).not.toContain("Publicación programada para el futuro");
+
+    // Verify no horizontal overflow on desktop
+    const hasOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > document.documentElement.clientWidth
+    );
+    expect(hasOverflow).toBe(false);
+  });
+
+  test("article detail page renders TOC, Expressive Code, callouts, sources, and related posts", async ({ page }) => {
+    await page.goto("/posts/arquitectura-hexagonal-sitios-estaticos-astro/");
+    await expect(page.locator("h1")).toContainText("Arquitectura hexagonal pragmática");
+    await expect(page.locator(".editorial-prose .callout-tip")).toBeVisible();
+    await expect(page.locator(".editorial-prose .expressive-code")).toBeVisible();
+    await expect(page.getByText("Fuentes y referencias")).toBeVisible();
+    await expect(page.getByText("Publicaciones relacionadas")).toBeVisible();
+
+    // Verify share copy button works
+    await page.locator("[data-copy-link]").click();
+    await expect(page.locator("[data-copy-label]")).toBeVisible();
+  });
+
+  test("Pagefind quick search dialog and /search/ page return real results", async ({ page }) => {
+    await page.goto("/");
+    await page.keyboard.press("Control+k");
+    const dialog = page.locator("#quick-search-dialog");
+    await expect(dialog).toBeVisible();
+
+    await page.fill("#quick-search-input", "Pagefind");
+    await expect(page.locator("#quick-search-results a").first()).toContainText("Pagefind", {
+      timeout: 8000,
+    });
+
+    await page.keyboard.press("Escape");
+    await expect(dialog).not.toBeVisible();
+
+    // Full search page
+    await page.goto("/search/");
+    await page.fill("#adv-search-q", "Astro");
+    await expect(page.locator("#adv-search-results a").first()).toBeVisible({ timeout: 8000 });
+  });
+
+  test("catalog filtering on /posts/ filters across the complete catalog", async ({ page }) => {
+    await page.goto("/posts/");
+    await page.selectOption("#catalog-category", "Infraestructura");
+    await expect(page.locator("#catalog-dynamic-list li").first()).toContainText("Pagefind", {
+      timeout: 8000,
+    });
+    await page.click("#catalog-reset");
+    await expect(page.locator("#catalog-static-view")).toBeVisible();
+  });
+
+  test("theme toggle switches light/dark mode and persists across reload", async ({ page }) => {
+    await page.goto("/");
+    await page.locator('header [data-theme-choice="dark"]').first().click();
+    await expect(page.locator("html")).toHaveClass(/dark/);
+
+    await page.reload();
+    await expect(page.locator("html")).toHaveClass(/dark/);
+
+    await page.locator('header [data-theme-choice="light"]').first().click();
+    await expect(page.locator("html")).not.toHaveClass(/dark/);
+  });
+
+  test("mobile viewport has compact header, working drawer, and zero horizontal overflow", async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 800 });
+    await page.goto("/posts/arquitectura-hexagonal-sitios-estaticos-astro/");
+
+    const hasOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > document.documentElement.clientWidth
+    );
+    expect(hasOverflow).toBe(false);
+
+    const menuBtn = page.locator("[data-mobile-menu-toggle]");
+    await menuBtn.click();
+    await expect(page.locator("#mobile-nav-panel")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.locator("#mobile-nav-panel")).not.toBeVisible();
+  });
+
+  test("RSS, robots.txt, and 404 endpoints behave correctly", async ({ request, page }) => {
+    const rssRes = await request.get("/rss.xml");
+    expect(rssRes.status()).toBe(200);
+    const rssXml = await rssRes.text();
+    expect(rssXml).toContain("arquitectura-hexagonal-sitios-estaticos-astro");
+    expect(rssXml).not.toContain("borrador-guia-cloudflare-workers");
+    expect(rssXml).not.toContain("publicacion-programada-futuro");
+
+    const robotsRes = await request.get("/robots.txt");
+    expect(robotsRes.status()).toBe(200);
+    expect(await robotsRes.text()).toContain("Sitemap:");
+
+    await page.goto("/ruta-inexistente-404/");
+    await expect(page.locator("h1")).toContainText("Esta página no existe");
+  });
+
+  test("key pages pass WCAG 2.2 AA accessibility checks in light and dark modes", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    const routesToScan = [
+      "/",
+      "/posts/",
+      "/posts/arquitectura-hexagonal-sitios-estaticos-astro/",
+      "/categories/",
+      "/search/",
+    ];
+
+    for (const route of routesToScan) {
+      await page.goto(route);
+      await page.locator('header [data-theme-choice="light"]').first().click();
+      const lightScan = await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
+        .analyze();
+      expect(lightScan.violations, `Light mode a11y violations on ${route}`).toEqual([]);
+
+      await page.locator('header [data-theme-choice="dark"]').first().click();
+      const darkScan = await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
+        .analyze();
+      expect(darkScan.violations, `Dark mode a11y violations on ${route}`).toEqual([]);
+    }
+  });
+});

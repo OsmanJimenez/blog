@@ -1,0 +1,14 @@
+---
+import { editorialService } from "@infrastructure/composition";
+import BaseLayout from "@presentation/layouts/BaseLayout.astro";
+import StaticPageView from "@presentation/components/StaticPageView.astro";
+
+const page = await editorialService.getStaticPage("about");
+if (!page) {
+  throw new Error("Missing static page content/pages/about.json");
+}
+---
+
+<BaseLayout title={page.title} description={page.description}>
+  <StaticPageView page={page} />
+</BaseLayout>

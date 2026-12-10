@@ -1,0 +1,7 @@
+{
+  "$schema": "../../schemas/tag.schema.json",
+  "id": "web-performance",
+  "slug": "rendimiento-web",
+  "name": "Rendimiento Web",
+  "description": "Core Web Vitals, carga mínima de JavaScript y optimización de activos."
+}

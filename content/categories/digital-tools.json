@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/category.schema.json",
+  "id": "digital-tools",
+  "slug": "herramientas-digitales",
+  "name": "Herramientas digitales",
+  "description": "SEO técnico, observabilidad, productividad técnica y ecosistema open source.",
+  "icon": "wrench",
+  "color": "#B45309",
+  "order": 4
+}

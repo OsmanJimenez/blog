@@ -1,0 +1,27 @@
+{
+  "$schema": "../../../schemas/post.schema.json",
+  "id": "busqueda-estatica-pagefind-cero-backend",
+  "slug": "busqueda-estatica-pagefind-cero-backend",
+  "title": "Búsqueda estática de texto completo con Pagefind y cero backend",
+  "description": "Cómo indexar cientos o miles de artículos en compilación con Pagefind, soportar filtros por taxonomía y mantener el bundle inicial en cero kilobytes.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/infrastructure.json",
+  "tags": [
+    "tags/astro.json",
+    "tags/web-performance.json",
+    "tags/cloudflare.json"
+  ],
+  "content": "./content.md",
+  "cover": null,
+  "type": "tutorial",
+  "status": "published",
+  "featured": true,
+  "publishedAt": "2026-04-06T11:30:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "Pagefind Official Documentation",
+      "url": "https://pagefind.app/docs/"
+    }
+  ]
+}

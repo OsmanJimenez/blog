@@ -1,0 +1,7 @@
+{
+  "$schema": "../../schemas/tag.schema.json",
+  "id": "ai-workflows",
+  "slug": "flujos-ia",
+  "name": "Flujos IA",
+  "description": "Automatización de flujos editoriales y de ingeniería asistidos por agentes de IA."
+}

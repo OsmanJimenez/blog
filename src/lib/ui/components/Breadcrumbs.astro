@@ -1,0 +1,45 @@
+---
+import { ChevronRight } from "@lucide/astro";
+
+export interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
+export interface Props {
+  items: readonly BreadcrumbItem[];
+  class?: string;
+}
+
+const { items, class: className } = Astro.props;
+---
+
+<nav aria-label="Ruta de navegación" class={className}>
+  <ol class="flex flex-wrap items-center gap-1.5 text-xs sm:text-sm text-muted">
+    {
+      items.map((item, idx) => {
+        const isLast = idx === items.length - 1;
+        return (
+          <li class="inline-flex items-center gap-1.5 min-w-0">
+            {idx > 0 && <ChevronRight class="h-3.5 w-3.5 shrink-0 opacity-60" aria-hidden="true" />}
+            {item.href && !isLast ? (
+              <a
+                href={item.href}
+                class="hover:text-foreground transition-colors truncate max-w-[200px] sm:max-w-none"
+              >
+                {item.label}
+              </a>
+            ) : (
+              <span
+                aria-current={isLast ? "page" : undefined}
+                class="text-foreground font-medium truncate max-w-[240px] sm:max-w-md"
+              >
+                {item.label}
+              </span>
+            )}
+          </li>
+        );
+      })
+    }
+  </ol>
+</nav>

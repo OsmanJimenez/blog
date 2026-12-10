@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/category.schema.json",
+  "id": "software",
+  "slug": "desarrollo-de-software",
+  "name": "Desarrollo de software",
+  "description": "Arquitectura, patrones de diseño, TypeScript y buenas prácticas de ingeniería.",
+  "icon": "code",
+  "color": "#1D4ED8",
+  "order": 1
+}

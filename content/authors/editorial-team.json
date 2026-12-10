@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schemas/author.schema.json",
+  "id": "editorial-team",
+  "slug": "equipo-editorial",
+  "name": "Equipo Editorial",
+  "role": "Redacción técnica",
+  "bio": "Equipo editorial de blog.osmanjimenez.dev dedicado a guías técnicas, documentación práctica y análisis de ingeniería de software.",
+  "avatar": null,
+  "website": "https://blog.osmanjimenez.dev/editorial-policy/",
+  "social": {}
+}

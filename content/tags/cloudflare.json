@@ -1,0 +1,7 @@
+{
+  "$schema": "../../schemas/tag.schema.json",
+  "id": "cloudflare",
+  "slug": "cloudflare",
+  "name": "Cloudflare",
+  "description": "Distribución en el borde, almacenamiento estático y optimización con Cloudflare."
+}

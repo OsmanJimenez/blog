@@ -1,0 +1,25 @@
+---
+import type { PostSummary, SiteConfig } from "@domain/entities";
+import SectionHeader from "@ui/components/SectionHeader.astro";
+import PostCard from "./PostCard.astro";
+
+export interface Props {
+  posts: readonly PostSummary[];
+  site: SiteConfig;
+}
+
+const { posts, site } = Astro.props;
+
+if (posts.length === 0) return;
+---
+
+<section aria-labelledby="related-posts-heading" class="mt-14 pt-10 border-t border-border" data-pagefind-ignore>
+  <SectionHeader
+    eyebrow="Seguir leyendo"
+    title="Publicaciones relacionadas"
+    class="mb-6"
+  />
+  <div class="grid gap-6 sm:grid-cols-2">
+    {posts.map((post) => <PostCard post={post} site={site} variant="standard" />)}
+  </div>
+</section>

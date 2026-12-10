@@ -1,0 +1,43 @@
+---
+import { X } from "@lucide/astro";
+import { cn } from "@ui/utilities/cn";
+
+export interface Props {
+  id: string;
+  title: string;
+  description?: string;
+  class?: string;
+}
+
+const { id, title, description, class: className } = Astro.props;
+---
+
+<dialog
+  id={id}
+  aria-labelledby={`${id}-title`}
+  aria-describedby={description ? `${id}-desc` : undefined}
+  class={cn(
+    "m-auto w-[min(92vw,640px)] max-h-[85dvh] rounded-[calc(var(--radius-base)*1.25)] border border-border bg-surface p-0 text-foreground shadow-2xl",
+    "backdrop:bg-black/55 backdrop:backdrop-blur-[2px]",
+    "open:flex open:flex-col overflow-hidden",
+    className
+  )}
+>
+  <div class="flex items-center justify-between gap-4 border-b border-border px-4 py-3 sm:px-5">
+    <div>
+      <h2 id={`${id}-title`} class="text-sm font-semibold text-foreground">{title}</h2>
+      {description && <p id={`${id}-desc`} class="text-xs text-muted">{description}</p>}
+    </div>
+    <button
+      type="button"
+      data-dialog-close
+      aria-label="Cerrar ventana"
+      class="inline-flex h-8 w-8 items-center justify-center rounded-[var(--radius-base)] text-muted hover:bg-surface-subtle hover:text-foreground transition-colors cursor-pointer"
+    >
+      <X class="h-4 w-4" aria-hidden="true" />
+    </button>
+  </div>
+  <div class="overflow-y-auto p-4 sm:p-5">
+    <slot />
+  </div>
+</dialog>

@@ -1,0 +1,91 @@
+---
+import { Monitor, Moon, Sun } from "@lucide/astro";
+
+export interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<div
+  class:list={[
+    "inline-flex items-center rounded-[var(--radius-base)] border border-border bg-surface-subtle p-0.5",
+    className,
+  ]}
+  role="group"
+  aria-label="Selector de tema visual"
+  data-theme-toggle-group
+>
+  <button
+    type="button"
+    data-theme-choice="light"
+    aria-label="Tema claro"
+    aria-pressed="false"
+    title="Tema claro"
+    class="inline-flex h-7 w-7 items-center justify-center rounded-[calc(var(--radius-base)*0.6)] text-muted transition-colors hover:text-foreground data-[active=true]:bg-surface data-[active=true]:text-foreground data-[active=true]:shadow-xs cursor-pointer"
+  >
+    <Sun class="h-3.5 w-3.5" aria-hidden="true" />
+  </button>
+  <button
+    type="button"
+    data-theme-choice="system"
+    aria-label="Tema del sistema"
+    aria-pressed="false"
+    title="Seguir preferencia del sistema"
+    class="inline-flex h-7 w-7 items-center justify-center rounded-[calc(var(--radius-base)*0.6)] text-muted transition-colors hover:text-foreground data-[active=true]:bg-surface data-[active=true]:text-foreground data-[active=true]:shadow-xs cursor-pointer"
+  >
+    <Monitor class="h-3.5 w-3.5" aria-hidden="true" />
+  </button>
+  <button
+    type="button"
+    data-theme-choice="dark"
+    aria-label="Tema oscuro"
+    aria-pressed="false"
+    title="Tema oscuro"
+    class="inline-flex h-7 w-7 items-center justify-center rounded-[calc(var(--radius-base)*0.6)] text-muted transition-colors hover:text-foreground data-[active=true]:bg-surface data-[active=true]:text-foreground data-[active=true]:shadow-xs cursor-pointer"
+  >
+    <Moon class="h-3.5 w-3.5" aria-hidden="true" />
+  </button>
+</div>
+
+<script>
+  const STORAGE_KEY = "blog-theme-preference";
+
+  function applyTheme(choice: string) {
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const shouldBeDark = choice === "dark" || (choice === "system" && prefersDark);
+    document.documentElement.classList.toggle("dark", shouldBeDark);
+    document.documentElement.dataset.theme = shouldBeDark ? "dark" : "light";
+    document.documentElement.dataset.themeMode = choice;
+
+    document.querySelectorAll<HTMLButtonElement>("[data-theme-choice]").forEach((btn) => {
+      const isActive = btn.dataset.themeChoice === choice;
+      btn.dataset.active = String(isActive);
+      btn.setAttribute("aria-pressed", String(isActive));
+    });
+  }
+
+  function initThemeToggle() {
+    const saved = localStorage.getItem(STORAGE_KEY) || document.documentElement.dataset.defaultTheme || "system";
+    applyTheme(saved);
+
+    document.querySelectorAll<HTMLButtonElement>("[data-theme-choice]").forEach((btn) => {
+      if (btn.dataset.bound === "true") return;
+      btn.dataset.bound = "true";
+      btn.addEventListener("click", () => {
+        const choice = btn.dataset.themeChoice || "system";
+        localStorage.setItem(STORAGE_KEY, choice);
+        applyTheme(choice);
+      });
+    });
+
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+    media.addEventListener("change", () => {
+      const current = localStorage.getItem(STORAGE_KEY) || "system";
+      if (current === "system") applyTheme("system");
+    });
+  }
+
+  initThemeToggle();
+</script>

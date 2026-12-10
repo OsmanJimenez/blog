@@ -1,0 +1,7 @@
+{
+  "$schema": "../../schemas/tag.schema.json",
+  "id": "typescript",
+  "slug": "typescript",
+  "name": "TypeScript",
+  "description": "Desarrollo tipado estricto y contratos seguros con TypeScript."
+}

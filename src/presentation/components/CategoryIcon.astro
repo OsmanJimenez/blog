@@ -1,0 +1,26 @@
+---
+import { Code, Cpu, Server, Wrench, BookOpen, Layers } from "@lucide/astro";
+
+export interface Props {
+  name: string;
+  class?: string;
+}
+
+const { name, class: className = "h-4 w-4" } = Astro.props;
+---
+
+{
+  name === "code" ? (
+    <Code class={className} aria-hidden="true" />
+  ) : name === "cpu" ? (
+    <Cpu class={className} aria-hidden="true" />
+  ) : name === "server" ? (
+    <Server class={className} aria-hidden="true" />
+  ) : name === "wrench" ? (
+    <Wrench class={className} aria-hidden="true" />
+  ) : name === "layers" ? (
+    <Layers class={className} aria-hidden="true" />
+  ) : (
+    <BookOpen class={className} aria-hidden="true" />
+  )
+}

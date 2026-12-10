@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/category.schema.json",
+  "id": "infrastructure",
+  "slug": "infraestructura",
+  "name": "Infraestructura",
+  "description": "Despliegue en el borde, CI/CD, rendimiento web y arquitecturas sin servidor.",
+  "icon": "server",
+  "color": "#0F766E",
+  "order": 3
+}

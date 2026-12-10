@@ -1,0 +1,38 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@ui/utilities/cn";
+
+export interface Props extends HTMLAttributes<"div"> {
+  as?: "div" | "article" | "section";
+  interactive?: boolean;
+  padding?: "none" | "sm" | "md" | "lg";
+}
+
+const {
+  as = "div",
+  interactive = false,
+  padding = "md",
+  class: className,
+  ...rest
+} = Astro.props;
+
+const paddingClasses = {
+  none: "",
+  sm: "p-4",
+  md: "p-5 sm:p-6",
+  lg: "p-6 sm:p-8",
+}[padding];
+
+const classes = cn(
+  "rounded-[var(--radius-base)] border border-border bg-surface",
+  interactive && "transition-colors duration-150 hover:border-foreground/25",
+  paddingClasses,
+  className
+);
+
+const Tag = as;
+---
+
+<Tag class={classes} {...rest}>
+  <slot />
+</Tag>

@@ -1,0 +1,77 @@
+---
+import { routes } from "@domain/urls";
+import { editorialService } from "@infrastructure/composition";
+import BaseLayout from "@presentation/layouts/BaseLayout.astro";
+import { buildBreadcrumbJsonLd } from "@presentation/seo/json-ld";
+import Container from "@ui/components/Container.astro";
+import Breadcrumbs from "@ui/components/Breadcrumbs.astro";
+import SectionHeader from "@ui/components/SectionHeader.astro";
+import Pagination from "@ui/components/Pagination.astro";
+import EmptyState from "@ui/components/EmptyState.astro";
+import PostCard from "@presentation/features/posts/PostCard.astro";
+
+export async function getStaticPaths() {
+  const categories = await editorialService.getCategoriesWithCounts(false);
+  return categories.map(({ category }) => ({
+    params: { slug: category.slug },
+  }));
+}
+
+const { slug } = Astro.params;
+const site = editorialService.getSiteConfig();
+const category = slug ? await editorialService.getCategoryBySlug(slug) : null;
+
+if (!category) {
+  return Astro.redirect("/404.html");
+}
+
+const posts = await editorialService.getPostsByCategory(category.slug);
+const page = editorialService.paginate(posts, 1);
+
+const breadcrumbItems = [
+  { label: "Inicio", href: routes.home() },
+  { label: "Categorías", href: routes.categories() },
+  { label: category.name },
+];
+---
+
+<BaseLayout
+  title={category.name}
+  description={category.description}
+  jsonLd={buildBreadcrumbJsonLd(
+    site,
+    breadcrumbItems.map((b) => ({ name: b.label, href: b.href }))
+  )}
+>
+  <Container class="py-8 sm:py-12 space-y-8">
+    <Breadcrumbs items={breadcrumbItems} />
+
+    <SectionHeader
+      headingLevel="h1"
+      eyebrow={`Categoría · ${page.totalItems} ${page.totalItems === 1 ? "artículo" : "artículos"}`}
+      title={category.name}
+      description={category.description}
+    />
+
+    {
+      page.items.length > 0 ? (
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {page.items.map((post) => (
+            <PostCard post={post} site={site} />
+          ))}
+        </div>
+      ) : (
+        <EmptyState
+          title="Sin artículos en esta categoría"
+          description="Próximamente se publicarán nuevos contenidos en esta sección."
+        />
+      )
+    }
+
+    <Pagination
+      currentPage={page.currentPage}
+      totalPages={page.totalPages}
+      getPageHref={(p) => routes.category(category.slug, p)}
+    />
+  </Container>
+</BaseLayout>

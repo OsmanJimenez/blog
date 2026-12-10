@@ -1,0 +1,7 @@
+{
+  "$schema": "../../schemas/tag.schema.json",
+  "id": "tailwind-css",
+  "slug": "tailwind-css",
+  "name": "Tailwind CSS",
+  "description": "Sistemas de diseño basados en utilidades y CSS Custom Properties con Tailwind CSS."
+}

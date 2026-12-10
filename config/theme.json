@@ -1,0 +1,44 @@
+{
+  "$schema": "../schemas/theme.schema.json",
+  "defaultMode": "system",
+  "typography": {
+    "heading": "'Newsreader Variable', Georgia, Cambria, serif",
+    "body": "'Inter Variable', system-ui, -apple-system, sans-serif",
+    "article": "'Inter Variable', system-ui, -apple-system, sans-serif",
+    "code": "'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace"
+  },
+  "radius": "0.5rem",
+  "density": "comfortable",
+  "layout": {
+    "maxWidth": "1320px",
+    "articleWidth": "68ch"
+  },
+  "light": {
+    "primary": "#1E40AF",
+    "primaryForeground": "#FFFFFF",
+    "accent": "#B45309",
+    "background": "#FAFAF8",
+    "foreground": "#141413",
+    "surface": "#FFFFFF",
+    "surfaceSubtle": "#F3F2EE",
+    "muted": "#52524E",
+    "border": "#E4E2DC",
+    "success": "#15803D",
+    "warning": "#B45309",
+    "danger": "#B91C1C"
+  },
+  "dark": {
+    "primary": "#60A5FA",
+    "primaryForeground": "#0B1120",
+    "accent": "#F59E0B",
+    "background": "#0E0E0D",
+    "foreground": "#F5F4F0",
+    "surface": "#171715",
+    "surfaceSubtle": "#20201D",
+    "muted": "#A8A79F",
+    "border": "#2B2B27",
+    "success": "#4ADE80",
+    "warning": "#FBBF24",
+    "danger": "#F87171"
+  }
+}

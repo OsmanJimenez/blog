@@ -1,0 +1,7 @@
+{
+  "$schema": "../../schemas/tag.schema.json",
+  "id": "architecture",
+  "slug": "arquitectura",
+  "name": "Arquitectura",
+  "description": "Arquitectura hexagonal, Clean Architecture y diseño mantenible de software."
+}

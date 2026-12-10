@@ -1,0 +1,50 @@
+---
+import { Calendar, Clock, User } from "@lucide/astro";
+import type { PostSummary, SiteConfig } from "@domain/entities";
+import { formatPostDate } from "@domain/publication-rules";
+import { routes } from "@domain/urls";
+
+export interface Props {
+  post: PostSummary;
+  site: SiteConfig;
+  showAuthor?: boolean;
+  class?: string;
+}
+
+const { post, site, showAuthor = true, class: className } = Astro.props;
+const formattedDate = post.publishedAt
+  ? formatPostDate(post.publishedAt, site.locale, site.timezone)
+  : null;
+---
+
+<div class:list={["flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-muted", className]}>
+  {
+    showAuthor && (
+      <a
+        href={routes.author(post.author.slug)}
+        class="inline-flex items-center gap-1.5 font-medium text-foreground/90 hover:text-primary transition-colors"
+      >
+        <User class="h-3.5 w-3.5 text-muted" aria-hidden="true" />
+        <span>{post.author.name}</span>
+      </a>
+    )
+  }
+
+  {
+    formattedDate && post.publishedAt && (
+      <time datetime={post.publishedAt} class="inline-flex items-center gap-1.5">
+        <Calendar class="h-3.5 w-3.5" aria-hidden="true" />
+        <span>{formattedDate}</span>
+      </time>
+    )
+  }
+
+  {
+    site.features.readingTime && (
+      <span class="inline-flex items-center gap-1.5 font-mono">
+        <Clock class="h-3.5 w-3.5" aria-hidden="true" />
+        <span>{post.readingMetrics.minutes} min</span>
+      </span>
+    )
+  }
+</div>

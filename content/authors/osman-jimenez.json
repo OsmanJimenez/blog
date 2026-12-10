@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/author.schema.json",
+  "id": "osman-jimenez",
+  "slug": "osman-jimenez",
+  "name": "Osman Jimenez",
+  "role": "Systems Engineer",
+  "bio": "Ingeniero de sistemas y desarrollador de software.",
+  "avatar": null,
+  "website": "https://osmanjimenez.dev",
+  "social": {
+    "github": "https://github.com/OsmanJimenez"
+  }
+}

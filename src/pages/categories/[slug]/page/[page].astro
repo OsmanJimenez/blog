@@ -1,0 +1,69 @@
+---
+import { routes } from "@domain/urls";
+import { editorialService } from "@infrastructure/composition";
+import BaseLayout from "@presentation/layouts/BaseLayout.astro";
+import Container from "@ui/components/Container.astro";
+import Breadcrumbs from "@ui/components/Breadcrumbs.astro";
+import SectionHeader from "@ui/components/SectionHeader.astro";
+import Pagination from "@ui/components/Pagination.astro";
+import PostCard from "@presentation/features/posts/PostCard.astro";
+
+export async function getStaticPaths() {
+  const site = editorialService.getSiteConfig();
+  const categories = await editorialService.getCategoriesWithCounts(false);
+  const paths: Array<{ params: { slug: string; page: string } }> = [];
+
+  for (const { category, postCount } of categories) {
+    const totalPages = Math.ceil(postCount / site.posts.pageSize);
+    for (let p = 2; p <= totalPages; p++) {
+      paths.push({ params: { slug: category.slug, page: String(p) } });
+    }
+  }
+
+  return paths;
+}
+
+const { slug, page: pageParam } = Astro.params;
+const site = editorialService.getSiteConfig();
+const category = slug ? await editorialService.getCategoryBySlug(slug) : null;
+
+if (!category) {
+  return Astro.redirect("/404.html");
+}
+
+const posts = await editorialService.getPostsByCategory(category.slug);
+const page = editorialService.paginate(posts, Number(pageParam ?? 2));
+---
+
+<BaseLayout
+  title={`${category.name} — Página ${page.currentPage}`}
+  description={category.description}
+>
+  <Container class="py-8 sm:py-12 space-y-8">
+    <Breadcrumbs
+      items={[
+        { label: "Inicio", href: routes.home() },
+        { label: "Categorías", href: routes.categories() },
+        { label: category.name, href: routes.category(category.slug) },
+        { label: `Página ${page.currentPage}` },
+      ]}
+    />
+
+    <SectionHeader
+      headingLevel="h1"
+      eyebrow={`Categoría · Página ${page.currentPage} de ${page.totalPages}`}
+      title={category.name}
+      description={category.description}
+    />
+
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {page.items.map((post) => <PostCard post={post} site={site} />)}
+    </div>
+
+    <Pagination
+      currentPage={page.currentPage}
+      totalPages={page.totalPages}
+      getPageHref={(p) => routes.category(category.slug, p)}
+    />
+  </Container>
+</BaseLayout>

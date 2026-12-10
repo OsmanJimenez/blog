@@ -1,0 +1,7 @@
+{
+  "$schema": "../../schemas/tag.schema.json",
+  "id": "seo",
+  "slug": "seo-tecnico",
+  "name": "SEO Técnico",
+  "description": "Indexabilidad, datos estructurados, rendimiento y arquitectura SEO."
+}

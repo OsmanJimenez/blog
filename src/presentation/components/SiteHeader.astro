@@ -1,0 +1,183 @@
+---
+import { Menu, Search, X } from "@lucide/astro";
+import type { SiteConfig } from "@domain/entities";
+import { isActiveRoute, routes } from "@domain/urls";
+import Container from "@ui/components/Container.astro";
+import ThemeToggle from "@ui/components/ThemeToggle.astro";
+
+export interface Props {
+  site: SiteConfig;
+  currentPathname: string;
+}
+
+const { site, currentPathname } = Astro.props;
+---
+
+<header
+  class="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-sm"
+  data-pagefind-ignore
+>
+  <Container>
+    <div class="flex h-15 items-center justify-between gap-3">
+      <!-- Brand -->
+      <a
+        href={routes.home()}
+        class="flex items-center gap-2.5 text-foreground hover:opacity-90 transition-opacity min-w-0"
+      >
+        <img
+          src={site.identity.logo}
+          alt=""
+          width="30"
+          height="30"
+          class="h-7.5 w-7.5 shrink-0"
+        />
+        <span class="font-heading text-lg font-semibold tracking-tight truncate">
+          <span class="hidden sm:inline">{site.name}</span>
+          <span class="sm:hidden">{site.shortName}</span>
+        </span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-1">
+        {
+          site.navigation.map((item) => {
+            const active = isActiveRoute(currentPathname, item.href);
+            return (
+              <a
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                class:list={[
+                  "rounded-[var(--radius-base)] px-3 py-1.5 text-sm font-medium transition-colors",
+                  active
+                    ? "bg-surface-subtle text-foreground"
+                    : "text-muted hover:text-foreground hover:bg-surface-subtle/60",
+                ]}
+              >
+                {item.label}
+              </a>
+            );
+          })
+        }
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2">
+        {
+          site.features.search && (
+            <a
+              href={routes.search()}
+              data-open-search
+              aria-label="Buscar artículos (Ctrl+K)"
+              class="inline-flex h-9 items-center gap-2 rounded-[var(--radius-base)] border border-border bg-surface px-2.5 sm:px-3 text-xs sm:text-sm text-muted hover:text-foreground hover:border-foreground/30 transition-colors"
+            >
+              <Search class="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span class="hidden sm:inline">Buscar</span>
+              <kbd class="hidden lg:inline-flex items-center rounded border border-border bg-surface-subtle px-1.5 py-0.5 font-mono text-[10px] text-muted">
+                Ctrl K
+              </kbd>
+            </a>
+          )
+        }
+
+        {site.features.darkMode && <ThemeToggle class="hidden sm:inline-flex" />}
+
+        <!-- Mobile Menu Toggle (works progressively; links remain accessible) -->
+        <button
+          type="button"
+          data-mobile-menu-toggle
+          aria-expanded="false"
+          aria-controls="mobile-nav-panel"
+          aria-label="Abrir menú de navegación"
+          class="inline-flex md:hidden h-9 w-9 items-center justify-center rounded-[var(--radius-base)] border border-border bg-surface text-foreground hover:bg-surface-subtle transition-colors cursor-pointer"
+        >
+          <Menu class="h-4 w-4" data-icon-open aria-hidden="true" />
+          <X class="h-4 w-4 hidden" data-icon-close aria-hidden="true" />
+        </button>
+      </div>
+    </div>
+  </Container>
+
+  <!-- Mobile Drawer Panel -->
+  <div
+    id="mobile-nav-panel"
+    hidden
+    class="md:hidden border-t border-border bg-surface"
+  >
+    <Container class="py-4 space-y-3">
+      <nav aria-label="Navegación móvil" class="flex flex-col gap-1">
+        {
+          site.navigation.map((item) => {
+            const active = isActiveRoute(currentPathname, item.href);
+            return (
+              <a
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                class:list={[
+                  "rounded-[var(--radius-base)] px-3 py-2.5 text-sm font-medium transition-colors",
+                  active
+                    ? "bg-surface-subtle text-foreground"
+                    : "text-muted hover:text-foreground hover:bg-surface-subtle/60",
+                ]}
+              >
+                {item.label}
+              </a>
+            );
+          })
+        }
+      </nav>
+      {
+        site.features.darkMode && (
+          <div class="flex items-center justify-between border-t border-border pt-3">
+            <span class="text-xs font-medium text-muted">Tema visual</span>
+            <ThemeToggle />
+          </div>
+        )
+      }
+    </Container>
+  </div>
+
+  <!-- Fallback static navigation for no-JS mobile users -->
+  <noscript>
+    <div class="md:hidden border-t border-border bg-surface">
+      <Container class="py-2">
+        <nav aria-label="Navegación móvil sin JavaScript" class="flex flex-wrap gap-3 text-xs">
+          {
+            site.navigation.map((item) => (
+              <a href={item.href} class="text-foreground underline underline-offset-4">
+                {item.label}
+              </a>
+            ))
+          }
+        </nav>
+      </Container>
+    </div>
+  </noscript>
+</header>
+
+<script>
+  const toggleBtn = document.querySelector<HTMLButtonElement>("[data-mobile-menu-toggle]");
+  const panel = document.getElementById("mobile-nav-panel");
+  const iconOpen = toggleBtn?.querySelector("[data-icon-open]");
+  const iconClose = toggleBtn?.querySelector("[data-icon-close]");
+
+  function setMenuOpen(open: boolean) {
+    if (!toggleBtn || !panel) return;
+    panel.hidden = !open;
+    toggleBtn.setAttribute("aria-expanded", String(open));
+    toggleBtn.setAttribute("aria-label", open ? "Cerrar menú de navegación" : "Abrir menú de navegación");
+    iconOpen?.classList.toggle("hidden", open);
+    iconClose?.classList.toggle("hidden", !open);
+  }
+
+  toggleBtn?.addEventListener("click", () => {
+    const isOpen = toggleBtn.getAttribute("aria-expanded") === "true";
+    setMenuOpen(!isOpen);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && toggleBtn?.getAttribute("aria-expanded") === "true") {
+      setMenuOpen(false);
+      toggleBtn.focus();
+    }
+  });
+</script>

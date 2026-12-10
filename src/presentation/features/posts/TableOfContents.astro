@@ -1,0 +1,71 @@
+---
+import { List } from "@lucide/astro";
+import type { TocHeading } from "@domain/entities";
+
+export interface Props {
+  headings: readonly TocHeading[];
+  mode?: "desktop" | "mobile";
+}
+
+const { headings, mode = "desktop" } = Astro.props;
+
+if (headings.length === 0) return;
+---
+
+{
+  mode === "mobile" ? (
+    <details
+      class="lg:hidden rounded-[var(--radius-base)] border border-border bg-surface p-4"
+      data-pagefind-ignore
+    >
+      <summary class="flex cursor-pointer list-none items-center justify-between text-sm font-semibold text-foreground">
+        <span class="inline-flex items-center gap-2">
+          <List class="h-4 w-4 text-primary" aria-hidden="true" />
+          <span>Tabla de contenido</span>
+        </span>
+        <span class="font-mono text-xs text-muted">{headings.length} secciones</span>
+      </summary>
+      <nav aria-label="Tabla de contenido" class="mt-3 border-t border-border pt-3">
+        <ul class="space-y-2 text-sm">
+          {headings.map((h) => (
+            <li class={h.depth === 3 ? "pl-4" : ""}>
+              <a
+                href={`#${h.slug}`}
+                class="text-muted hover:text-primary transition-colors block py-0.5"
+              >
+                {h.text}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </details>
+  ) : (
+    <aside
+      aria-label="Tabla de contenido"
+      class="hidden lg:block sticky top-24 max-h-[calc(100dvh-7rem)] overflow-y-auto pr-2"
+      data-pagefind-ignore
+    >
+      <p class="mb-3 font-mono text-xs font-semibold tracking-wider uppercase text-muted">
+        En este artículo
+      </p>
+      <nav>
+        <ul class="space-y-2 border-l border-border text-sm">
+          {headings.map((h) => (
+            <li>
+              <a
+                href={`#${h.slug}`}
+                class:list={[
+                  "block border-l-2 border-transparent -ml-px py-0.5 text-muted hover:text-foreground hover:border-primary/60 transition-colors leading-snug",
+                  h.depth === 3 ? "pl-6 text-xs" : "pl-3.5",
+                ]}
+              >
+                {h.text}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </aside>
+  )
+}
