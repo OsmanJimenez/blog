@@ -8,7 +8,11 @@
   "category": "categories/infrastructure.json",
   "tags": ["tags/cloudflare.json", "tags/architecture.json", "tags/developer-tools.json"],
   "content": "./content.md",
-  "cover": null,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Tiras de papel de distintos tamaños caen en un único recipiente de medición.",
+    "credit": "Ilustración editorial original"
+  },
   "type": "guide",
   "status": "published",
   "featured": false,

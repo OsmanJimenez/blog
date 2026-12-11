@@ -13,7 +13,11 @@
     "tags/local-ai.json"
   ],
   "content": "./content.md",
-  "cover": null,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Un sobre pasa por la ranura de un buzón mientras una fotografía queda afuera.",
+    "credit": "Ilustración editorial original"
+  },
   "type": "troubleshooting",
   "status": "published",
   "featured": false,
