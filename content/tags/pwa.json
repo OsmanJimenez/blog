@@ -1,0 +1,7 @@
+{
+  "$schema": "../../schemas/tag.schema.json",
+  "id": "pwa",
+  "slug": "pwa",
+  "name": "PWA",
+  "description": "Progressive Web Apps, instalación en navegador, Web App Manifest y Service Workers."
+}

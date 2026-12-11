@@ -37,7 +37,7 @@ async function main() {
       const diffRange = process.env.INDEXNOW_DIFF_RANGE || "HEAD~1..HEAD";
       const diffOutput = execSync(`git diff --name-only ${diffRange}`, { encoding: "utf-8" });
       for (const line of diffOutput.split(/\r?\n/)) {
-        const match = line.trim().match(/^content\/posts\/(?:[^/]+\/)?([^/]+)\/(?:post\.json|content\.md)$/);
+        const match = line.trim().match(/^content\/posts\/(?:.+\/)?([^/]+)\/(?:post\.json|content\.md)$/);
         if (match?.[1]) {
           urlSet.add(`${baseUrl}/posts/${encodeURIComponent(match[1])}/`);
         }

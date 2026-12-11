@@ -1,0 +1,7 @@
+{
+  "$schema": "../../schemas/tag.schema.json",
+  "id": "design-systems",
+  "slug": "design-systems",
+  "name": "Design Systems",
+  "description": "Tokens visuales, librerías de componentes reutilizables, accesibilidad y gobierno de UI."
+}

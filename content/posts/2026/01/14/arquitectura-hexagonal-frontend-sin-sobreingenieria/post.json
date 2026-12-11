@@ -1,0 +1,39 @@
+{
+  "$schema": "../../../../../../schemas/post.schema.json",
+  "id": "arquitectura-hexagonal-frontend-sin-sobreingenieria",
+  "slug": "arquitectura-hexagonal-frontend-sin-sobreingenieria",
+  "title": "Arquitectura hexagonal en frontend: cómo aplicarla sin sobreingeniería",
+  "description": "Criterios prácticos para aplicar puertos, adaptadores y dominio puro en frontend con TypeScript sin caer en abstracciones innecesarias.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/architecture.json",
+    "tags/frontend.json",
+    "tags/typescript.json"
+  ],
+  "content": "./content.md",
+  "cover": null,
+  "type": "guide",
+  "status": "published",
+  "featured": true,
+  "publishedAt": "2026-01-14T09:00:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "Hexagonal Architecture — Alistair Cockburn",
+      "url": "https://alistair.cockburn.us/hexagonal-architecture/"
+    },
+    {
+      "title": "The Clean Architecture — Robert C. Martin",
+      "url": "https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html"
+    },
+    {
+      "title": "TypeScript Handbook — Structural Typing",
+      "url": "https://www.typescriptlang.org/docs/handbook/type-compatibility.html"
+    },
+    {
+      "title": "Martin Fowler — Presentation Domain Data Layering",
+      "url": "https://martinfowler.com/bliki/PresentationDomainDataLayering.html"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "../../../../../../schemas/post.schema.json",
+  "id": "por-que-mi-pwa-no-muestra-boton-instalacion",
+  "slug": "por-que-mi-pwa-no-muestra-boton-instalacion",
+  "title": "¿Por qué mi PWA no muestra el botón de instalación?",
+  "description": "Guía de troubleshooting actualizada para diagnosticar por qué una PWA no dispara beforeinstallprompt ni muestra instalación en Chrome, Edge, Safari y Firefox.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/pwa.json",
+    "tags/frontend.json",
+    "tags/web-performance.json"
+  ],
+  "content": "./content.md",
+  "cover": null,
+  "type": "troubleshooting",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-04-15T11:00:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "web.dev — What does it take to be installable?",
+      "url": "https://web.dev/articles/install-criteria"
+    },
+    {
+      "title": "Chrome for Developers — Bypassing the service worker fetch handler requirement",
+      "url": "https://developer.chrome.com/blog/update-on-no-op-fetch-handlers"
+    },
+    {
+      "title": "MDN Web Docs — Making PWAs installable",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable"
+    },
+    {
+      "title": "MDN Web Docs — Window: beforeinstallprompt event",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/beforeinstallprompt_event"
+    }
+  ]
+}

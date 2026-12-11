@@ -1,0 +1,44 @@
+{
+  "$schema": "../../../../../../schemas/post.schema.json",
+  "id": "aplicaciones-web-utiles-sin-backend-ni-base-de-datos",
+  "slug": "aplicaciones-web-utiles-sin-backend-ni-base-de-datos",
+  "title": "Cómo construir aplicaciones web útiles sin backend ni base de datos",
+  "description": "Guía arquitectónica sobre qué productos web pueden operar localmente en el navegador con IndexedDB, Web Workers y WebAssembly, y cuándo sí necesitas servidor.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/infrastructure.json",
+  "tags": [
+    "tags/architecture.json",
+    "tags/web-performance.json",
+    "tags/offline-first.json",
+    "tags/webassembly.json"
+  ],
+  "content": "./content.md",
+  "cover": null,
+  "type": "guide",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-02-04T09:30:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "MDN Web Docs — Storage APIs & Quotas",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria"
+    },
+    {
+      "title": "MDN Web Docs — Using Web Workers",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers"
+    },
+    {
+      "title": "MDN Web Docs — WebAssembly",
+      "url": "https://developer.mozilla.org/en-US/docs/WebAssembly"
+    },
+    {
+      "title": "MDN Web Docs — File API",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/File_API"
+    },
+    {
+      "title": "Astro Documentation — Static Site Generation",
+      "url": "https://docs.astro.build/en/basics/rendering-modes/"
+    }
+  ]
+}

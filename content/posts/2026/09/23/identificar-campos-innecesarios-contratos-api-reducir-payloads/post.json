@@ -1,0 +1,40 @@
+{
+  "$schema": "../../../../../../schemas/post.schema.json",
+  "id": "identificar-campos-innecesarios-contratos-api-reducir-payloads",
+  "slug": "identificar-campos-innecesarios-contratos-api-reducir-payloads",
+  "title": "Cómo identificar campos innecesarios en contratos API y reducir payloads",
+  "description": "Metodología paso a paso para auditar contratos DTO entre backend y frontend, evitar falsos positivos y eliminar campos no utilizados de forma segura.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/api-design.json",
+    "tags/typescript.json",
+    "tags/frontend.json",
+    "tags/web-performance.json"
+  ],
+  "content": "./content.md",
+  "cover": null,
+  "type": "guide",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-09-23T10:00:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "TypeScript Compiler API — Using the Compiler API",
+      "url": "https://github.com/microsoft/TypeScript/wiki/Using-the-Compiler-API"
+    },
+    {
+      "title": "MDN Web Docs — Proxy",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy"
+    },
+    {
+      "title": "Martin Fowler — Parallel Change (Expand and Contract)",
+      "url": "https://martinfowler.com/bliki/ParallelChange.html"
+    },
+    {
+      "title": "JSON:API Specification — Sparse Fieldsets",
+      "url": "https://jsonapi.org/format/#fetching-sparse-fieldsets"
+    }
+  ]
+}

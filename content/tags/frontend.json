@@ -1,0 +1,7 @@
+{
+  "$schema": "../../schemas/tag.schema.json",
+  "id": "frontend",
+  "slug": "frontend",
+  "name": "Frontend",
+  "description": "Ingeniería de interfaces web, estado, arquitectura cliente y rendimiento en navegador."
+}

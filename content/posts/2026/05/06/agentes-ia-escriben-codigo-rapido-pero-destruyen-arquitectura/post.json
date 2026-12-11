@@ -1,0 +1,35 @@
+{
+  "$schema": "../../../../../../schemas/post.schema.json",
+  "id": "agentes-ia-escriben-codigo-rapido-pero-destruyen-arquitectura",
+  "slug": "agentes-ia-escriben-codigo-rapido-pero-destruyen-arquitectura",
+  "title": "Los agentes de IA pueden escribir código rápido, pero también destruir una arquitectura",
+  "description": "Análisis editorial sobre por qué delegar software sin fronteras arquitectónicas a agentes autónomos acelera la deuda técnica y cómo gobernarlos con criterio.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/artificial-intelligence.json",
+  "tags": [
+    "tags/ai-workflows.json",
+    "tags/architecture.json",
+    "tags/typescript.json"
+  ],
+  "content": "./content.md",
+  "cover": null,
+  "type": "opinion",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-05-06T09:00:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "GitClear — AI Copilot Code Quality Research",
+      "url": "https://www.gitclear.com/coding_on_copilot_data_shows_ais_downward_pressure_on_code_quality"
+    },
+    {
+      "title": "Martin Fowler — Technical Debt Quadrant",
+      "url": "https://martinfowler.com/bliki/TechnicalDebtQuadrant.html"
+    },
+    {
+      "title": "AGENTS.md Open Specification",
+      "url": "https://agents.md/"
+    }
+  ]
+}

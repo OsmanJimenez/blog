@@ -1,0 +1,40 @@
+{
+  "$schema": "../../../../../../schemas/post.schema.json",
+  "id": "microfrontends-cuando-aportan-valor-y-cuando-son-problema",
+  "slug": "microfrontends-cuando-aportan-valor-y-cuando-son-problema",
+  "title": "Microfrontends: cuándo aportan valor y cuándo se convierten en un problema",
+  "description": "Análisis de trade-offs entre microfrontends y monolito modular: límites de equipo, despliegue independiente, dependencias compartidas y costos ocultos.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/microfrontends.json",
+    "tags/architecture.json",
+    "tags/frontend.json",
+    "tags/typescript.json"
+  ],
+  "content": "./content.md",
+  "cover": null,
+  "type": "comparison",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-02-25T10:00:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "Martin Fowler — Micro Frontends (Cam Jackson)",
+      "url": "https://martinfowler.com/articles/micro-frontends.html"
+    },
+    {
+      "title": "Module Federation Documentation",
+      "url": "https://module-federation.io/"
+    },
+    {
+      "title": "Micro Frontends in Action — Michael Geers (Concept Overview)",
+      "url": "https://micro-frontends.org/"
+    },
+    {
+      "title": "Web.dev — Core Web Vitals",
+      "url": "https://web.dev/articles/vitals"
+    }
+  ]
+}

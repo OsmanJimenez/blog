@@ -1,0 +1,7 @@
+{
+  "$schema": "../../schemas/tag.schema.json",
+  "id": "github-pages",
+  "slug": "github-pages",
+  "name": "GitHub Pages",
+  "description": "Publicación de sitios estáticos mediante GitHub Pages y automatización con GitHub Actions."
+}

@@ -1,0 +1,7 @@
+{
+  "$schema": "../../schemas/tag.schema.json",
+  "id": "api-design",
+  "slug": "api-design",
+  "name": "Contratos API",
+  "description": "Diseño, evolución, auditoría y optimización de payloads y contratos entre frontend y backend."
+}

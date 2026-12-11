@@ -1,0 +1,48 @@
+{
+  "$schema": "../../../../../../schemas/post.schema.json",
+  "id": "procesar-pdf-imagenes-videos-navegador-limites",
+  "slug": "procesar-pdf-imagenes-videos-navegador-limites",
+  "title": "Procesar PDF, imágenes y videos directamente desde el navegador: posibilidades y límites",
+  "description": "Investigación técnica sobre File API, Web Workers, WebAssembly, OffscreenCanvas, WebCodecs, PDF.js, pdf-lib y FFmpeg.wasm: matriz de capacidades y límites reales.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/digital-tools.json",
+  "tags": [
+    "tags/webassembly.json",
+    "tags/web-performance.json",
+    "tags/frontend.json",
+    "tags/architecture.json"
+  ],
+  "content": "./content.md",
+  "cover": null,
+  "type": "research",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-06-10T10:00:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "MDN Web Docs — WebCodecs API",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebCodecs_API"
+    },
+    {
+      "title": "MDN Web Docs — OffscreenCanvas",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvas"
+    },
+    {
+      "title": "Mozilla PDF.js Repository",
+      "url": "https://github.com/mozilla/pdf.js"
+    },
+    {
+      "title": "pdf-lib Documentation",
+      "url": "https://pdf-lib.js.org/"
+    },
+    {
+      "title": "FFmpeg.wasm Official Documentation",
+      "url": "https://ffmpegwasm.netlify.app/"
+    },
+    {
+      "title": "MDN Web Docs — Streams API",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Streams_API"
+    }
+  ]
+}

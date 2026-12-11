@@ -1,0 +1,7 @@
+{
+  "$schema": "../../schemas/tag.schema.json",
+  "id": "webassembly",
+  "slug": "webassembly",
+  "name": "WebAssembly",
+  "description": "Ejecución de binarios compilados en el navegador para procesamiento intensivo y multimedia."
+}

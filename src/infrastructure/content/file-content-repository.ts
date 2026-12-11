@@ -64,20 +64,26 @@ export class FileContentRepository implements ContentRepository {
   private readonly contentDir: string;
   private readonly publicDir: string;
   private readonly referenceDate: Date;
+  private readonly useCache: boolean;
   private indexPromise: Promise<ContentIndex> | null = null;
   private readonly renderedPostCache = new Map<string, Post>();
   private readonly renderedPageCache = new Map<string, StaticPage>();
 
   constructor(
     rootDir: string = process.cwd(),
-    options?: { referenceDate?: Date; contentDir?: string; publicDir?: string }
+    options?: { referenceDate?: Date; contentDir?: string; publicDir?: string; useCache?: boolean }
   ) {
     this.contentDir = options?.contentDir ?? resolve(rootDir, "content");
     this.publicDir = options?.publicDir ?? resolve(rootDir, "public");
     this.referenceDate = options?.referenceDate ?? new Date();
+    const isDevServer = Boolean((import.meta as { env?: { DEV?: boolean } }).env?.DEV);
+    this.useCache = options?.useCache ?? !isDevServer;
   }
 
   private async ensureIndex(): Promise<ContentIndex> {
+    if (!this.useCache) {
+      return this.buildIndex();
+    }
     if (!this.indexPromise) {
       this.indexPromise = this.buildIndex();
     }
@@ -225,8 +231,10 @@ export class FileContentRepository implements ContentRepository {
   }
 
   async getPostBySlug(slug: string): Promise<Post | null> {
-    const cached = this.renderedPostCache.get(slug);
-    if (cached) return cached;
+    if (this.useCache) {
+      const cached = this.renderedPostCache.get(slug);
+      if (cached) return cached;
+    }
 
     const index = await this.ensureIndex();
     const entry = index.postsBySlug.get(slug);
@@ -246,7 +254,9 @@ export class FileContentRepository implements ContentRepository {
       headings: processed.headings,
     };
 
-    this.renderedPostCache.set(slug, post);
+    if (this.useCache) {
+      this.renderedPostCache.set(slug, post);
+    }
     return post;
   }
 
@@ -281,8 +291,10 @@ export class FileContentRepository implements ContentRepository {
   }
 
   async getStaticPage(slug: string): Promise<StaticPage | null> {
-    const cached = this.renderedPageCache.get(slug);
-    if (cached) return cached;
+    if (this.useCache) {
+      const cached = this.renderedPageCache.get(slug);
+      if (cached) return cached;
+    }
 
     const pagesDir = resolve(this.contentDir, "pages");
     let jsonPath: string;
@@ -312,7 +324,9 @@ export class FileContentRepository implements ContentRepository {
       headings: processed.headings,
     };
 
-    this.renderedPageCache.set(slug, page);
+    if (this.useCache) {
+      this.renderedPageCache.set(slug, page);
+    }
     return page;
   }
 }

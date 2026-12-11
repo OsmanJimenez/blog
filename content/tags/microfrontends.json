@@ -1,0 +1,7 @@
+{
+  "$schema": "../../schemas/tag.schema.json",
+  "id": "microfrontends",
+  "slug": "microfrontends",
+  "name": "Microfrontends",
+  "description": "Composición de aplicaciones frontend independientes, fronteras de equipo y trade-offs arquitectónicos."
+}

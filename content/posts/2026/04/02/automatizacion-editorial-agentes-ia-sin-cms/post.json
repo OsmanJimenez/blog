@@ -1,0 +1,27 @@
+{
+  "$schema": "../../../../../../schemas/post.schema.json",
+  "id": "automatizacion-editorial-agentes-ia-sin-cms",
+  "slug": "automatizacion-editorial-agentes-ia-sin-cms",
+  "title": "Flujo editorial automatizado con agentes de IA sobre Git y sin CMS",
+  "description": "Cómo diseñar contratos estrictos, validaciones automáticas y despliegue programado en GitHub Actions para publicar artículos sin intervenir el código fuente.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/artificial-intelligence.json",
+  "tags": [
+    "tags/ai-workflows.json",
+    "tags/architecture.json",
+    "tags/typescript.json"
+  ],
+  "content": "./content.md",
+  "cover": null,
+  "type": "research",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-04-02T15:00:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "GitHub Actions Documentation",
+      "url": "https://docs.github.com/en/actions"
+    }
+  ]
+}

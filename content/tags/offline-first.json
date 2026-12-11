@@ -1,0 +1,7 @@
+{
+  "$schema": "../../schemas/tag.schema.json",
+  "id": "offline-first",
+  "slug": "offline-first",
+  "name": "Offline-First",
+  "description": "Aplicaciones resilientes sin conexión basadas en IndexedDB, almacenamiento local y sincronización."
+}

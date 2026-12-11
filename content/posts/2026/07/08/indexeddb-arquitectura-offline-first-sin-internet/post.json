@@ -1,0 +1,40 @@
+{
+  "$schema": "../../../../../../schemas/post.schema.json",
+  "id": "indexeddb-arquitectura-offline-first-sin-internet",
+  "slug": "indexeddb-arquitectura-offline-first-sin-internet",
+  "title": "IndexedDB y arquitectura offline-first: cómo construir aplicaciones que funcionen sin Internet",
+  "description": "Tutorial paso a paso en TypeScript con IndexedDB y Dexie.js: esquemas versionados, transacciones CRUD, cola de sincronización, persistencia y respaldos.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/offline-first.json",
+    "tags/typescript.json",
+    "tags/frontend.json",
+    "tags/architecture.json"
+  ],
+  "content": "./content.md",
+  "cover": null,
+  "type": "tutorial",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-07-08T09:30:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "MDN Web Docs — IndexedDB API",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API"
+    },
+    {
+      "title": "Dexie.js Official Documentation",
+      "url": "https://dexie.org/docs/Tutorial/Getting-started"
+    },
+    {
+      "title": "MDN Web Docs — StorageManager.persist()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/StorageManager/persist"
+    },
+    {
+      "title": "web.dev — Storage for the Web",
+      "url": "https://web.dev/articles/storage-for-the-web"
+    }
+  ]
+}

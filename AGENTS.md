@@ -26,10 +26,10 @@ Este documento define las reglas permanentes para agentes de desarrollo y agente
 
 Un agente editorial solo debe crear o modificar archivos dentro de:
 
-- `content/posts/<slug>/post.json`
-- `content/posts/<slug>/content.md`
-- `content/posts/<slug>/cover.webp` (opcional)
-- `content/posts/<slug>/assets/*` (opcional, solo `.webp`, `.png`, `.jpg`, `.jpeg`, `.avif`)
+- `content/posts/<YYYY>/<MM>/<DD>/<slug>/post.json`
+- `content/posts/<YYYY>/<MM>/<DD>/<slug>/content.md`
+- `content/posts/<YYYY>/<MM>/<DD>/<slug>/cover.webp` (opcional)
+- `content/posts/<YYYY>/<MM>/<DD>/<slug>/assets/*` (opcional, solo `.webp`, `.png`, `.jpg`, `.jpeg`, `.avif`)
 - `content/tags/<slug>.json` (solo si no existe ya una etiqueta equivalente)
 
 ### Operaciones fuera de alcance de agentes editoriales
@@ -45,17 +45,17 @@ Durante tareas de redacción, un agente editorial **NO debe modificar**:
 
 ### Cómo crear una publicación
 
-1. Genera el borrador inicial:
+1. Genera el borrador inicial (opcionalmente pasa `--date YYYY-MM-DD`; por defecto usa la fecha actual):
    ```bash
-   pnpm content:new --slug mi-articulo --title "Título del artículo" --category software --author editorial-team
+   pnpm content:new --slug mi-articulo --title "Título del artículo" --category software --author editorial-team --date 2026-04-15
    ```
-2. Edita `content/posts/<slug>/post.json` referenciando únicamente entidades existentes:
+2. Edita `content/posts/<YYYY>/<MM>/<DD>/<slug>/post.json` referenciando únicamente entidades existentes:
    - `author`: `"authors/<id>.json"`
    - `category`: `"categories/<id>.json"`
    - `tags`: `["tags/<id>.json", ...]` (1 a 8 etiquetas normalizadas, sin duplicados semánticos)
    - `status`: `"draft"` | `"scheduled"` | `"published"` | `"archived"`
    - `publishedAt`: obligatorio en formato ISO 8601 cuando `status` es `"published"` o `"scheduled"` (ej. `"2026-04-10T09:00:00-05:00"`).
-3. Redacta `content/posts/<slug>/content.md`:
+3. Redacta `content/posts/<YYYY>/<MM>/<DD>/<slug>/content.md`:
    - **NO uses Front Matter (`---`).**
    - **NO agregues un encabezado H1 (`#`)** — el layout lo renderiza desde `post.json`. Usa `##`, `###`, `####`.
    - Markdown permitido: estándar, GFM (tablas, listas, checklists, notas al pie), bloques de código con Expressive Code (` ```ts title="archivo.ts" `), y callouts (`:::tip`, `:::note`, `:::info`, `:::warning`, `:::caution`).

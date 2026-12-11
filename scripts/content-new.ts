@@ -22,7 +22,18 @@ const category = parseArg("--category", "software");
 const author = parseArg("--author", "editorial-team");
 const type = parseArg("--type", "article");
 
-const postDir = resolve(process.cwd(), "content", "posts", slug);
+const now = new Date();
+const defaultDate = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+const dateArg = parseArg("--date", defaultDate);
+const dateMatch = dateArg.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+if (!dateMatch) {
+  console.error(`Error: Formato de --date inválido ('${dateArg}'). Usa YYYY-MM-DD (ej. 2026-04-15).`);
+  process.exit(1);
+}
+const [, year, month, day] = dateMatch;
+
+const relativePostDir = `content/posts/${year}/${month}/${day}/${slug}`;
+const postDir = resolve(process.cwd(), "content", "posts", year!, month!, day!, slug);
 if (existsSync(postDir)) {
   console.error(`Error: Ya existe una publicación en ${postDir}`);
   process.exit(1);
@@ -31,7 +42,7 @@ if (existsSync(postDir)) {
 mkdirSync(postDir, { recursive: true });
 
 const postJson = {
-  $schema: "../../../schemas/post.schema.json",
+  $schema: "../../../../../../schemas/post.schema.json",
   id: slug,
   slug,
   title,
@@ -61,7 +72,7 @@ Recuerda ejecutar \`pnpm content:validate\` antes de cambiar el estado a \`publi
 writeFileSync(resolve(postDir, "post.json"), `${JSON.stringify(postJson, null, 2)}\n`, "utf-8");
 writeFileSync(resolve(postDir, "content.md"), contentMd, "utf-8");
 
-console.log(`Borrador creado en content/posts/${slug}/`);
+console.log(`Borrador creado en ${relativePostDir}/`);
 console.log("Siguientes pasos:");
-console.log(`  1. Edita content/posts/${slug}/post.json y content/posts/${slug}/content.md`);
+console.log(`  1. Edita ${relativePostDir}/post.json y ${relativePostDir}/content.md`);
 console.log("  2. Ejecuta: pnpm content:validate");

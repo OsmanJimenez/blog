@@ -1,0 +1,40 @@
+{
+  "$schema": "../../../../../../schemas/post.schema.json",
+  "id": "disenar-libreria-componentes-sin-convertirla-en-carga",
+  "slug": "disenar-libreria-componentes-sin-convertirla-en-carga",
+  "title": "Cómo diseñar una librería de componentes que no termine siendo una carga",
+  "description": "Guía práctica de Design Systems: tokens semánticos, primitivas accesibles, composición sobre herencia, versionado y errores que generan acoplamiento.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/design-systems.json",
+    "tags/frontend.json",
+    "tags/architecture.json",
+    "tags/typescript.json"
+  ],
+  "content": "./content.md",
+  "cover": null,
+  "type": "guide",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-03-18T09:00:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "W3C WAI-ARIA Authoring Practices Guide (APG)",
+      "url": "https://www.w3.org/WAI/ARIA/apg/"
+    },
+    {
+      "title": "Design Tokens Community Group — Specification",
+      "url": "https://www.designtokens.org/"
+    },
+    {
+      "title": "Semantic Versioning 2.0.0",
+      "url": "https://semver.org/"
+    },
+    {
+      "title": "MDN Web Docs — Using CSS Custom Properties",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties"
+    }
+  ]
+}

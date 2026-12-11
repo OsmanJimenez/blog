@@ -1,0 +1,40 @@
+{
+  "$schema": "../../../../../../schemas/post.schema.json",
+  "id": "cloudflare-vs-github-pages-desplegar-proyectos-independientes",
+  "slug": "cloudflare-vs-github-pages-desplegar-proyectos-independientes",
+  "title": "Cloudflare vs GitHub Pages: dónde desplegar proyectos web independientes",
+  "description": "Comparativa técnica entre GitHub Pages, Cloudflare Pages y Cloudflare Workers Static Assets: cuotas gratuitas, uso comercial, límites y despliegue con GitHub Actions.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/infrastructure.json",
+  "tags": [
+    "tags/cloudflare.json",
+    "tags/github-pages.json",
+    "tags/web-performance.json",
+    "tags/architecture.json"
+  ],
+  "content": "./content.md",
+  "cover": null,
+  "type": "comparison",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-08-19T09:00:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "GitHub Docs — About GitHub Pages (Usage Limits & Terms)",
+      "url": "https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages"
+    },
+    {
+      "title": "Cloudflare Pages — Limits & Free Plan",
+      "url": "https://developers.cloudflare.com/pages/platform/limits/"
+    },
+    {
+      "title": "Cloudflare Workers — Static Assets",
+      "url": "https://developers.cloudflare.com/workers/static-assets/"
+    },
+    {
+      "title": "GitHub Actions — Billing & Free Minutes",
+      "url": "https://docs.github.com/en/billing/managing-billing-for-your-products/about-billing-for-github-actions"
+    }
+  ]
+}
