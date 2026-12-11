@@ -13,7 +13,11 @@
     "tags/local-ai.json"
   ],
   "content": "./content.md",
-  "cover": null,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Sobre un banco hay herramientas de precisión de distintos tamaños para trabajos diferentes.",
+    "credit": "Ilustración editorial original"
+  },
   "type": "research",
   "status": "published",
   "featured": false,

@@ -12,7 +12,11 @@
     "tags/android.json"
   ],
   "content": "./content.md",
-  "cover": null,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Una misma flor aparece en tres soportes distintos sobre una mesa de impresión.",
+    "credit": "Ilustración editorial original"
+  },
   "type": "guide",
   "status": "published",
   "featured": false,
