@@ -1,0 +1,39 @@
+{
+  "$schema": "../../../../../../schemas/post.schema.json",
+  "id": "chrome-159-accent-color-formularios-css",
+  "slug": "chrome-159-accent-color-formularios-css",
+  "title": "Chrome 159: qué cambia en accent-color y los formularios CSS",
+  "description": "Chrome 159 alinea AccentColor con el acento CSS de cada elemento. Aprende a probar el cambio, conservar el contraste y ofrecer un fallback fiable.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": ["tags/frontend.json", "tags/design-systems.json", "tags/developer-tools.json"],
+  "content": "./content.md",
+  "cover": null,
+  "type": "article",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-12-11T02:00:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "Chrome Releases: lanzamiento estable de Chrome 159 para escritorio",
+      "url": "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html"
+    },
+    {
+      "title": "Chrome Platform Status: notas de Chrome 159",
+      "url": "https://chromestatus.com/release-notes/159"
+    },
+    {
+      "title": "W3C: CSS Color Module Level 4",
+      "url": "https://www.w3.org/TR/2026/CRD-css-color-4-20261207/"
+    },
+    {
+      "title": "Web Platform Tests: resolución de AccentColorText",
+      "url": "https://wpt.fyi/results/css/css-ui/accent-color-text-keyword-resolution.html"
+    },
+    {
+      "title": "web.dev en español: accent-color en CSS",
+      "url": "https://web.dev/articles/accent-color?hl=es-419"
+    }
+  ]
+}

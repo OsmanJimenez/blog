@@ -1,0 +1,39 @@
+{
+  "$schema": "../../../../../../schemas/post.schema.json",
+  "id": "rastrear-http-500-opentelemetry-traceparent",
+  "slug": "rastrear-http-500-opentelemetry-traceparent",
+  "title": "Cómo rastrear un error HTTP 500 con OpenTelemetry y traceparent",
+  "description": "Sigue un error HTTP 500 desde el navegador hasta el servicio con OpenTelemetry. Distingue los IDs, verifica la propagación y evita exponer datos en los logs.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/infrastructure.json",
+  "tags": ["tags/api-design.json", "tags/architecture.json", "tags/developer-tools.json"],
+  "content": "./content.md",
+  "cover": null,
+  "type": "troubleshooting",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-12-11T02:00:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "W3C Trace Context",
+      "url": "https://www.w3.org/TR/trace-context/"
+    },
+    {
+      "title": "OpenTelemetry Context Propagation",
+      "url": "https://opentelemetry.io/docs/concepts/context-propagation/"
+    },
+    {
+      "title": "OpenTelemetry HTTP span conventions",
+      "url": "https://opentelemetry.io/docs/specs/semconv/http/http-spans/"
+    },
+    {
+      "title": "WHATWG Fetch: CORS protocol",
+      "url": "https://fetch.spec.whatwg.org/#http-cors-protocol"
+    },
+    {
+      "title": "RFC 9110 — HTTP 500",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html#name-500-internal-server-error"
+    }
+  ]
+}
