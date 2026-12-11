@@ -19,8 +19,14 @@ test.describe("Editorial Portal E2E & Accessibility", () => {
     await expect(page.locator("[data-home-filtered-grid]")).toBeVisible();
     await page.locator('[data-home-filter="all"]').click();
 
+    // Featured rotator cycles to next selection
+    const featuredNext = page.locator("[data-featured-next]");
+    if (await featuredNext.isVisible()) {
+      await featuredNext.click();
+    }
+
     // Bookmark persistence & header badge
-    await page.locator("[data-bookmark-toggle]").first().click();
+    await page.locator("[data-bookmark-toggle]:visible").first().click();
     await expect(page.locator("[data-saved-count-badge]")).toHaveText("1");
     await expect(page.locator("[data-saved-posts-widget]")).toBeVisible();
 
