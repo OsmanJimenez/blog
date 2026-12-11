@@ -13,7 +13,11 @@
     "tags/open-source.json"
   ],
   "content": "./content.md",
-  "cover": null,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Un ordenador de escritorio ilumina una pequeña habitación con la luz de su propio gabinete.",
+    "credit": "Ilustración editorial original"
+  },
   "type": "guide",
   "status": "published",
   "featured": false,

@@ -13,7 +13,11 @@
     "tags/architecture.json"
   ],
   "content": "./content.md",
-  "cover": null,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Una mesa portátil reúne una lupa, una tira de película y pequeñas hojas ilustradas.",
+    "credit": "Ilustración editorial original"
+  },
   "type": "research",
   "status": "published",
   "featured": false,

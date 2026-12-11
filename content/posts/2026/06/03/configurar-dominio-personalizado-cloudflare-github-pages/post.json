@@ -13,7 +13,11 @@
     "tags/security.json"
   ],
   "content": "./content.md",
-  "cover": null,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Una placa nueva encaja sobre la puerta del mismo edificio en una calle al amanecer.",
+    "credit": "Ilustración editorial original"
+  },
   "type": "tutorial",
   "status": "published",
   "featured": false,
