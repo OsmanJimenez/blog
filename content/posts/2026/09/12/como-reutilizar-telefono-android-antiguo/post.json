@@ -12,7 +12,11 @@
     "tags/privacy.json"
   ],
   "content": "./content.md",
-  "cover": null,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Un teléfono antiguo se reutiliza como control mural junto a la entrada de una casa.",
+    "credit": "Ilustración editorial original"
+  },
   "type": "guide",
   "status": "published",
   "featured": false,
