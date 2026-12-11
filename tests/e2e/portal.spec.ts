@@ -104,7 +104,7 @@ test.describe("Editorial Portal E2E & Accessibility", () => {
     await expect(page.locator("#mobile-nav-panel")).not.toBeVisible();
   });
 
-  test("RSS, robots.txt, and 404 endpoints behave correctly", async ({ request, page }) => {
+  test("RSS, category RSS, news sitemap, OG PNG card, robots.txt AI policy, and SEO metadata behave correctly", async ({ request, page }) => {
     const rssRes = await request.get("/rss.xml");
     expect(rssRes.status()).toBe(200);
     const rssXml = await rssRes.text();
@@ -112,9 +112,40 @@ test.describe("Editorial Portal E2E & Accessibility", () => {
     expect(rssXml).not.toContain("borrador-guia-cloudflare-workers");
     expect(rssXml).not.toContain("publicacion-programada-futuro");
 
+    const catRssRes = await request.get("/categories/desarrollo-de-software/rss.xml");
+    expect(catRssRes.status()).toBe(200);
+    expect(await catRssRes.text()).toContain("arquitectura-hexagonal-sitios-estaticos-astro");
+
+    const newsSitemapRes = await request.get("/news-sitemap.xml");
+    expect(newsSitemapRes.status()).toBe(200);
+    expect(await newsSitemapRes.text()).toContain("http://www.google.com/schemas/sitemap-news/0.9");
+
+    const ogPngRes = await request.get("/og/arquitectura-hexagonal-sitios-estaticos-astro.png");
+    expect(ogPngRes.status()).toBe(200);
+    expect(ogPngRes.headers()["content-type"]).toContain("image/png");
+
     const robotsRes = await request.get("/robots.txt");
     expect(robotsRes.status()).toBe(200);
-    expect(await robotsRes.text()).toContain("Sitemap:");
+    const robotsTxt = await robotsRes.text();
+    expect(robotsTxt).toContain("Sitemap:");
+    expect(robotsTxt).toContain("User-agent: OAI-SearchBot");
+    expect(robotsTxt).toContain("User-agent: GPTBot");
+
+    // Inspect real built HTML metadata on article page
+    await page.goto("/posts/arquitectura-hexagonal-sitios-estaticos-astro/");
+    expect(await page.locator('link[rel="canonical"]').count()).toBe(1);
+    expect(await page.locator('meta[name="description"]').count()).toBe(1);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /max-image-preview:large/);
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+      "content",
+      /\/og\/arquitectura-hexagonal-sitios-estaticos-astro\.png$/
+    );
+
+    const jsonLdScripts = await page.locator('script[type="application/ld+json"]').allTextContents();
+    expect(jsonLdScripts.length).toBeGreaterThanOrEqual(2);
+    const parsedLd = jsonLdScripts.map((txt) => JSON.parse(txt) as { "@type": string });
+    expect(parsedLd.some((item) => item["@type"] === "BlogPosting")).toBe(true);
+    expect(parsedLd.some((item) => item["@type"] === "BreadcrumbList")).toBe(true);
 
     await page.goto("/ruta-inexistente-404/");
     await expect(page.locator("h1")).toContainText("Esta página no existe");

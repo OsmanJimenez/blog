@@ -226,12 +226,45 @@
                 "string",
                 "null"
               ]
+            },
+            "bingWebmasterVerification": {
+              "default": null,
+              "type": [
+                "string",
+                "null"
+              ]
             }
           },
           "required": [
             "enabled",
             "cloudflareWebAnalyticsToken",
-            "googleSearchConsoleVerification"
+            "googleSearchConsoleVerification",
+            "bingWebmasterVerification"
+          ],
+          "additionalProperties": false
+        },
+        "crawlers": {
+          "default": {
+            "allowAiTraining": false,
+            "indexNowKey": null
+          },
+          "type": "object",
+          "properties": {
+            "allowAiTraining": {
+              "default": false,
+              "type": "boolean"
+            },
+            "indexNowKey": {
+              "default": null,
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "allowAiTraining",
+            "indexNowKey"
           ],
           "additionalProperties": false
         },
@@ -368,6 +401,7 @@
       },
       "required": [
         "analytics",
+        "crawlers",
         "advertising"
       ],
       "additionalProperties": false

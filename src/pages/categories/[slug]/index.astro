@@ -1,4 +1,5 @@
 ---
+import { Rss } from "@lucide/astro";
 import { routes } from "@domain/urls";
 import { editorialService } from "@infrastructure/composition";
 import BaseLayout from "@presentation/layouts/BaseLayout.astro";
@@ -41,6 +42,10 @@ const breadcrumbItems = [
 <BaseLayout
   title={category.name}
   description={category.description}
+  alternateRss={{
+    title: `${category.name} · ${site.name} RSS`,
+    href: routes.categoryRss(category.slug),
+  }}
   jsonLd={buildBreadcrumbJsonLd(
     site,
     breadcrumbItems.map((b) => ({ name: b.label, href: b.href }))
@@ -77,11 +82,21 @@ const breadcrumbItems = [
       }
     </nav>
 
-    <header class="space-y-1.5">
-      <h1 class="font-heading text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
-        {category.name}
-      </h1>
-      <p class="max-w-2xl text-sm sm:text-base text-muted">{category.description}</p>
+    <header class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <div class="space-y-1.5">
+        <h1 class="font-heading text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
+          {category.name}
+        </h1>
+        <p class="max-w-2xl text-sm sm:text-base text-muted">{category.description}</p>
+      </div>
+
+      <a
+        href={routes.categoryRss(category.slug)}
+        class="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl border border-border bg-surface px-3 text-xs font-semibold text-foreground shadow-xs transition-colors hover:border-primary/40 hover:text-primary"
+      >
+        <Rss class="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+        <span>RSS de {category.name}</span>
+      </a>
     </header>
 
     {

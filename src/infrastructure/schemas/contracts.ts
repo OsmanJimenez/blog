@@ -213,8 +213,16 @@ export const siteConfigSchema = z
             enabled: z.boolean(),
             cloudflareWebAnalyticsToken: z.string().nullable().default(null),
             googleSearchConsoleVerification: z.string().nullable().default(null),
+            bingWebmasterVerification: z.string().nullable().default(null),
           })
           .strict(),
+        crawlers: z
+          .object({
+            allowAiTraining: z.boolean().default(false),
+            indexNowKey: z.string().nullable().default(null),
+          })
+          .strict()
+          .default({ allowAiTraining: false, indexNowKey: null }),
         advertising: z
           .object({
             enabled: z.boolean(),

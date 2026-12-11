@@ -30,7 +30,9 @@ export default defineConfig({
         const pathname = new URL(page).pathname;
         if (pathname.startsWith("/search/")) return false;
         if (pathname.startsWith("/playground/")) return false;
+        if (pathname.startsWith("/og/")) return false;
         if (pathname === "/404/" || pathname === "/404.html") return false;
+        if (pathname === "/news-sitemap.xml") return false;
         return true;
       },
     }),

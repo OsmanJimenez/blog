@@ -5,9 +5,10 @@ import "@fontsource-variable/jetbrains-mono";
 import "@ui/styles/global.css";
 import { ClientRouter } from "astro:transitions";
 
-import { buildCanonicalUrl, routes } from "@domain/urls";
+import { buildCanonicalUrl } from "@domain/urls";
 import { buildThemeCssVariables } from "@infrastructure/configuration/file-config-repository";
 import { editorialService } from "@infrastructure/composition";
+import SeoHead from "@presentation/seo/SeoHead.astro";
 import SiteHeader from "@presentation/components/SiteHeader.astro";
 import SiteFooter from "@presentation/components/SiteFooter.astro";
 import SearchDialog from "@presentation/features/search/SearchDialog.astro";
@@ -17,12 +18,19 @@ export interface Props {
   description?: string;
   canonicalUrl?: string;
   ogImage?: string;
-  ogType?: "website" | "article";
+  ogImageAlt?: string;
+  ogImageWidth?: number;
+  ogImageHeight?: number;
+  ogType?: "website" | "article" | "profile";
   publishedAt?: string | null;
   updatedAt?: string | null;
+  articleAuthor?: string;
+  articleSection?: string;
+  articleTags?: readonly string[];
+  alternateRss?: { title: string; href: string };
   noindex?: boolean;
   nofollow?: boolean;
-  jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
+  jsonLd?: unknown | unknown[];
 }
 
 const site = editorialService.getSiteConfig();
@@ -34,22 +42,22 @@ const {
   description = site.description,
   canonicalUrl,
   ogImage = site.identity.socialImage,
+  ogImageAlt,
+  ogImageWidth,
+  ogImageHeight,
   ogType = "website",
   publishedAt,
   updatedAt,
+  articleAuthor,
+  articleSection,
+  articleTags,
+  alternateRss,
   noindex = false,
   nofollow = false,
   jsonLd,
 } = Astro.props;
 
-const fullTitle = title ? `${title} · ${site.name}` : `${site.name} — ${site.tagline}`;
 const resolvedCanonical = canonicalUrl ?? buildCanonicalUrl(site.url, Astro.url.pathname);
-const resolvedOgImage = ogImage.startsWith("http")
-  ? ogImage
-  : buildCanonicalUrl(site.url, ogImage);
-
-const robotsContent = `${noindex ? "noindex" : "index"}, ${nofollow ? "nofollow" : "follow"}`;
-const jsonLdItems = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 const analytics = site.integrations.analytics;
 ---
 
@@ -59,45 +67,27 @@ const analytics = site.integrations.analytics;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <ClientRouter />
-    <title>{fullTitle}</title>
-    <meta name="description" content={description} />
-    <meta name="robots" content={robotsContent} />
-    <link rel="canonical" href={resolvedCanonical} />
-    <link rel="icon" type="image/svg+xml" href={site.identity.favicon} />
 
-    {
-      site.features.rss && (
-        <link
-          rel="alternate"
-          type="application/rss+xml"
-          title={`${site.name} RSS`}
-          href={buildCanonicalUrl(site.url, routes.rss())}
-        />
-      )
-    }
-
-    <!-- Open Graph -->
-    <meta property="og:site_name" content={site.name} />
-    <meta property="og:locale" content={site.locale.replace("-", "_")} />
-    <meta property="og:type" content={ogType} />
-    <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={resolvedCanonical} />
-    <meta property="og:image" content={resolvedOgImage} />
-    {ogType === "article" && publishedAt && <meta property="article:published_time" content={publishedAt} />}
-    {ogType === "article" && updatedAt && <meta property="article:modified_time" content={updatedAt} />}
-
-    <!-- Twitter / Social Card -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={fullTitle} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={resolvedOgImage} />
-
-    {
-      analytics.enabled && analytics.googleSearchConsoleVerification && (
-        <meta name="google-site-verification" content={analytics.googleSearchConsoleVerification} />
-      )
-    }
+    <SeoHead
+      site={site}
+      title={title}
+      description={description}
+      canonicalUrl={resolvedCanonical}
+      ogImage={ogImage}
+      ogImageAlt={ogImageAlt}
+      ogImageWidth={ogImageWidth}
+      ogImageHeight={ogImageHeight}
+      ogType={ogType}
+      publishedAt={publishedAt}
+      updatedAt={updatedAt}
+      articleAuthor={articleAuthor}
+      articleSection={articleSection}
+      articleTags={articleTags}
+      alternateRss={alternateRss}
+      noindex={noindex}
+      nofollow={nofollow}
+      jsonLd={jsonLd}
+    />
 
     <!-- Validated Theme Tokens -->
     <style is:inline set:html={themeCss} />
@@ -123,12 +113,6 @@ const analytics = site.integrations.analytics;
         });
       })();
     </script>
-
-    {
-      jsonLdItems.map((schema) => (
-        <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
-      ))
-    }
 
     {
       analytics.enabled && analytics.cloudflareWebAnalyticsToken && (

@@ -1,5 +1,5 @@
 ---
-import { Check, Link, Share2 } from "@lucide/astro";
+import { Check, Link, Mail, Share2 } from "@lucide/astro";
 
 export interface Props {
   title: string;
@@ -10,10 +10,34 @@ export interface Props {
 const { title, url, compact = false } = Astro.props;
 const encodedUrl = encodeURIComponent(url);
 const encodedTitle = encodeURIComponent(title);
+const encodedText = encodeURIComponent(`${title} — ${url}`);
+
+const platforms = [
+  {
+    name: "WhatsApp",
+    href: `https://wa.me/?text=${encodedText}`,
+  },
+  {
+    name: "Telegram",
+    href: `https://t.me/share/url?url=${encodedUrl}&text=${encodedTitle}`,
+  },
+  {
+    name: "LinkedIn",
+    href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`,
+  },
+  {
+    name: "X",
+    href: `https://x.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`,
+  },
+  {
+    name: "Facebook",
+    href: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`,
+  },
+];
 ---
 
 <div
-  class="flex flex-wrap items-center gap-2"
+  class="relative inline-flex flex-wrap items-center gap-2"
   data-share-root
   data-share-title={title}
   data-share-url={url}
@@ -22,7 +46,7 @@ const encodedTitle = encodeURIComponent(title);
   <button
     type="button"
     data-copy-link
-    aria-label="Copiar enlace"
+    aria-label="Copiar enlace canónico"
     title="Copiar enlace"
     class:list={[
       "inline-flex items-center justify-center gap-1.5 rounded-xl border border-border/80 bg-surface text-xs font-medium text-foreground transition-all duration-150 hover:bg-surface-subtle hover:border-primary/40 active:scale-95 cursor-pointer",
@@ -34,49 +58,69 @@ const encodedTitle = encodeURIComponent(title);
     {!compact && <span data-copy-label>Copiar enlace</span>}
   </button>
 
-  <button
-    type="button"
-    data-native-share
-    hidden
-    aria-label="Compartir artículo"
-    title="Compartir"
-    class:list={[
-      "inline-flex items-center justify-center gap-1.5 rounded-xl border border-border/80 bg-surface text-xs font-medium text-foreground transition-all duration-150 hover:bg-surface-subtle hover:border-primary/40 active:scale-95 cursor-pointer",
-      compact ? "h-9 w-9 p-0" : "h-9 px-3",
-    ]}
-  >
-    <Share2 class="h-4 w-4" aria-hidden="true" />
-    {!compact && <span>Compartir</span>}
-  </button>
+  <div class="relative inline-block" data-share-menu-wrapper>
+    <button
+      type="button"
+      data-share-trigger
+      aria-haspopup="menu"
+      aria-expanded="false"
+      aria-label="Compartir artículo"
+      title="Compartir"
+      class:list={[
+        "inline-flex items-center justify-center gap-1.5 rounded-xl border border-border/80 bg-surface text-xs font-medium text-foreground transition-all duration-150 hover:bg-surface-subtle hover:border-primary/40 active:scale-95 cursor-pointer",
+        compact ? "h-9 w-9 p-0" : "h-9 px-3",
+      ]}
+    >
+      <Share2 class="h-4 w-4" aria-hidden="true" />
+      {!compact && <span>Compartir</span>}
+    </button>
 
-  {
-    !compact && (
-      <>
-        <a
-          href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex h-9 items-center rounded-xl border border-border/80 bg-surface px-3 text-xs font-medium text-muted hover:text-foreground hover:bg-surface-subtle transition-colors"
-        >
-          LinkedIn
-        </a>
-
-        <a
-          href={`https://x.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex h-9 items-center rounded-xl border border-border/80 bg-surface px-3 text-xs font-medium text-muted hover:text-foreground hover:bg-surface-subtle transition-colors"
-        >
-          X
-        </a>
-      </>
-    )
-  }
+    <div
+      role="menu"
+      aria-label="Opciones para compartir"
+      hidden
+      data-share-dropdown
+      class="surface-popover animate-menu-pop absolute right-0 mt-2 w-48 rounded-xl p-1.5 z-40"
+    >
+      {
+        platforms.map((platform) => (
+          <a
+            role="menuitem"
+            href={platform.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex w-full items-center justify-between rounded-lg px-3 py-2 text-xs font-medium text-foreground transition-colors hover:bg-surface-subtle hover:text-primary"
+          >
+            <span>{platform.name}</span>
+          </a>
+        ))
+      }
+      <a
+        role="menuitem"
+        href={`mailto:?subject=${encodedTitle}&body=${encodedText}`}
+        class="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium text-foreground transition-colors hover:bg-surface-subtle hover:text-primary border-t border-border/60 mt-1 pt-2"
+      >
+        <Mail class="h-3.5 w-3.5 text-muted" aria-hidden="true" />
+        <span>Correo electrónico</span>
+      </a>
+    </div>
+  </div>
 
   <span class="sr-only" aria-live="polite" data-share-status></span>
 </div>
 
 <script>
+  function closeShareDropdowns(restoreFocus = false) {
+    document.querySelectorAll<HTMLElement>("[data-share-menu-wrapper]").forEach((wrapper) => {
+      const dropdown = wrapper.querySelector<HTMLElement>("[data-share-dropdown]");
+      const trigger = wrapper.querySelector<HTMLButtonElement>("[data-share-trigger]");
+      const wasOpen = dropdown && !dropdown.hidden;
+      if (dropdown) dropdown.hidden = true;
+      trigger?.setAttribute("aria-expanded", "false");
+      if (restoreFocus && wasOpen) trigger?.focus();
+    });
+  }
+
   function initShareActions() {
     document.querySelectorAll<HTMLElement>("[data-share-root]").forEach((root) => {
       if (root.dataset.bound === "true") return;
@@ -85,22 +129,29 @@ const encodedTitle = encodeURIComponent(title);
       const title = root.dataset.shareTitle ?? document.title;
       const url = root.dataset.shareUrl ?? window.location.href;
       const copyBtn = root.querySelector<HTMLButtonElement>("[data-copy-link]");
-      const nativeBtn = root.querySelector<HTMLButtonElement>("[data-native-share]");
+      const shareTrigger = root.querySelector<HTMLButtonElement>("[data-share-trigger]");
+      const shareDropdown = root.querySelector<HTMLElement>("[data-share-dropdown]");
       const copyIcon = root.querySelector("[data-copy-icon]");
       const copiedIcon = root.querySelector("[data-copied-icon]");
       const copyLabel = root.querySelector("[data-copy-label]");
       const statusEl = root.querySelector("[data-share-status]");
 
-      if (typeof navigator !== "undefined" && typeof navigator.share === "function" && nativeBtn) {
-        nativeBtn.hidden = false;
-        nativeBtn.addEventListener("click", async () => {
+      shareTrigger?.addEventListener("click", async (event) => {
+        event.stopPropagation();
+        if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
           try {
             await navigator.share({ title, url });
-          } catch {
-            // Cancelled
+            return;
+          } catch (err) {
+            if (err instanceof Error && err.name === "AbortError") return;
           }
-        });
-      }
+        }
+        if (!shareDropdown) return;
+        const nextOpen = shareDropdown.hidden;
+        closeShareDropdowns();
+        shareDropdown.hidden = !nextOpen;
+        shareTrigger.setAttribute("aria-expanded", String(nextOpen));
+      });
 
       copyBtn?.addEventListener("click", async () => {
         try {
@@ -122,4 +173,13 @@ const encodedTitle = encodeURIComponent(title);
   }
 
   document.addEventListener("astro:page-load", initShareActions);
+  document.addEventListener("click", (event) => {
+    const target = event.target as HTMLElement | null;
+    if (!target?.closest("[data-share-menu-wrapper]")) {
+      closeShareDropdowns();
+    }
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeShareDropdowns(true);
+  });
 </script>

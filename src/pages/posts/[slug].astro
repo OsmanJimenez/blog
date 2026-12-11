@@ -1,5 +1,6 @@
 ---
 import { ArrowUpRight, BookOpen } from "@lucide/astro";
+import { POST_TYPE_LABELS } from "@domain/entities";
 import { formatPostDate } from "@domain/publication-rules";
 import { buildCanonicalUrl, routes } from "@domain/urls";
 import { editorialService } from "@infrastructure/composition";
@@ -35,16 +36,11 @@ const relatedPosts = site.features.relatedPosts
   ? await editorialService.getRelatedPosts(post)
   : [];
 
-const TYPE_LABELS = {
-  article: "Artículo",
-  guide: "Guía",
-  tutorial: "Tutorial",
-  comparison: "Comparativa",
-  review: "Análisis",
-  research: "Investigación",
-} as const;
-
 const canonicalUrl = post.seo?.canonicalUrl ?? buildCanonicalUrl(site.url, routes.post(post.slug));
+const resolvedOgImage = post.cover?.src ?? routes.ogImage(post.slug);
+const resolvedOgAlt = post.cover?.alt ?? post.title;
+const resolvedOgWidth = post.cover?.width ?? 1200;
+const resolvedOgHeight = post.cover?.height ?? 630;
 const updatedFormatted = post.updatedAt
   ? formatPostDate(post.updatedAt, site.locale, site.timezone)
   : null;
@@ -69,10 +65,16 @@ const jsonLd = [
   title={post.seo?.title ?? post.title}
   description={post.seo?.description ?? post.description}
   canonicalUrl={canonicalUrl}
-  ogImage={post.cover?.src ?? site.identity.socialImage}
+  ogImage={resolvedOgImage}
+  ogImageAlt={resolvedOgAlt}
+  ogImageWidth={resolvedOgWidth}
+  ogImageHeight={resolvedOgHeight}
   ogType="article"
   publishedAt={post.publishedAt}
   updatedAt={post.updatedAt}
+  articleAuthor={buildCanonicalUrl(site.url, routes.author(post.author.slug))}
+  articleSection={post.category.name}
+  articleTags={post.tags.map((t) => t.name)}
   noindex={post.seo?.noindex ?? false}
   jsonLd={jsonLd}
 >
@@ -102,6 +104,7 @@ const jsonLd = [
       <div class="min-w-0 space-y-8">
         <span class="sr-only" data-pagefind-filter="category">{post.category.name}</span>
         <span class="sr-only" data-pagefind-filter="author">{post.author.name}</span>
+        <span class="sr-only" data-pagefind-filter="type">{POST_TYPE_LABELS[post.type]}</span>
         {post.tags.map((tag) => <span class="sr-only" data-pagefind-filter="tag">{tag.name}</span>)}
         {post.publishedAt && <span class="sr-only" data-pagefind-sort={`date:${post.publishedAt}`}>{post.publishedAt}</span>}
 
@@ -114,7 +117,7 @@ const jsonLd = [
           >
             {post.category.name}
           </a>
-          <span class="text-muted font-medium">{TYPE_LABELS[post.type]}</span>
+          <span class="text-muted font-medium">{POST_TYPE_LABELS[post.type]}</span>
         </div>
 
         <h1
@@ -349,6 +352,42 @@ const jsonLd = [
         { rootMargin: "-90px 0px -65% 0px", threshold: 0.1 }
       );
       headingEls.forEach((el) => observer?.observe(el));
+    }
+
+    // Copy section anchor URL on heading '#' click
+    article.querySelectorAll<HTMLAnchorElement>(".editorial-prose .heading-anchor").forEach((anchor) => {
+      if (anchor.dataset.copyBound === "true") return;
+      anchor.dataset.copyBound = "true";
+      anchor.addEventListener("click", () => {
+        const hash = anchor.getAttribute("href");
+        if (!hash) return;
+        const sectionUrl = `${window.location.origin}${window.location.pathname}${hash}`;
+        navigator.clipboard?.writeText(sectionUrl).catch(() => {});
+      });
+    });
+
+    // Lazy-load PhotoSwipe ONLY when the article contains images
+    const proseImages = Array.from(article.querySelectorAll<HTMLImageElement>(".editorial-prose img"));
+    if (proseImages.length > 0) {
+      proseImages.forEach((img) => {
+        img.style.cursor = "zoom-in";
+        img.addEventListener("click", async () => {
+          const [{ default: PhotoSwipe }] = await Promise.all([
+            import("photoswipe"),
+            import("photoswipe/style.css"),
+          ]);
+          const pswp = new PhotoSwipe({
+            dataSource: proseImages.map((el) => ({
+              src: el.currentSrc || el.src,
+              width: el.naturalWidth || el.width || 1200,
+              height: el.naturalHeight || el.height || 800,
+              alt: el.alt,
+            })),
+            index: proseImages.indexOf(img),
+          });
+          pswp.init();
+        });
+      });
     }
 
     cleanupReader = () => {

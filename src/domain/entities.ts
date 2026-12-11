@@ -3,13 +3,30 @@ export type PublicationStatus = (typeof PUBLICATION_STATUSES)[number];
 
 export const POST_TYPES = [
   "article",
-  "guide",
   "tutorial",
+  "guide",
+  "troubleshooting",
   "comparison",
-  "review",
   "research",
+  "news",
+  "opinion",
+  "review",
+  "case-study",
 ] as const;
 export type PostType = (typeof POST_TYPES)[number];
+
+export const POST_TYPE_LABELS: Record<PostType, string> = {
+  article: "Artículo",
+  tutorial: "Tutorial",
+  guide: "Guía",
+  troubleshooting: "Solución técnica",
+  comparison: "Comparativa",
+  research: "Investigación",
+  news: "Noticia",
+  opinion: "Opinión",
+  review: "Reseña",
+  "case-study": "Caso de estudio",
+};
 
 export interface AuthorSocial {
   github?: string;
@@ -158,6 +175,11 @@ export interface SiteConfig {
       readonly enabled: boolean;
       readonly cloudflareWebAnalyticsToken: string | null;
       readonly googleSearchConsoleVerification: string | null;
+      readonly bingWebmasterVerification: string | null;
+    };
+    readonly crawlers: {
+      readonly allowAiTraining: boolean;
+      readonly indexNowKey: string | null;
     };
     readonly advertising: {
       readonly enabled: boolean;

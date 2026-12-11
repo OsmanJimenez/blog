@@ -1,0 +1,134 @@
+---
+import type { SiteConfig } from "@domain/entities";
+import { buildCanonicalUrl, routes } from "@domain/urls";
+
+export interface Props {
+  site: SiteConfig;
+  title?: string;
+  description?: string;
+  canonicalUrl: string;
+  ogImage?: string;
+  ogImageAlt?: string;
+  ogImageWidth?: number;
+  ogImageHeight?: number;
+  ogType?: "website" | "article" | "profile";
+  publishedAt?: string | null;
+  updatedAt?: string | null;
+  articleAuthor?: string;
+  articleSection?: string;
+  articleTags?: readonly string[];
+  alternateRss?: { title: string; href: string };
+  noindex?: boolean;
+  nofollow?: boolean;
+  jsonLd?: unknown | unknown[];
+}
+
+const {
+  site,
+  title,
+  description = site.description,
+  canonicalUrl,
+  ogImage = site.identity.socialImage,
+  ogImageAlt,
+  ogImageWidth = 1200,
+  ogImageHeight = 630,
+  ogType = "website",
+  publishedAt,
+  updatedAt,
+  articleAuthor,
+  articleSection,
+  articleTags = [],
+  alternateRss,
+  noindex = false,
+  nofollow = false,
+  jsonLd,
+} = Astro.props;
+
+const fullTitle = title ? `${title} · ${site.name}` : `${site.name} — ${site.tagline}`;
+const resolvedOgImage = ogImage.startsWith("http")
+  ? ogImage
+  : buildCanonicalUrl(site.url, ogImage);
+const resolvedImageAlt = ogImageAlt ?? title ?? site.name;
+
+// Google Discover & modern snippet directives on indexable pages
+const robotsDirectives = [
+  noindex ? "noindex" : "index",
+  nofollow ? "nofollow" : "follow",
+  ...(!noindex ? ["max-image-preview:large", "max-snippet:-1", "max-video-preview:-1"] : []),
+].join(", ");
+
+const jsonLdItems = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const analytics = site.integrations.analytics;
+---
+
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<meta name="robots" content={robotsDirectives} />
+<link rel="canonical" href={canonicalUrl} />
+<link rel="icon" type="image/svg+xml" href={site.identity.favicon} />
+
+{
+  site.features.rss && (
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={`${site.name} RSS`}
+      href={buildCanonicalUrl(site.url, routes.rss())}
+    />
+  )
+}
+
+{
+  alternateRss && (
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={alternateRss.title}
+      href={buildCanonicalUrl(site.url, alternateRss.href)}
+    />
+  )
+}
+
+<!-- Open Graph -->
+<meta property="og:site_name" content={site.name} />
+<meta property="og:locale" content={site.locale.replace("-", "_")} />
+<meta property="og:type" content={ogType} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:image" content={resolvedOgImage} />
+<meta property="og:image:width" content={String(ogImageWidth)} />
+<meta property="og:image:height" content={String(ogImageHeight)} />
+<meta property="og:image:alt" content={resolvedImageAlt} />
+
+{ogType === "article" && publishedAt && <meta property="article:published_time" content={publishedAt} />}
+{ogType === "article" && updatedAt && <meta property="article:modified_time" content={updatedAt} />}
+{ogType === "article" && articleAuthor && <meta property="article:author" content={articleAuthor} />}
+{ogType === "article" && articleSection && <meta property="article:section" content={articleSection} />}
+{ogType === "article" && articleTags.map((tag) => <meta property="article:tag" content={tag} />)}
+
+<!-- Twitter / X Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={resolvedOgImage} />
+<meta name="twitter:image:alt" content={resolvedImageAlt} />
+
+<!-- Webmaster Verifications -->
+{
+  analytics.googleSearchConsoleVerification && (
+    <meta name="google-site-verification" content={analytics.googleSearchConsoleVerification} />
+  )
+}
+{
+  analytics.bingWebmasterVerification && (
+    <meta name="msvalidate.01" content={analytics.bingWebmasterVerification} />
+  )
+}
+
+<!-- Structured Data (JSON-LD) -->
+{
+  jsonLdItems.map((schema) => (
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+  ))
+}

@@ -22,7 +22,7 @@ Portal editorial técnico moderno, estático, accesible y reutilizable construid
 | Búsqueda estática | Pagefind (carga diferida, filtros por categoría/etiqueta/autor y orden por fecha) |
 | SEO | Sitemap oficial, RSS oficial, `robots.txt`, canonicals y JSON-LD |
 | Pruebas | Vitest (unitarias) + Playwright & `@axe-core/playwright` (E2E y WCAG 2.2 AA) |
-| CI/CD y Hosting | GitHub Actions + Cloudflare Pages (archivos estáticos) |
+| CI/CD y Hosting | GitHub Actions + GitHub Pages (`blog.osmanjimenez.dev`) |
 
 ---
 
@@ -76,16 +76,15 @@ pnpm run benchmark:scale    # Benchmark sintético con 100, 1.000 y 5.000 artíc
 
 ---
 
-## Despliegue en Cloudflare Pages
+## Despliegue en GitHub Pages (`blog.osmanjimenez.dev`)
 
-El workflow `.github/workflows/deploy.yml` compila en GitHub Actions y despliega `dist/` hacia Cloudflare Pages (con ejecución diaria a las 06:00 `America/Bogota` para publicar artículos `scheduled` y omisión inteligente si el estado público no cambió).
+El workflow [.github/workflows/deploy.yml](.github/workflows/deploy.yml) compila el sitio estático en GitHub Actions y lo despliega automáticamente en **GitHub Pages** usando `public/CNAME` (`blog.osmanjimenez.dev`) y `public/.nojekyll`. Incluye ejecución diaria a las 06:00 `America/Bogota` para publicar artículos `scheduled` y omisión inteligente si el estado público no cambió.
 
-### Configuración requerida en GitHub Repository Settings
+### Configuración única requerida
 
-- **Secrets:**
-  - `CLOUDFLARE_API_TOKEN` (permiso `Cloudflare Pages: Edit`)
-  - `CLOUDFLARE_ACCOUNT_ID`
-- **Variables (opcional):**
-  - `CLOUDFLARE_PAGES_PROJECT` (por defecto `blog-osmanjimenez-dev`)
-
-Desactiva los despliegues automáticos por Git dentro del dashboard de Cloudflare Pages para evitar compilaciones duplicadas.
+1. En **GitHub → Settings → Pages → Build and deployment**, selecciona **Source: GitHub Actions**.
+2. En tu proveedor DNS para `osmanjimenez.dev`, crea un registro **`CNAME`**:
+   - **Host / Name:** `blog`
+   - **Target / Value:** `osmanjimenez.github.io`
+3. En **GitHub → Settings → Pages**, confirma el dominio personalizado `blog.osmanjimenez.dev` y activa **Enforce HTTPS**.
+4. *(Opcional)* Para notificar cambios a IndexNow (Bing), configura el secreto `INDEXNOW_KEY` en **GitHub → Settings → Secrets and variables → Actions** y la misma clave en `config/site.json` (`integrations.crawlers.indexNowKey`).

@@ -1,4 +1,4 @@
-name: Deploy Production (Cloudflare Pages)
+name: Deploy Production (GitHub Pages)
 
 on:
   push:
@@ -16,19 +16,24 @@ on:
 
 permissions:
   contents: read
-  deployments: write
+  pages: write
+  id-token: write
 
 concurrency:
-  group: production-deploy
+  group: pages
   cancel-in-progress: false
 
 jobs:
-  deploy:
-    name: Build & Deploy Static Site
+  build:
+    name: Build Static Site
     runs-on: ubuntu-latest
+    outputs:
+      should_deploy: ${{ steps.state.outputs.should_deploy }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
@@ -55,10 +60,8 @@ jobs:
             echo "should_deploy=true" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Validate content & build
+      - name: Validate content, check & build
         if: steps.state.outputs.should_deploy == 'true'
-        env:
-          BUILD_REFERENCE_DATE: ${{ github.event.head_commit.timestamp }}
         run: |
           pnpm run content:validate
           pnpm run check
@@ -70,18 +73,63 @@ jobs:
         run: |
           test -f dist/index.html
           test -f dist/404.html
+          test -f dist/CNAME
+          test -f dist/.nojekyll
           test -f dist/rss.xml
           test -f dist/robots.txt
           test -f dist/sitemap-index.xml
+          test -f dist/news-sitemap.xml
           test -f dist/pagefind/pagefind.js
           test ! -d dist/playground
 
-      - name: Deploy static output to Cloudflare Pages
-        if: steps.state.outputs.should_deploy == 'true' && env.CF_TOKEN != ''
-        env:
-          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        uses: cloudflare/wrangler-action@v3
+      - name: Configure GitHub Pages
+        if: steps.state.outputs.should_deploy == 'true'
+        uses: actions/configure-pages@v5
+
+      - name: Upload GitHub Pages artifact
+        if: steps.state.outputs.should_deploy == 'true'
+        uses: actions/upload-pages-artifact@v3
         with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist --project-name=${{ vars.CLOUDFLARE_PAGES_PROJECT || 'blog-osmanjimenez-dev' }} --branch=main
+          path: dist
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    if: needs.build.outputs.should_deploy == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Checkout for IndexNow diff
+        if: env.INDEXNOW_KEY != ''
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Setup pnpm for IndexNow
+        if: env.INDEXNOW_KEY != ''
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js for IndexNow
+        if: env.INDEXNOW_KEY != ''
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: ".nvmrc"
+          cache: "pnpm"
+
+      - name: Notify IndexNow for changed URLs (Bing & compatible engines)
+        if: env.INDEXNOW_KEY != ''
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        run: pnpm exec tsx scripts/notify-indexnow.ts

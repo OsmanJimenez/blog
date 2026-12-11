@@ -88,11 +88,15 @@
       "type": "string",
       "enum": [
         "article",
-        "guide",
         "tutorial",
+        "guide",
+        "troubleshooting",
         "comparison",
+        "research",
+        "news",
+        "opinion",
         "review",
-        "research"
+        "case-study"
       ]
     },
     "status": {

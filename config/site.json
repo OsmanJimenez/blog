@@ -48,7 +48,12 @@
     "analytics": {
       "enabled": false,
       "cloudflareWebAnalyticsToken": null,
-      "googleSearchConsoleVerification": null
+      "googleSearchConsoleVerification": null,
+      "bingWebmasterVerification": null
+    },
+    "crawlers": {
+      "allowAiTraining": false,
+      "indexNowKey": null
     },
     "advertising": {
       "enabled": false,

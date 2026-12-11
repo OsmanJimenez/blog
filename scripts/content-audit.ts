@@ -26,6 +26,14 @@ async function main() {
     }
   }
 
+  const orphans: string[] = [];
+  for (const post of publicPosts) {
+    const related = await service.getRelatedPosts(post, 1);
+    if (related.length === 0) {
+      orphans.push(post.slug);
+    }
+  }
+
   console.log("=== Auditoría Editorial ===");
   console.log(`Total publicaciones registradas: ${allPosts.length}`);
   console.log(`Publicaciones públicas actuales: ${publicPosts.length}`);
@@ -34,6 +42,7 @@ async function main() {
   }
   console.log(`Promedio de palabras por artículo: ${allPosts.length ? Math.round(totalWords / allPosts.length) : 0}`);
   console.log(`Artículos publicados sin fuentes: ${withoutSources}`);
+  console.log(`Publicaciones huérfanas (sin relacionados): ${orphans.length}${orphans.length ? ` (${orphans.join(", ")})` : ""}`);
   console.log(`Autores: ${authors.length} | Categorías: ${categories.length} | Etiquetas: ${tags.length}`);
 }
 

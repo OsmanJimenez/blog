@@ -15,7 +15,10 @@ export const routes = {
   search: () => "/search/",
   page: (slug: string) => `/${encodeURIComponent(slug)}/`,
   rss: () => "/rss.xml",
+  categoryRss: (slug: string) => `/categories/${encodeURIComponent(slug)}/rss.xml`,
   sitemap: () => "/sitemap-index.xml",
+  newsSitemap: () => "/news-sitemap.xml",
+  ogImage: (slug: string) => `/og/${encodeURIComponent(slug)}.png`,
 } as const;
 
 export function buildCanonicalUrl(siteUrl: string, pathname: string): string {

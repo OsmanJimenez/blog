@@ -1,5 +1,5 @@
 ---
-import type { PostSummary, SiteConfig } from "@domain/entities";
+import { POST_TYPE_LABELS, type PostSummary, type SiteConfig } from "@domain/entities";
 import { formatPostDate } from "@domain/publication-rules";
 import { routes } from "@domain/urls";
 import BookmarkButton from "@presentation/components/BookmarkButton.astro";
@@ -14,15 +14,6 @@ export interface Props {
 }
 
 const { post, site, variant = "standard", priority = false } = Astro.props;
-
-const TYPE_LABELS: Record<PostSummary["type"], string> = {
-  article: "Artículo",
-  guide: "Guía",
-  tutorial: "Tutorial",
-  comparison: "Comparativa",
-  review: "Análisis",
-  research: "Investigación",
-};
 
 const postHref = routes.post(post.slug);
 const categoryHref = routes.category(post.category.slug);
@@ -78,7 +69,7 @@ const formattedDate = post.publishedAt
                 >
                   {post.category.name}
                 </a>
-                <span class="font-medium text-muted">{TYPE_LABELS[post.type]}</span>
+                <span class="font-medium text-muted">{POST_TYPE_LABELS[post.type]}</span>
               </div>
 
               <BookmarkButton
@@ -227,7 +218,7 @@ const formattedDate = post.publishedAt
             <EditorialArtwork
               category={post.category}
               slug={post.slug}
-              label={TYPE_LABELS[post.type]}
+              label={POST_TYPE_LABELS[post.type]}
               size="card"
             />
           )}
