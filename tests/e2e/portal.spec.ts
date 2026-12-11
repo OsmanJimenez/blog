@@ -141,14 +141,14 @@ test.describe("Editorial Portal E2E & Accessibility", () => {
     expect(robotsTxt).toContain("User-agent: OAI-SearchBot");
     expect(robotsTxt).toContain("User-agent: GPTBot");
 
-    // Inspect real built HTML metadata on article page
+    // Inspect real built HTML metadata for an article with an editorial cover.
     await page.goto("/posts/arquitectura-hexagonal-sitios-estaticos-astro/");
     expect(await page.locator('link[rel="canonical"]').count()).toBe(1);
     expect(await page.locator('meta[name="description"]').count()).toBe(1);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /max-image-preview:large/);
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
       "content",
-      /\/og\/arquitectura-hexagonal-sitios-estaticos-astro\.png$/
+      /\/media\/posts\/arquitectura-hexagonal-sitios-estaticos-astro\/cover\.webp$/
     );
 
     const jsonLdScripts = await page.locator('script[type="application/ld+json"]').allTextContents();
