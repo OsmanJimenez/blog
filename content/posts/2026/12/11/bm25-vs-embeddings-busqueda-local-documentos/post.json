@@ -1,0 +1,41 @@
+{
+  "$schema": "../../../../../../schemas/post.schema.json",
+  "id": "bm25-vs-embeddings-busqueda-local-documentos",
+  "slug": "bm25-vs-embeddings-busqueda-local-documentos",
+  "title": "BM25 o embeddings: cómo elegir un buscador local para tus documentos",
+  "description": "Compara SQLite FTS5 y embeddings en un pequeño repositorio Markdown. Incluye un ejemplo ejecutable, métricas de recuperación y criterios para usar búsqueda híbrida.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/developer-tools.json",
+    "tags/local-ai.json",
+    "tags/architecture.json",
+    "tags/privacy.json"
+  ],
+  "content": "./content.md",
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Un haz estrecho destaca una ficha del catálogo y una luz más amplia alcanza fichas de formas parecidas.",
+    "caption": "Una coincidencia exacta y un grupo de resultados relacionados.",
+    "credit": "Ilustración editorial original"
+  },
+  "type": "tutorial",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-12-11T08:27:33-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "SQLite — FTS5 Extension",
+      "url": "https://sqlite.org/fts5.html"
+    },
+    {
+      "title": "Sentence Transformers — Semantic Search",
+      "url": "https://www.sbert.net/examples/sentence_transformer/applications/semantic-search/README.html"
+    },
+    {
+      "title": "Elastic — Reciprocal rank fusion",
+      "url": "https://www.elastic.co/docs/reference/elasticsearch/rest-apis/reciprocal-rank-fusion"
+    }
+  ]
+}
