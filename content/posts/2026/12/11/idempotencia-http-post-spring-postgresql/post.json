@@ -13,9 +13,8 @@
   "content": "./content.md",
   "cover": {
     "src": "./cover.webp",
-    "alt": "Flujo de un POST idempotente: identificar alcance, clave y huella; confirmar la reserva y su resultado en la misma transacción; reproducir el resultado solo cuando coincide la huella.",
-    "caption": "La garantía del diagrama solo cubre el efecto que se confirma dentro de esa transacción.",
-    "credit": "Diagrama editorial original"
+    "alt": "Dos sobres rojos llegan desde lados opuestos y una única ficha dorada brilla en el centro.",
+    "credit": "Ilustración editorial original"
   },
   "type": "guide",
   "status": "published",

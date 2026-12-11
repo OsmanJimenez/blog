@@ -12,7 +12,11 @@
     "tags/api-design.json"
   ],
   "content": "./content.md",
-  "cover": null,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Dos baldosas azules encajan en una plantilla verde; hay un hueco vacío y una baldosa desconchada.",
+    "credit": "Ilustración editorial original"
+  },
   "type": "guide",
   "status": "published",
   "featured": false,

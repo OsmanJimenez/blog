@@ -12,7 +12,11 @@
     "tags/developer-tools.json"
   ],
   "content": "./content.md",
-  "cover": null,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "En un estudio oscuro, un cuadro de fondo crema sigue iluminado sobre el caballete.",
+    "credit": "Ilustración editorial original"
+  },
   "type": "article",
   "status": "published",
   "featured": false,
