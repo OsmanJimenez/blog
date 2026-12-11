@@ -1,0 +1,40 @@
+{
+  "$schema": "../../../../../../schemas/post.schema.json",
+  "id": "mcp-local-solo-lectura-buscar-notas",
+  "slug": "mcp-local-solo-lectura-buscar-notas",
+  "title": "MCP local de solo lectura: cómo buscar y citar tus notas",
+  "description": "Diseña un MCP local de solo lectura para buscar notas exportadas, citar IDs y revisiones estables, y proteger el contenido que no decidiste compartir.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/artificial-intelligence.json",
+  "tags": [
+    "tags/ai-workflows.json",
+    "tags/local-ai.json",
+    "tags/architecture.json",
+    "tags/privacy.json"
+  ],
+  "content": "./content.md",
+  "cover": null,
+  "type": "guide",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-12-11T02:00:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "Model Context Protocol — Resources",
+      "url": "https://modelcontextprotocol.io/specification/2025-11-25/server/resources"
+    },
+    {
+      "title": "Model Context Protocol — Tools",
+      "url": "https://modelcontextprotocol.io/specification/2025-11-25/server/tools"
+    },
+    {
+      "title": "Model Context Protocol — Transports",
+      "url": "https://modelcontextprotocol.io/specification/2025-11-25/basic/transports"
+    },
+    {
+      "title": "SQLite — FTS5 Extension",
+      "url": "https://www.sqlite.org/fts5.html"
+    }
+  ]
+}
