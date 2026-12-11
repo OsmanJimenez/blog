@@ -1,5 +1,6 @@
-import { readFileSync } from "node:fs";
+import { cpSync, existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { defineConfig } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 import sitemap from "@astrojs/sitemap";
@@ -25,6 +26,18 @@ export default defineConfig({
     format: "directory",
   },
   integrations: [
+    {
+      name: "sync-generated-media",
+      hooks: {
+        "astro:build:done": ({ dir }) => {
+          const sourceMedia = resolve("./public/media");
+          if (existsSync(sourceMedia)) {
+            const targetMedia = resolve(fileURLToPath(dir), "media");
+            cpSync(sourceMedia, targetMedia, { recursive: true, force: true });
+          }
+        },
+      },
+    },
     sitemap({
       filter: (page) => {
         const pathname = new URL(page).pathname;
