@@ -14,7 +14,11 @@
     "tags/frontend.json"
   ],
   "content": "./content.md",
-  "cover": null,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Cartas amarillas esperan en una oficina de correos mientras la tormenta cubre el puente.",
+    "credit": "Ilustración editorial original"
+  },
   "type": "guide",
   "status": "published",
   "featured": false,
