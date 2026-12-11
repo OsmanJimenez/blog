@@ -13,7 +13,11 @@
     "tags/typescript.json"
   ],
   "content": "./content.md",
-  "cover": null,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Tres talleres independientes ocupan un edificio y comparten un solo pasillo.",
+    "credit": "Ilustración editorial original"
+  },
   "type": "comparison",
   "status": "published",
   "featured": false,

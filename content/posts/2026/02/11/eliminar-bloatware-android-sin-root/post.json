@@ -12,7 +12,11 @@
     "tags/privacy.json"
   ],
   "content": "./content.md",
-  "cover": null,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Un teléfono queda despejado junto a las piezas que se han apartado de su superficie.",
+    "credit": "Ilustración editorial original"
+  },
   "type": "tutorial",
   "status": "published",
   "featured": false,
