@@ -11,7 +11,11 @@
     "tags/web-performance.json"
   ],
   "content": "./content.md",
-  "cover": null,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Una publicación recibe una etiqueta al salir de una máquina de impresión.",
+    "credit": "Ilustración editorial original"
+  },
   "type": "article",
   "status": "published",
   "featured": true,
