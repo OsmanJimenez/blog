@@ -12,7 +12,11 @@
     "tags/privacy.json"
   ],
   "content": "./content.md",
-  "cover": null,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Un teléfono recibe una nueva pieza desde una hilera ordenada de cajas de distintas versiones.",
+    "credit": "Ilustración editorial original"
+  },
   "type": "tutorial",
   "status": "published",
   "featured": false,
