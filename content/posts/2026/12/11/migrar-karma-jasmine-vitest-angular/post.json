@@ -1,0 +1,43 @@
+{
+  "$schema": "../../../../../../schemas/post.schema.json",
+  "id": "migrar-karma-jasmine-vitest-angular",
+  "slug": "migrar-karma-jasmine-vitest-angular",
+  "title": "Migrar de Karma y Jasmine a Vitest en Angular sin perder cobertura útil",
+  "description": "Cambia el runner de Angular por etapas: migra spies y temporizadores, detecta pruebas que necesitan Chromium y verifica la paridad en CI.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/frontend.json",
+    "tags/typescript.json",
+    "tags/architecture.json"
+  ],
+  "content": "./content.md",
+  "cover": null,
+  "type": "guide",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-12-11T05:00:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "Guía oficial de migración de Karma a Vitest",
+      "url": "https://angular.dev/guide/testing/migrating-to-vitest"
+    },
+    {
+      "title": "Opciones del comando ng test",
+      "url": "https://angular.dev/cli/test"
+    },
+    {
+      "title": "Temporizadores y mocks de Vitest",
+      "url": "https://vitest.dev/api/vi"
+    },
+    {
+      "title": "Emulación DOM frente a navegador real",
+      "url": "https://angular.dev/guide/testing"
+    },
+    {
+      "title": "Guía de cobertura de Angular",
+      "url": "https://angular.dev/guide/testing/code-coverage"
+    }
+  ]
+}
