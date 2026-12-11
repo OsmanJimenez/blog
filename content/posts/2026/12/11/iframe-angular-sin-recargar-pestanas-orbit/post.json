@@ -1,0 +1,43 @@
+{
+  "$schema": "../../../../../../schemas/post.schema.json",
+  "id": "iframe-angular-sin-recargar-pestanas-orbit",
+  "slug": "iframe-angular-sin-recargar-pestanas-orbit",
+  "title": "Cómo evitar que un iframe se recargue al cambiar de pestaña en Angular: el caso de Orbit",
+  "description": "Orbit evita recargar iframes al cambiar o reordenar pestañas en Angular: separa el orden visual, la identidad de sesión y el montaje del navegador.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/frontend.json",
+    "tags/architecture.json",
+    "tags/pwa.json"
+  ],
+  "content": "./content.md",
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Varios talleres iluminados permanecen abiertos alrededor de un pasillo central.",
+    "credit": "Ilustración editorial original"
+  },
+  "type": "guide",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-12-11T11:44:28-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "Código público de Orbit: servicio de sesiones",
+      "url": "https://github.com/OsmanJimenez/Orbit/blob/75c3c4a59a6ad22d761c7ee081921333f6a54973/src/app/features/workspace/workspace.service.ts"
+    },
+    {
+      "title": "WHATWG: elemento iframe",
+      "url": "https://html.spec.whatwg.org/multipage/iframe-embed-object.html#the-iframe-element"
+    },
+    {
+      "title": "Angular: identidad de vistas y NG0956",
+      "url": "https://angular.dev/errors/NG0956"
+    },
+    {
+      "title": "Demo pública de Orbit",
+      "url": "https://orbit.osmanjimenez.dev/"
+    }
+  ]
+}

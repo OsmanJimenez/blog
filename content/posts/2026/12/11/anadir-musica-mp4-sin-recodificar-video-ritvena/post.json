@@ -1,0 +1,47 @@
+{
+  "$schema": "../../../../../../schemas/post.schema.json",
+  "id": "anadir-musica-mp4-sin-recodificar-video-ritvena",
+  "slug": "anadir-musica-mp4-sin-recodificar-video-ritvena",
+  "title": "Cómo añadir música a un MP4 sin recodificar el vídeo: el caso de Ritvena",
+  "description": "Ritvena separa la pista visual de la mezcla de audio. Aprende cuándo puede copiar el vídeo, cuándo recodifica y cómo verificar los paquetes con FFprobe.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/digital-tools.json",
+  "tags": [
+    "tags/multimedia.json",
+    "tags/frontend.json",
+    "tags/privacy.json"
+  ],
+  "content": "./content.md",
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Una cinta de audio color violeta se incorpora junto a una tira de película que sigue intacta.",
+    "credit": "Ilustración editorial original"
+  },
+  "type": "guide",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-12-11T11:44:28-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "Ritvena: herramienta para agregar música",
+      "url": "https://osmanjimenez.github.io/Ritvena/#/music"
+    },
+    {
+      "title": "Ritvena: revisión de código analizada",
+      "url": "https://github.com/OsmanJimenez/Ritvena/tree/64d75586728d9f322798ec90265da4d07330922f"
+    },
+    {
+      "title": "Mediabunny: conversión de archivos multimedia",
+      "url": "https://mediabunny.dev/guide/converting-media-files"
+    },
+    {
+      "title": "W3C: Web Audio API y OfflineAudioContext",
+      "url": "https://www.w3.org/TR/webaudio/#OfflineAudioContext"
+    },
+    {
+      "title": "Documentación de FFprobe",
+      "url": "https://ffmpeg.org/ffprobe.html"
+    }
+  ]
+}
