@@ -10,7 +10,11 @@
     "tags/developer-tools.json"
   ],
   "content": "./content.md",
-  "cover": null,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "En una instalación de pruebas, una caja con luz verde ocupa un único espacio y las grises quedan en el archivo.",
+    "credit": "Ilustración editorial original"
+  },
   "type": "guide",
   "status": "published",
   "featured": false,

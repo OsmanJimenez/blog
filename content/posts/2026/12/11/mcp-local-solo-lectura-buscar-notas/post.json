@@ -13,7 +13,11 @@
     "tags/privacy.json"
   ],
   "content": "./content.md",
-  "cover": null,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Un lector consulta una ficha a través de una ventanilla sin entrar al archivo.",
+    "credit": "Ilustración editorial original"
+  },
   "type": "guide",
   "status": "published",
   "featured": false,
