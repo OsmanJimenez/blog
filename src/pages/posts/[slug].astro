@@ -109,7 +109,7 @@ const jsonLd = [
         {post.publishedAt && <span class="sr-only" data-pagefind-sort={`date:${post.publishedAt}`}>{post.publishedAt}</span>}
 
         <!-- Compact Editorial Article Header -->
-        <header class="max-w-[74ch] space-y-3.5">
+        <header class="space-y-3.5">
         <div class="flex flex-wrap items-center gap-2 text-xs">
           <a
             href={routes.category(post.category.slug)}
@@ -159,7 +159,7 @@ const jsonLd = [
       <!-- Optional Cover Image -->
       {
         post.cover && (
-          <figure class="mt-7 max-w-4xl" transition:name={`post-cover-${post.slug}`}>
+          <figure class="mt-7" transition:name={`post-cover-${post.slug}`}>
             <img
               src={post.cover.src}
               alt={post.cover.alt}
@@ -233,7 +233,7 @@ const jsonLd = [
             <ShareActions title={post.title} url={canonicalUrl} />
           </div>
 
-        <div data-pagefind-ignore class="max-w-[74ch]">
+        <div data-pagefind-ignore>
           <AuthorCard author={post.author} />
         </div>
       </div>

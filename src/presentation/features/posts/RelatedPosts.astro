@@ -26,7 +26,9 @@ if (posts.length === 0) return;
         ? "grid-cols-1 max-w-2xl"
         : posts.length === 2
           ? "sm:grid-cols-2"
-          : "sm:grid-cols-2 lg:grid-cols-3",
+          : posts.length >= 4
+            ? "sm:grid-cols-2 xl:grid-cols-4"
+            : "sm:grid-cols-2 lg:grid-cols-3",
     ]}
   >
     {posts.map((post) => <PostCard post={post} site={site} variant="standard" />)}
