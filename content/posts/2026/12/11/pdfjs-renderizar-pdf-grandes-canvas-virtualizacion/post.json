@@ -13,7 +13,11 @@
     "tags/pdf.json"
   ],
   "content": "./content.md",
-  "cover": null,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Una fila de hojas se pierde en un túnel de papel y solo las primeras están iluminadas.",
+    "credit": "Ilustración editorial original"
+  },
   "type": "guide",
   "status": "published",
   "featured": false,

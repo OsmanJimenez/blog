@@ -13,7 +13,11 @@
     "tags/api-design.json"
   ],
   "content": "./content.md",
-  "cover": null,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Un avión de papel coral llega a un círculo de luz mientras otro aterriza a un lado.",
+    "credit": "Ilustración editorial original"
+  },
   "type": "guide",
   "status": "published",
   "featured": false,

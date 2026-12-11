@@ -6,9 +6,17 @@
   "description": "Aprende cuándo usar REST, Kafka o ambos con Java 21 y Spring Boot. Diseña un HTTP 202 honesto, reintentos seguros y consumidores idempotentes.",
   "author": "authors/editorial-team.json",
   "category": "categories/software.json",
-  "tags": ["tags/architecture.json", "tags/api-design.json", "tags/developer-tools.json"],
+  "tags": [
+    "tags/architecture.json",
+    "tags/api-design.json",
+    "tags/developer-tools.json"
+  ],
   "content": "./content.md",
-  "cover": null,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Un teléfono rojo en primer plano contrasta con una cinta que lleva paquetes a varios destinos.",
+    "credit": "Ilustración editorial original"
+  },
   "type": "guide",
   "status": "published",
   "featured": false,
