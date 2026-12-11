@@ -178,8 +178,14 @@ importers:
       '@fontsource-variable/jetbrains-mono':
         specifier: ^5.2.5
         version: 5.3.1
+      '@fontsource-variable/manrope':
+        specifier: ^5.3.2
+        version: 5.3.2
       '@fontsource-variable/newsreader':
         specifier: ^5.2.5
+        version: 5.3.1
+      '@fontsource-variable/plus-jakarta-sans':
+        specifier: ^5.3.1
         version: 5.3.1
       '@lucide/astro':
         specifier: ^1.89.0
@@ -838,8 +844,14 @@ packages:
   '@fontsource-variable/jetbrains-mono@5.3.1':
     resolution: {integrity: sha512-vMT6GZLekHGSS+WxmiIcIiA7rStudDPKVMNezDVonS/8cVB12vyF0bhGAHWWBJuTq4c8VYf36/N+eMLhlPsQBg==}
 
+  '@fontsource-variable/manrope@5.3.2':
+    resolution: {integrity: sha512-j5bkPIJfdCdwLbeqxTn+/eCWEA5MYDC47nQTQI55OaXT6JfjjeHZpSkFpVsEVHaZC9DU63RITWnw0UDoro6raw==}
+
   '@fontsource-variable/newsreader@5.3.1':
     resolution: {integrity: sha512-4Q0C5ZKVhL2s6H89ZGsbqdSkA7mc4mcbjw1281TLggSU5ukNrCmF4Ut+4FQmirV/uXzqJ8bw68oe6xRs+tDf3A==}
+
+  '@fontsource-variable/plus-jakarta-sans@5.3.1':
+    resolution: {integrity: sha512-gAU0yNCltN+rvUKNdc5KkVfI8fli4yNd9LFvxQd+EQ7qArbV9CmcfrrDQMZvKYQat6XDqpQSOVZr0OKOJopqEg==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -3806,7 +3818,11 @@ snapshots:
 
   '@fontsource-variable/jetbrains-mono@5.3.1': {}
 
+  '@fontsource-variable/manrope@5.3.2': {}
+
   '@fontsource-variable/newsreader@5.3.1': {}
+
+  '@fontsource-variable/plus-jakarta-sans@5.3.1': {}
 
   '@humanfs/core@0.19.2':
     dependencies:

@@ -1,5 +1,5 @@
 ---
-import { Menu, Search, X } from "@lucide/astro";
+import { Bookmark, Menu, Search, X } from "@lucide/astro";
 import type { SiteConfig } from "@domain/entities";
 import { isActiveRoute, routes } from "@domain/urls";
 import Container from "@ui/components/Container.astro";
@@ -14,12 +14,12 @@ const { site, currentPathname } = Astro.props;
 ---
 
 <header
-  class="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-sm"
+  class="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur-md transition-colors duration-200"
   data-pagefind-ignore
 >
   <Container>
     <div class="flex h-15 items-center justify-between gap-3">
-      <!-- Brand -->
+      <!-- Brand Identity -->
       <a
         href={routes.home()}
         class="flex items-center gap-2.5 text-foreground hover:opacity-90 transition-opacity min-w-0"
@@ -27,11 +27,11 @@ const { site, currentPathname } = Astro.props;
         <img
           src={site.identity.logo}
           alt=""
-          width="30"
-          height="30"
-          class="h-7.5 w-7.5 shrink-0"
+          width="32"
+          height="32"
+          class="h-8 w-8 shrink-0"
         />
-        <span class="font-heading text-lg font-semibold tracking-tight truncate">
+        <span class="font-heading text-base sm:text-lg font-bold tracking-tight truncate">
           <span class="hidden sm:inline">{site.name}</span>
           <span class="sm:hidden">{site.shortName}</span>
         </span>
@@ -47,10 +47,10 @@ const { site, currentPathname } = Astro.props;
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 class:list={[
-                  "rounded-[var(--radius-base)] px-3 py-1.5 text-sm font-medium transition-colors",
+                  "rounded-xl px-3.5 py-2 text-sm font-medium transition-all duration-150",
                   active
-                    ? "bg-surface-subtle text-foreground"
-                    : "text-muted hover:text-foreground hover:bg-surface-subtle/60",
+                    ? "bg-surface text-primary shadow-xs"
+                    : "text-muted hover:text-foreground hover:bg-surface/70",
                 ]}
               >
                 {item.label}
@@ -60,7 +60,7 @@ const { site, currentPathname } = Astro.props;
         }
       </nav>
 
-      <!-- Actions -->
+      <!-- Icon-first actions -->
       <div class="flex items-center gap-2">
         {
           site.features.search && (
@@ -68,42 +68,78 @@ const { site, currentPathname } = Astro.props;
               href={routes.search()}
               data-open-search
               aria-label="Buscar artículos (Ctrl+K)"
-              class="inline-flex h-9 items-center gap-2 rounded-[var(--radius-base)] border border-border bg-surface px-2.5 sm:px-3 text-xs sm:text-sm text-muted hover:text-foreground hover:border-foreground/30 transition-colors"
+              title="Buscar (Ctrl+K)"
+              class="inline-flex h-10 w-10 sm:w-auto items-center justify-center gap-2 rounded-xl border border-border bg-surface sm:px-3 text-sm text-muted shadow-xs transition-all duration-150 hover:text-foreground hover:border-foreground/20"
             >
-              <Search class="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span class="hidden sm:inline">Buscar</span>
-              <kbd class="hidden lg:inline-flex items-center rounded border border-border bg-surface-subtle px-1.5 py-0.5 font-mono text-[10px] text-muted">
+              <Search class="h-4.5 w-4.5 shrink-0 text-primary" aria-hidden="true" />
+              <kbd class="hidden lg:inline-flex items-center rounded-md border border-border bg-surface-subtle px-1.5 py-0.5 font-mono text-[10px] text-muted">
                 Ctrl K
               </kbd>
             </a>
           )
         }
 
-        {site.features.darkMode && <ThemeToggle class="hidden sm:inline-flex" />}
+        <!-- Saved Articles Popover (compact icon button, shows badge count when saved > 0) -->
+        <div class="relative inline-block" data-saved-menu-root>
+          <button
+            type="button"
+            data-saved-trigger
+            aria-haspopup="dialog"
+            aria-expanded="false"
+            aria-label="Artículos guardados"
+            title="Artículos guardados"
+            class="relative inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-surface text-foreground shadow-xs transition-all duration-150 hover:bg-surface-subtle hover:border-foreground/20 cursor-pointer"
+          >
+            <Bookmark class="h-4.5 w-4.5 text-muted" aria-hidden="true" />
+            <span
+              hidden
+              data-saved-count-badge
+              class="absolute -top-1 -right-1 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-primary-foreground"
+            >
+              0
+            </span>
+          </button>
 
-        <!-- Mobile Menu Toggle (works progressively; links remain accessible) -->
+          <div
+            hidden
+            data-saved-dropdown
+            class="surface-popover animate-menu-pop absolute right-0 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-2xl p-3.5 z-50"
+          >
+            <div class="flex items-center justify-between pb-2.5 border-b border-border/70">
+              <span class="text-xs font-semibold text-foreground">Guardados</span>
+              <span class="text-xs text-muted" data-saved-summary>0 artículos</span>
+            </div>
+            <ul class="mt-2.5 max-h-72 overflow-y-auto space-y-1.5" data-saved-list></ul>
+            <p class="py-5 text-center text-xs text-muted" data-saved-empty>
+              Usa el marcador en cualquier artículo para leerlo después.
+            </p>
+          </div>
+        </div>
+
+        {site.features.darkMode && <ThemeToggle />}
+
         <button
           type="button"
           data-mobile-menu-toggle
           aria-expanded="false"
           aria-controls="mobile-nav-panel"
           aria-label="Abrir menú de navegación"
-          class="inline-flex md:hidden h-9 w-9 items-center justify-center rounded-[var(--radius-base)] border border-border bg-surface text-foreground hover:bg-surface-subtle transition-colors cursor-pointer"
+          class="inline-flex md:hidden h-10 w-10 items-center justify-center rounded-xl border border-border bg-surface text-foreground shadow-xs transition-colors hover:bg-surface-subtle cursor-pointer"
         >
-          <Menu class="h-4 w-4" data-icon-open aria-hidden="true" />
-          <X class="h-4 w-4 hidden" data-icon-close aria-hidden="true" />
+          <Menu class="h-4.5 w-4.5" data-icon-open aria-hidden="true" />
+          <X class="h-4.5 w-4.5 hidden" data-icon-close aria-hidden="true" />
         </button>
       </div>
     </div>
   </Container>
 
-  <!-- Mobile Drawer Panel -->
+  <!-- Mobile Navigation Drawer -->
   <div
     id="mobile-nav-panel"
     hidden
-    class="md:hidden border-t border-border bg-surface"
+    class="md:hidden border-t border-border bg-surface shadow-lg animate-menu-pop"
   >
-    <Container class="py-4 space-y-3">
+    <Container class="py-3">
       <nav aria-label="Navegación móvil" class="flex flex-col gap-1">
         {
           site.navigation.map((item) => {
@@ -113,30 +149,21 @@ const { site, currentPathname } = Astro.props;
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 class:list={[
-                  "rounded-[var(--radius-base)] px-3 py-2.5 text-sm font-medium transition-colors",
+                  "flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors",
                   active
-                    ? "bg-surface-subtle text-foreground"
-                    : "text-muted hover:text-foreground hover:bg-surface-subtle/60",
+                    ? "bg-primary/10 text-primary font-semibold"
+                    : "text-foreground hover:bg-surface-subtle",
                 ]}
               >
-                {item.label}
+                <span>{item.label}</span>
               </a>
             );
           })
         }
       </nav>
-      {
-        site.features.darkMode && (
-          <div class="flex items-center justify-between border-t border-border pt-3">
-            <span class="text-xs font-medium text-muted">Tema visual</span>
-            <ThemeToggle />
-          </div>
-        )
-      }
     </Container>
   </div>
 
-  <!-- Fallback static navigation for no-JS mobile users -->
   <noscript>
     <div class="md:hidden border-t border-border bg-surface">
       <Container class="py-2">
@@ -155,29 +182,117 @@ const { site, currentPathname } = Astro.props;
 </header>
 
 <script>
-  const toggleBtn = document.querySelector<HTMLButtonElement>("[data-mobile-menu-toggle]");
-  const panel = document.getElementById("mobile-nav-panel");
-  const iconOpen = toggleBtn?.querySelector("[data-icon-open]");
-  const iconClose = toggleBtn?.querySelector("[data-icon-close]");
+  import { getSavedArticles, removeSavedArticle } from "@presentation/lib/reader-store";
 
-  function setMenuOpen(open: boolean) {
-    if (!toggleBtn || !panel) return;
-    panel.hidden = !open;
-    toggleBtn.setAttribute("aria-expanded", String(open));
-    toggleBtn.setAttribute("aria-label", open ? "Cerrar menú de navegación" : "Abrir menú de navegación");
-    iconOpen?.classList.toggle("hidden", open);
-    iconClose?.classList.toggle("hidden", !open);
+  function renderSavedHeaderMenu() {
+    const items = getSavedArticles();
+    document.querySelectorAll<HTMLElement>("[data-saved-menu-root]").forEach((root) => {
+      const badge = root.querySelector<HTMLElement>("[data-saved-count-badge]");
+      const summary = root.querySelector<HTMLElement>("[data-saved-summary]");
+      const list = root.querySelector<HTMLElement>("[data-saved-list]");
+      const empty = root.querySelector<HTMLElement>("[data-saved-empty]");
+
+      if (badge) {
+        badge.textContent = String(items.length);
+        badge.hidden = items.length === 0;
+      }
+      if (summary) {
+        summary.textContent = `${items.length} ${items.length === 1 ? "artículo" : "artículos"}`;
+      }
+      if (empty) empty.hidden = items.length > 0;
+
+      if (list) {
+        list.innerHTML = items
+          .map(
+            (item) => `
+          <li class="flex items-start justify-between gap-2 rounded-xl p-2 hover:bg-surface-subtle transition-colors">
+            <a href="/posts/${encodeURIComponent(item.slug)}/" class="min-w-0 flex-1">
+              <p class="text-xs font-semibold text-foreground line-clamp-2 leading-snug">${item.title}</p>
+              <p class="mt-0.5 text-[11px] text-muted">${item.category} · ${item.readingMinutes} min</p>
+            </a>
+            <button
+              type="button"
+              data-remove-saved="${item.slug}"
+              aria-label="Quitar de guardados"
+              class="shrink-0 rounded-lg p-1 text-muted hover:text-danger hover:bg-surface cursor-pointer"
+            >×</button>
+          </li>`
+          )
+          .join("");
+
+        list.querySelectorAll<HTMLButtonElement>("[data-remove-saved]").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const slug = btn.dataset.removeSaved;
+            if (slug) removeSavedArticle(slug);
+          });
+        });
+      }
+    });
   }
 
-  toggleBtn?.addEventListener("click", () => {
-    const isOpen = toggleBtn.getAttribute("aria-expanded") === "true";
-    setMenuOpen(!isOpen);
+  function initHeader() {
+    const toggleBtn = document.querySelector<HTMLButtonElement>("[data-mobile-menu-toggle]");
+    const panel = document.getElementById("mobile-nav-panel");
+    const iconOpen = toggleBtn?.querySelector("[data-icon-open]");
+    const iconClose = toggleBtn?.querySelector("[data-icon-close]");
+
+    const setMenuOpen = (open: boolean) => {
+      if (!toggleBtn || !panel) return;
+      panel.hidden = !open;
+      toggleBtn.setAttribute("aria-expanded", String(open));
+      toggleBtn.setAttribute("aria-label", open ? "Cerrar menú de navegación" : "Abrir menú de navegación");
+      iconOpen?.classList.toggle("hidden", open);
+      iconClose?.classList.toggle("hidden", !open);
+    };
+
+    if (toggleBtn && toggleBtn.dataset.bound !== "true") {
+      toggleBtn.dataset.bound = "true";
+      toggleBtn.addEventListener("click", () => {
+        setMenuOpen(toggleBtn.getAttribute("aria-expanded") !== "true");
+      });
+    }
+
+    document.querySelectorAll<HTMLElement>("[data-saved-menu-root]").forEach((root) => {
+      if (root.dataset.bound === "true") return;
+      root.dataset.bound = "true";
+      const trigger = root.querySelector<HTMLButtonElement>("[data-saved-trigger]");
+      const dropdown = root.querySelector<HTMLElement>("[data-saved-dropdown]");
+      trigger?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (!dropdown) return;
+        const nextOpen = dropdown.hidden;
+        dropdown.hidden = !nextOpen;
+        trigger.setAttribute("aria-expanded", String(nextOpen));
+      });
+    });
+
+    renderSavedHeaderMenu();
+  }
+
+  document.addEventListener("astro:page-load", initHeader);
+  window.addEventListener("blog:bookmarks-changed", renderSavedHeaderMenu);
+
+  document.addEventListener("click", (event) => {
+    const target = event.target as HTMLElement | null;
+    if (!target?.closest("[data-saved-menu-root]")) {
+      document.querySelectorAll<HTMLElement>("[data-saved-dropdown]").forEach((d) => (d.hidden = true));
+      document.querySelectorAll<HTMLElement>("[data-saved-trigger]").forEach((t) => t.setAttribute("aria-expanded", "false"));
+    }
   });
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && toggleBtn?.getAttribute("aria-expanded") === "true") {
-      setMenuOpen(false);
+    if (event.key !== "Escape") return;
+    const toggleBtn = document.querySelector<HTMLButtonElement>("[data-mobile-menu-toggle]");
+    const panel = document.getElementById("mobile-nav-panel");
+    if (panel && !panel.hidden && toggleBtn) {
+      panel.hidden = true;
+      toggleBtn.setAttribute("aria-expanded", "false");
+      toggleBtn.querySelector("[data-icon-open]")?.classList.remove("hidden");
+      toggleBtn.querySelector("[data-icon-close]")?.classList.add("hidden");
       toggleBtn.focus();
     }
+    document.querySelectorAll<HTMLElement>("[data-saved-dropdown]").forEach((d) => (d.hidden = true));
   });
 </script>

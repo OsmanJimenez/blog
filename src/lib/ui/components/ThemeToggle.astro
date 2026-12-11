@@ -1,5 +1,5 @@
 ---
-import { Monitor, Moon, Sun } from "@lucide/astro";
+import { Check, Monitor, Moon, Sun } from "@lucide/astro";
 
 export interface Props {
   class?: string;
@@ -8,45 +8,72 @@ export interface Props {
 const { class: className } = Astro.props;
 ---
 
-<div
-  class:list={[
-    "inline-flex items-center rounded-[var(--radius-base)] border border-border bg-surface-subtle p-0.5",
-    className,
-  ]}
-  role="group"
-  aria-label="Selector de tema visual"
-  data-theme-toggle-group
->
+<div class:list={["relative inline-block", className]} data-theme-menu-root>
   <button
     type="button"
-    data-theme-choice="light"
-    aria-label="Tema claro"
-    aria-pressed="false"
-    title="Tema claro"
-    class="inline-flex h-7 w-7 items-center justify-center rounded-[calc(var(--radius-base)*0.6)] text-muted transition-colors hover:text-foreground data-[active=true]:bg-surface data-[active=true]:text-foreground data-[active=true]:shadow-xs cursor-pointer"
+    data-theme-trigger
+    aria-haspopup="menu"
+    aria-expanded="false"
+    aria-label="Cambiar apariencia"
+    title="Apariencia"
+    class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-surface text-foreground shadow-xs transition-all duration-150 hover:bg-surface-subtle hover:border-foreground/20 cursor-pointer"
   >
-    <Sun class="h-3.5 w-3.5" aria-hidden="true" />
+    <span class="inline-flex items-center justify-center text-primary" aria-hidden="true">
+      <Sun class="h-4.5 w-4.5 hidden" data-active-icon="light" />
+      <Moon class="h-4.5 w-4.5 hidden" data-active-icon="dark" />
+      <Monitor class="h-4.5 w-4.5" data-active-icon="system" />
+    </span>
   </button>
-  <button
-    type="button"
-    data-theme-choice="system"
-    aria-label="Tema del sistema"
-    aria-pressed="false"
-    title="Seguir preferencia del sistema"
-    class="inline-flex h-7 w-7 items-center justify-center rounded-[calc(var(--radius-base)*0.6)] text-muted transition-colors hover:text-foreground data-[active=true]:bg-surface data-[active=true]:text-foreground data-[active=true]:shadow-xs cursor-pointer"
+
+  <div
+    role="menu"
+    aria-label="Seleccionar apariencia"
+    hidden
+    data-theme-dropdown
+    class="surface-popover animate-menu-pop absolute right-0 mt-2 w-44 rounded-xl p-1.5 z-50"
   >
-    <Monitor class="h-3.5 w-3.5" aria-hidden="true" />
-  </button>
-  <button
-    type="button"
-    data-theme-choice="dark"
-    aria-label="Tema oscuro"
-    aria-pressed="false"
-    title="Tema oscuro"
-    class="inline-flex h-7 w-7 items-center justify-center rounded-[calc(var(--radius-base)*0.6)] text-muted transition-colors hover:text-foreground data-[active=true]:bg-surface data-[active=true]:text-foreground data-[active=true]:shadow-xs cursor-pointer"
-  >
-    <Moon class="h-3.5 w-3.5" aria-hidden="true" />
-  </button>
+    <button
+      type="button"
+      role="menuitemradio"
+      aria-checked="false"
+      data-theme-choice="light"
+      class="flex w-full items-center justify-between gap-2.5 rounded-lg px-3 py-2 text-sm text-foreground transition-colors hover:bg-surface-subtle data-[active=true]:bg-primary/10 data-[active=true]:text-primary data-[active=true]:font-medium cursor-pointer"
+    >
+      <span class="inline-flex items-center gap-2.5">
+        <Sun class="h-4 w-4 shrink-0" aria-hidden="true" />
+        <span>Claro</span>
+      </span>
+      <Check class="h-3.5 w-3.5 opacity-0 transition-opacity" data-check aria-hidden="true" />
+    </button>
+
+    <button
+      type="button"
+      role="menuitemradio"
+      aria-checked="false"
+      data-theme-choice="dark"
+      class="flex w-full items-center justify-between gap-2.5 rounded-lg px-3 py-2 text-sm text-foreground transition-colors hover:bg-surface-subtle data-[active=true]:bg-primary/10 data-[active=true]:text-primary data-[active=true]:font-medium cursor-pointer"
+    >
+      <span class="inline-flex items-center gap-2.5">
+        <Moon class="h-4 w-4 shrink-0" aria-hidden="true" />
+        <span>Oscuro</span>
+      </span>
+      <Check class="h-3.5 w-3.5 opacity-0 transition-opacity" data-check aria-hidden="true" />
+    </button>
+
+    <button
+      type="button"
+      role="menuitemradio"
+      aria-checked="false"
+      data-theme-choice="system"
+      class="flex w-full items-center justify-between gap-2.5 rounded-lg px-3 py-2 text-sm text-foreground transition-colors hover:bg-surface-subtle data-[active=true]:bg-primary/10 data-[active=true]:text-primary data-[active=true]:font-medium cursor-pointer"
+    >
+      <span class="inline-flex items-center gap-2.5">
+        <Monitor class="h-4 w-4 shrink-0" aria-hidden="true" />
+        <span>Sistema</span>
+      </span>
+      <Check class="h-3.5 w-3.5 opacity-0 transition-opacity" data-check aria-hidden="true" />
+    </button>
+  </div>
 </div>
 
 <script>
@@ -59,33 +86,83 @@ const { class: className } = Astro.props;
     document.documentElement.dataset.theme = shouldBeDark ? "dark" : "light";
     document.documentElement.dataset.themeMode = choice;
 
-    document.querySelectorAll<HTMLButtonElement>("[data-theme-choice]").forEach((btn) => {
-      const isActive = btn.dataset.themeChoice === choice;
-      btn.dataset.active = String(isActive);
-      btn.setAttribute("aria-pressed", String(isActive));
-    });
-  }
+    document.querySelectorAll<HTMLElement>("[data-theme-menu-root]").forEach((root) => {
+      root.querySelectorAll<HTMLElement>("[data-active-icon]").forEach((icon) => {
+        icon.classList.toggle("hidden", icon.dataset.activeIcon !== choice);
+      });
 
-  function initThemeToggle() {
-    const saved = localStorage.getItem(STORAGE_KEY) || document.documentElement.dataset.defaultTheme || "system";
-    applyTheme(saved);
-
-    document.querySelectorAll<HTMLButtonElement>("[data-theme-choice]").forEach((btn) => {
-      if (btn.dataset.bound === "true") return;
-      btn.dataset.bound = "true";
-      btn.addEventListener("click", () => {
-        const choice = btn.dataset.themeChoice || "system";
-        localStorage.setItem(STORAGE_KEY, choice);
-        applyTheme(choice);
+      root.querySelectorAll<HTMLButtonElement>("[data-theme-choice]").forEach((btn) => {
+        const isActive = btn.dataset.themeChoice === choice;
+        btn.dataset.active = String(isActive);
+        btn.setAttribute("aria-checked", String(isActive));
+        const check = btn.querySelector<HTMLElement>("[data-check]");
+        check?.classList.toggle("opacity-100", isActive);
+        check?.classList.toggle("opacity-0", !isActive);
       });
     });
+  }
 
-    const media = window.matchMedia("(prefers-color-scheme: dark)");
-    media.addEventListener("change", () => {
-      const current = localStorage.getItem(STORAGE_KEY) || "system";
-      if (current === "system") applyTheme("system");
+  function closeAllThemeMenus(restoreFocus = false) {
+    document.querySelectorAll<HTMLElement>("[data-theme-menu-root]").forEach((root) => {
+      const trigger = root.querySelector<HTMLButtonElement>("[data-theme-trigger]");
+      const dropdown = root.querySelector<HTMLElement>("[data-theme-dropdown]");
+      const wasOpen = dropdown && !dropdown.hidden;
+      if (dropdown) dropdown.hidden = true;
+      trigger?.setAttribute("aria-expanded", "false");
+      if (restoreFocus && wasOpen) trigger?.focus();
     });
   }
 
-  initThemeToggle();
+  function initThemeMenus() {
+    const saved =
+      localStorage.getItem(STORAGE_KEY) || document.documentElement.dataset.defaultTheme || "system";
+    applyTheme(saved);
+
+    document.querySelectorAll<HTMLElement>("[data-theme-menu-root]").forEach((root) => {
+      if (root.dataset.bound === "true") return;
+      root.dataset.bound = "true";
+
+      const trigger = root.querySelector<HTMLButtonElement>("[data-theme-trigger]");
+      const dropdown = root.querySelector<HTMLElement>("[data-theme-dropdown]");
+
+      trigger?.addEventListener("click", (event) => {
+        event.stopPropagation();
+        if (!dropdown) return;
+        const nextOpen = dropdown.hidden;
+        closeAllThemeMenus();
+        dropdown.hidden = !nextOpen;
+        trigger.setAttribute("aria-expanded", String(nextOpen));
+      });
+
+      root.querySelectorAll<HTMLButtonElement>("[data-theme-choice]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const choice = btn.dataset.themeChoice || "system";
+          localStorage.setItem(STORAGE_KEY, choice);
+          applyTheme(choice);
+          closeAllThemeMenus(true);
+        });
+      });
+    });
+  }
+
+  document.addEventListener("astro:page-load", initThemeMenus);
+
+  document.addEventListener("click", (event) => {
+    const target = event.target as HTMLElement | null;
+    if (!target?.closest("[data-theme-menu-root]")) {
+      closeAllThemeMenus();
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      closeAllThemeMenus(true);
+    }
+  });
+
+  const media = window.matchMedia("(prefers-color-scheme: dark)");
+  media.addEventListener("change", () => {
+    const current = localStorage.getItem(STORAGE_KEY) || "system";
+    if (current === "system") applyTheme("system");
+  });
 </script>

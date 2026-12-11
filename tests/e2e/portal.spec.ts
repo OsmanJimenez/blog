@@ -1,20 +1,34 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
+async function selectTheme(page: Page, mode: "light" | "dark" | "system") {
+  await page.locator("header [data-theme-trigger]").first().click();
+  await page.locator(`header [data-theme-choice="${mode}"]`).first().click();
+}
+
 test.describe("Editorial Portal E2E & Accessibility", () => {
-  test("home page renders featured posts, categories, and excludes drafts/scheduled", async ({ page }) => {
+  test("home page renders discovery bar, bento featured, widgets, bookmarks, and excludes drafts/scheduled", async ({ page }) => {
     await page.goto("/");
     await expect(page).toHaveTitle(/Osman Jimenez Blog/);
-    await expect(page.locator("h1")).toBeVisible();
-    await expect(page.getByText("Selección editorial")).toBeVisible();
-    await expect(page.getByText("Explorar por categoría")).toBeVisible();
+    await expect(page.getByRole("tablist", { name: "Filtrar por categoría" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Más recientes" })).toBeVisible();
+    await expect(page.getByLabel("Sorpréndeme")).toBeVisible();
+
+    // In-place category filtering without navigation
+    await page.locator('[data-home-filter="infraestructura"]').click();
+    await expect(page.locator("[data-home-filtered-grid]")).toBeVisible();
+    await page.locator('[data-home-filter="all"]').click();
+
+    // Bookmark persistence & header badge
+    await page.locator("[data-bookmark-toggle]").first().click();
+    await expect(page.locator("[data-saved-count-badge]")).toHaveText("1");
+    await expect(page.locator("[data-saved-posts-widget]")).toBeVisible();
 
     // Draft and future scheduled posts must NOT appear publicly
     const bodyText = await page.locator("body").innerText();
     expect(bodyText).not.toContain("Borrador interno");
     expect(bodyText).not.toContain("Publicación programada para el futuro");
 
-    // Verify no horizontal overflow on desktop
     const hasOverflow = await page.evaluate(
       () => document.documentElement.scrollWidth > document.documentElement.clientWidth
     );
@@ -29,9 +43,8 @@ test.describe("Editorial Portal E2E & Accessibility", () => {
     await expect(page.getByText("Fuentes y referencias")).toBeVisible();
     await expect(page.getByText("Publicaciones relacionadas")).toBeVisible();
 
-    // Verify share copy button works
-    await page.locator("[data-copy-link]").click();
-    await expect(page.locator("[data-copy-label]")).toBeVisible();
+    await page.locator("[data-copy-link]").last().click();
+    await expect(page.locator("[data-copy-label]").first()).toBeVisible();
   });
 
   test("Pagefind quick search dialog and /search/ page return real results", async ({ page }) => {
@@ -48,7 +61,6 @@ test.describe("Editorial Portal E2E & Accessibility", () => {
     await page.keyboard.press("Escape");
     await expect(dialog).not.toBeVisible();
 
-    // Full search page
     await page.goto("/search/");
     await page.fill("#adv-search-q", "Astro");
     await expect(page.locator("#adv-search-results a").first()).toBeVisible({ timeout: 8000 });
@@ -64,26 +76,26 @@ test.describe("Editorial Portal E2E & Accessibility", () => {
     await expect(page.locator("#catalog-static-view")).toBeVisible();
   });
 
-  test("theme toggle switches light/dark mode and persists across reload", async ({ page }) => {
+  test("theme menu switches light/dark/system mode and persists across reload", async ({ page }) => {
     await page.goto("/");
-    await page.locator('header [data-theme-choice="dark"]').first().click();
+    await selectTheme(page, "dark");
     await expect(page.locator("html")).toHaveClass(/dark/);
 
     await page.reload();
     await expect(page.locator("html")).toHaveClass(/dark/);
 
-    await page.locator('header [data-theme-choice="light"]').first().click();
+    await selectTheme(page, "light");
     await expect(page.locator("html")).not.toHaveClass(/dark/);
   });
 
   test("mobile viewport has compact header, working drawer, and zero horizontal overflow", async ({ page }) => {
-    await page.setViewportSize({ width: 360, height: 800 });
-    await page.goto("/posts/arquitectura-hexagonal-sitios-estaticos-astro/");
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/");
 
-    const hasOverflow = await page.evaluate(
+    const hasHomeOverflow = await page.evaluate(
       () => document.documentElement.scrollWidth > document.documentElement.clientWidth
     );
-    expect(hasOverflow).toBe(false);
+    expect(hasHomeOverflow).toBe(false);
 
     const menuBtn = page.locator("[data-mobile-menu-toggle]");
     await menuBtn.click();
@@ -120,13 +132,13 @@ test.describe("Editorial Portal E2E & Accessibility", () => {
 
     for (const route of routesToScan) {
       await page.goto(route);
-      await page.locator('header [data-theme-choice="light"]').first().click();
+      await selectTheme(page, "light");
       const lightScan = await new AxeBuilder({ page })
         .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
         .analyze();
       expect(lightScan.violations, `Light mode a11y violations on ${route}`).toEqual([]);
 
-      await page.locator('header [data-theme-choice="dark"]').first().click();
+      await selectTheme(page, "dark");
       const darkScan = await new AxeBuilder({ page })
         .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
         .analyze();

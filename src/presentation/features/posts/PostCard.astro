@@ -1,14 +1,15 @@
 ---
 import type { PostSummary, SiteConfig } from "@domain/entities";
+import { formatPostDate } from "@domain/publication-rules";
 import { routes } from "@domain/urls";
-import Badge from "@ui/components/Badge.astro";
-import Card from "@ui/components/Card.astro";
+import BookmarkButton from "@presentation/components/BookmarkButton.astro";
+import EditorialArtwork from "./EditorialArtwork.astro";
 import PostMetadata from "./PostMetadata.astro";
 
 export interface Props {
   post: PostSummary;
   site: SiteConfig;
-  variant?: "featured" | "standard" | "compact";
+  variant?: "featured" | "standard" | "compact" | "horizontal";
   priority?: boolean;
 }
 
@@ -25,103 +26,248 @@ const TYPE_LABELS: Record<PostSummary["type"], string> = {
 
 const postHref = routes.post(post.slug);
 const categoryHref = routes.category(post.category.slug);
+const formattedDate = post.publishedAt
+  ? formatPostDate(post.publishedAt, site.locale, site.timezone)
+  : null;
 ---
 
 {
-  variant === "compact" ? (
-    <article class="group flex flex-col gap-2 py-4 first:pt-0 last:pb-0">
-      <div class="flex items-center gap-2">
+  variant === "featured" ? (
+    <article
+      class="group surface-card overflow-hidden rounded-3xl hover:-translate-y-0.5"
+      data-post-card
+      data-category={post.category.slug}
+    >
+      <div class="grid lg:grid-cols-12 items-stretch">
         <a
-          href={categoryHref}
-          class="font-mono text-xs font-medium text-primary hover:underline underline-offset-4"
+          href={postHref}
+          aria-label={post.title}
+          class="block overflow-hidden lg:col-span-6"
+          transition:name={`post-cover-${post.slug}`}
         >
-          {post.category.name}
+          {post.cover ? (
+            <div class="aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[310px] overflow-hidden bg-surface-subtle">
+              <img
+                src={post.cover.src}
+                alt={post.cover.alt}
+                width={post.cover.width ?? 1200}
+                height={post.cover.height ?? 750}
+                loading={priority ? "eager" : "lazy"}
+                fetchpriority={priority ? "high" : undefined}
+                decoding="async"
+                class="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+              />
+            </div>
+          ) : (
+            <EditorialArtwork
+              category={post.category}
+              slug={post.slug}
+              label="Destacado"
+              size="featured"
+            />
+          )}
         </a>
-        <span class="text-border" aria-hidden="true">/</span>
-        <span class="font-mono text-[11px] text-muted uppercase">{TYPE_LABELS[post.type]}</span>
+
+        <div class="flex flex-col justify-between gap-5 p-5 sm:p-7 lg:col-span-6 lg:p-8">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <a
+                  href={categoryHref}
+                  class="inline-flex items-center rounded-full bg-primary/10 px-2.5 py-1 font-semibold text-primary transition-colors hover:bg-primary/15"
+                >
+                  {post.category.name}
+                </a>
+                <span class="font-medium text-muted">{TYPE_LABELS[post.type]}</span>
+              </div>
+
+              <BookmarkButton
+                slug={post.slug}
+                title={post.title}
+                category={post.category.name}
+                readingMinutes={post.readingMetrics.minutes}
+              />
+            </div>
+
+            <h2
+              class="font-heading text-2xl sm:text-3xl font-extrabold leading-[1.15] tracking-tight text-foreground transition-colors group-hover:text-primary"
+              transition:name={`post-title-${post.slug}`}
+            >
+              <a href={postHref}>{post.title}</a>
+            </h2>
+
+            <p class="text-sm sm:text-[0.95rem] text-muted leading-relaxed line-clamp-3">
+              {post.description}
+            </p>
+          </div>
+
+          <div class="pt-4 border-t border-border/70">
+            <PostMetadata post={post} site={site} />
+          </div>
+        </div>
       </div>
-      <h3 class="font-heading text-lg font-semibold leading-snug text-foreground group-hover:text-primary transition-colors">
-        <a href={postHref} class="focus-visible:outline-none">
-          {post.title}
-        </a>
-      </h3>
-      <p class="text-sm text-muted line-clamp-2">{post.description}</p>
-      <PostMetadata post={post} site={site} class="pt-1" />
     </article>
-  ) : variant === "featured" ? (
-    <Card as="article" interactive padding="none" class="group flex flex-col overflow-hidden h-full">
-      {post.cover && (
-        <a href={postHref} class="block aspect-[16/9] overflow-hidden border-b border-border bg-surface-subtle">
+  ) : variant === "compact" ? (
+    <article
+      class="group surface-card flex h-full items-center gap-4 rounded-2xl p-4 hover:-translate-y-0.5"
+      data-post-card
+      data-category={post.category.slug}
+    >
+      <a
+        href={postHref}
+        aria-label={post.title}
+        class="block h-24 w-24 shrink-0 overflow-hidden rounded-xl"
+      >
+        {post.cover ? (
           <img
             src={post.cover.src}
             alt={post.cover.alt}
-            width={post.cover.width ?? 1200}
-            height={post.cover.height ?? 675}
-            loading={priority ? "eager" : "lazy"}
-            fetchpriority={priority ? "high" : undefined}
+            width="192"
+            height="192"
+            loading="lazy"
             decoding="async"
-            class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+            class="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
           />
-        </a>
-      )}
-      <div class="flex flex-1 flex-col justify-between p-6 sm:p-8">
-        <div class="space-y-3.5">
-          <div class="flex flex-wrap items-center gap-2">
-            <Badge variant="primary" href={categoryHref}>
+        ) : (
+          <EditorialArtwork category={post.category} slug={post.slug} size="thumb" />
+        )}
+      </a>
+
+      <div class="min-w-0 flex-1 space-y-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[11px] font-semibold uppercase tracking-wide text-primary truncate">
+            {post.category.name}
+          </span>
+          <span class="text-[11px] text-muted shrink-0">{post.readingMetrics.minutes} min</span>
+        </div>
+        <h3 class="font-heading text-base font-bold leading-snug tracking-tight text-foreground group-hover:text-primary transition-colors line-clamp-2">
+          <a href={postHref}>{post.title}</a>
+        </h3>
+        <p class="text-xs text-muted line-clamp-2 leading-relaxed">{post.description}</p>
+        {formattedDate && <p class="text-[11px] text-muted">{formattedDate}</p>}
+      </div>
+    </article>
+  ) : variant === "horizontal" ? (
+    <article
+      class="group surface-card rounded-2xl p-3.5 sm:p-4 flex items-center gap-4 hover:-translate-y-0.5"
+      data-post-card
+      data-category={post.category.slug}
+    >
+      <a
+        href={postHref}
+        aria-label={post.title}
+        class="block h-22 w-22 sm:h-26 sm:w-36 shrink-0 overflow-hidden rounded-xl"
+      >
+        {post.cover ? (
+          <img
+            src={post.cover.src}
+            alt={post.cover.alt}
+            width="320"
+            height="220"
+            loading="lazy"
+            decoding="async"
+            class="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+          />
+        ) : (
+          <EditorialArtwork category={post.category} slug={post.slug} size="thumb" />
+        )}
+      </a>
+      <div class="min-w-0 flex-1 space-y-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 text-xs min-w-0">
+            <a href={categoryHref} class="font-semibold text-primary hover:underline truncate">
               {post.category.name}
-            </Badge>
-            <Badge variant="outline">{TYPE_LABELS[post.type]}</Badge>
+            </a>
+            {formattedDate && (
+              <>
+                <span class="text-muted/50" aria-hidden="true">·</span>
+                <time datetime={post.publishedAt ?? undefined} class="text-muted shrink-0">{formattedDate}</time>
+              </>
+            )}
           </div>
+          <BookmarkButton
+            slug={post.slug}
+            title={post.title}
+            category={post.category.name}
+            readingMinutes={post.readingMetrics.minutes}
+          />
+        </div>
+        <h3 class="font-heading text-base sm:text-lg font-bold leading-snug tracking-tight text-foreground group-hover:text-primary transition-colors line-clamp-2">
+          <a href={postHref}>{post.title}</a>
+        </h3>
+        <p class="hidden sm:block text-xs sm:text-sm text-muted line-clamp-2">{post.description}</p>
+      </div>
+    </article>
+  ) : (
+    <article
+      class="group surface-card flex h-full flex-col overflow-hidden rounded-2xl hover:-translate-y-1"
+      data-post-card
+      data-category={post.category.slug}
+    >
+      <div class="relative overflow-hidden">
+        <a
+          href={postHref}
+          aria-label={post.title}
+          class="block overflow-hidden"
+          transition:name={`post-cover-${post.slug}`}
+        >
+          {post.cover ? (
+            <div class="aspect-[16/9] overflow-hidden bg-surface-subtle">
+              <img
+                src={post.cover.src}
+                alt={post.cover.alt}
+                width={post.cover.width ?? 800}
+                height={post.cover.height ?? 450}
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+              />
+            </div>
+          ) : (
+            <EditorialArtwork
+              category={post.category}
+              slug={post.slug}
+              label={TYPE_LABELS[post.type]}
+              size="card"
+            />
+          )}
+        </a>
+        <div class="absolute top-3 right-3 z-10">
+          <BookmarkButton
+            slug={post.slug}
+            title={post.title}
+            category={post.category.name}
+            readingMinutes={post.readingMetrics.minutes}
+            class="bg-surface/85 backdrop-blur-md shadow-xs"
+          />
+        </div>
+      </div>
 
-          <h2 class="font-heading text-2xl sm:text-3xl font-semibold leading-[1.2] tracking-tight text-foreground group-hover:text-primary transition-colors">
+      <div class="flex flex-1 flex-col justify-between gap-3.5 p-4 sm:p-5">
+        <div class="space-y-2">
+          <a
+            href={categoryHref}
+            class="inline-block text-[11px] font-semibold tracking-wide uppercase text-primary hover:underline underline-offset-4"
+          >
+            {post.category.name}
+          </a>
+
+          <h3
+            class="font-heading text-base sm:text-[1.1rem] font-bold leading-[1.28] tracking-tight text-foreground transition-colors group-hover:text-primary"
+            transition:name={`post-title-${post.slug}`}
+          >
             <a href={postHref}>{post.title}</a>
-          </h2>
+          </h3>
 
-          <p class="text-sm sm:text-base text-muted leading-relaxed line-clamp-3">
+          <p class="text-xs sm:text-sm text-muted leading-relaxed line-clamp-2">
             {post.description}
           </p>
         </div>
 
-        <div class="mt-6 pt-4 border-t border-border">
+        <div class="pt-3 border-t border-border/70">
           <PostMetadata post={post} site={site} />
         </div>
       </div>
-    </Card>
-  ) : (
-    <Card as="article" interactive padding="none" class="group flex flex-col overflow-hidden h-full">
-      {post.cover && (
-        <a href={postHref} class="block aspect-[16/9] overflow-hidden border-b border-border bg-surface-subtle">
-          <img
-            src={post.cover.src}
-            alt={post.cover.alt}
-            width={post.cover.width ?? 800}
-            height={post.cover.height ?? 450}
-            loading="lazy"
-            decoding="async"
-            class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-          />
-        </a>
-      )}
-      <div class="flex flex-1 flex-col justify-between p-5 sm:p-6">
-        <div class="space-y-2.5">
-          <div class="flex flex-wrap items-center gap-2">
-            <Badge variant="primary" href={categoryHref}>
-              {post.category.name}
-            </Badge>
-            <span class="font-mono text-[11px] uppercase text-muted">{TYPE_LABELS[post.type]}</span>
-          </div>
-
-          <h3 class="font-heading text-xl font-semibold leading-snug tracking-tight text-foreground group-hover:text-primary transition-colors">
-            <a href={postHref}>{post.title}</a>
-          </h3>
-
-          <p class="text-sm text-muted leading-relaxed line-clamp-3">{post.description}</p>
-        </div>
-
-        <div class="mt-5 pt-3.5 border-t border-border">
-          <PostMetadata post={post} site={site} />
-        </div>
-      </div>
-    </Card>
+    </article>
   )
 }

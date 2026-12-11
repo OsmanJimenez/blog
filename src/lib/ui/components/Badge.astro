@@ -4,13 +4,14 @@ import { tv, type VariantProps } from "tailwind-variants";
 import { cn } from "@ui/utilities/cn";
 
 const badgeVariants = tv({
-  base: "inline-flex items-center gap-1.5 font-mono text-xs font-medium leading-none rounded-full transition-colors",
+  base: "inline-flex items-center gap-1.5 text-xs font-medium leading-none rounded-full transition-colors",
   variants: {
     variant: {
       default: "bg-surface-subtle text-foreground border border-border px-2.5 py-1",
       primary: "bg-primary/10 text-primary border border-primary/20 px-2.5 py-1",
       accent: "bg-accent/10 text-accent border border-accent/25 px-2.5 py-1",
-      outline: "bg-transparent text-muted border border-border px-2.5 py-1 hover:text-foreground hover:border-foreground/30",
+      outline:
+        "bg-transparent text-muted border border-border px-2.5 py-1 hover:text-foreground hover:border-foreground/30",
     },
   },
   defaultVariants: {
@@ -28,7 +29,7 @@ const classes = cn(badgeVariants({ variant }), className);
 
 {
   href ? (
-    <a href={href} class={cn(classes, "hover:bg-surface-subtle")} {...(rest as HTMLAttributes<"a">)}>
+    <a href={href} class={cn(classes, "hover:bg-primary/15")} {...(rest as HTMLAttributes<"a">)}>
       <slot />
     </a>
   ) : (

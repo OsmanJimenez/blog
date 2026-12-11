@@ -5,9 +5,9 @@ import BaseLayout from "@presentation/layouts/BaseLayout.astro";
 import { buildBreadcrumbJsonLd } from "@presentation/seo/json-ld";
 import Container from "@ui/components/Container.astro";
 import Breadcrumbs from "@ui/components/Breadcrumbs.astro";
-import SectionHeader from "@ui/components/SectionHeader.astro";
 import Pagination from "@ui/components/Pagination.astro";
 import EmptyState from "@ui/components/EmptyState.astro";
+import CategoryIcon from "@presentation/components/CategoryIcon.astro";
 import PostCard from "@presentation/features/posts/PostCard.astro";
 
 export async function getStaticPaths() {
@@ -19,7 +19,10 @@ export async function getStaticPaths() {
 
 const { slug } = Astro.params;
 const site = editorialService.getSiteConfig();
-const category = slug ? await editorialService.getCategoryBySlug(slug) : null;
+const [category, allCategories] = await Promise.all([
+  slug ? editorialService.getCategoryBySlug(slug) : null,
+  editorialService.getCategoriesWithCounts(false),
+]);
 
 if (!category) {
   return Astro.redirect("/404.html");
@@ -43,19 +46,56 @@ const breadcrumbItems = [
     breadcrumbItems.map((b) => ({ name: b.label, href: b.href }))
   )}
 >
-  <Container class="py-8 sm:py-12 space-y-8">
+  <Container class="py-7 sm:py-10 space-y-7">
     <Breadcrumbs items={breadcrumbItems} />
 
-    <SectionHeader
-      headingLevel="h1"
-      eyebrow={`Categoría · ${page.totalItems} ${page.totalItems === 1 ? "artículo" : "artículos"}`}
-      title={category.name}
-      description={category.description}
-    />
+    <!-- Quick Category Switcher -->
+    <nav
+      aria-label="Cambiar de categoría"
+      class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap"
+    >
+      {
+        allCategories.map(({ category: item, postCount }) => {
+          const isCurrent = item.slug === category.slug;
+          return (
+            <a
+              href={routes.category(item.slug)}
+              aria-current={isCurrent ? "page" : undefined}
+              class:list={[
+                "inline-flex h-9 shrink-0 items-center gap-2 rounded-xl px-3.5 text-xs sm:text-sm font-medium transition-all duration-150",
+                isCurrent
+                  ? "bg-primary text-primary-foreground font-semibold shadow-xs"
+                  : "border border-border bg-surface text-foreground hover:border-primary/40 hover:text-primary",
+              ]}
+            >
+              <CategoryIcon name={item.icon} class="h-3.5 w-3.5" />
+              <span>{item.name}</span>
+              <span class={isCurrent ? "opacity-80 text-xs" : "text-muted text-xs"}>{postCount}</span>
+            </a>
+          );
+        })
+      }
+    </nav>
+
+    <header class="space-y-1.5">
+      <h1 class="font-heading text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
+        {category.name}
+      </h1>
+      <p class="max-w-2xl text-sm sm:text-base text-muted">{category.description}</p>
+    </header>
 
     {
       page.items.length > 0 ? (
-        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div
+          class:list={[
+            "grid gap-6",
+            page.items.length === 1
+              ? "grid-cols-1 max-w-2xl"
+              : page.items.length === 2
+                ? "sm:grid-cols-2"
+                : "sm:grid-cols-2 lg:grid-cols-3",
+          ]}
+        >
           {page.items.map((post) => (
             <PostCard post={post} site={site} />
           ))}

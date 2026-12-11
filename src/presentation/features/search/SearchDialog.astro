@@ -6,42 +6,38 @@ import Dialog from "@ui/components/Dialog.astro";
 
 <Dialog
   id="quick-search-dialog"
-  title="Búsqueda rápida"
-  description="Busca por título, contenido, categoría o etiqueta."
+  title="Buscar"
+  class="w-[min(96vw,700px)]"
 >
   <div class="space-y-4" data-quick-search-root>
     <div class="relative">
       <Search
-        class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
+        class="pointer-events-none absolute left-3.5 top-1/2 h-4.5 w-4.5 -translate-y-1/2 text-primary"
         aria-hidden="true"
       />
       <input
         id="quick-search-input"
         type="search"
-        placeholder="Escribe para buscar artículos..."
+        placeholder="Buscar artículos, temas o tecnología..."
         autocomplete="off"
         aria-label="Buscar publicaciones"
-        class="h-11 w-full rounded-[var(--radius-base)] border border-border bg-background pl-10 pr-4 text-sm text-foreground placeholder:text-muted focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-primary"
+        class="h-12 w-full rounded-xl border border-border bg-background pl-11 pr-4 text-sm sm:text-base text-foreground placeholder:text-muted focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-primary"
       />
     </div>
 
-    <div
-      id="quick-search-status"
-      aria-live="polite"
-      class="text-xs text-muted"
-    >
+    <div id="quick-search-status" aria-live="polite" class="text-xs text-muted">
       Escribe al menos 2 caracteres para buscar.
     </div>
 
     <ul id="quick-search-results" class="space-y-2"></ul>
 
-    <div class="flex items-center justify-between border-t border-border pt-3 text-xs text-muted">
-      <span>Usa Esc para cerrar</span>
+    <div class="flex items-center justify-between border-t border-border/70 pt-3 text-xs text-muted">
+      <span>Esc para cerrar</span>
       <a
         href={routes.search()}
-        class="inline-flex items-center gap-1 font-medium text-primary hover:underline"
+        class="inline-flex items-center gap-1 font-semibold text-primary hover:underline"
       >
-        <span>Ir a búsqueda avanzada</span>
+        <span>Búsqueda avanzada</span>
         <ArrowRight class="h-3.5 w-3.5" aria-hidden="true" />
       </a>
     </div>
@@ -51,116 +47,118 @@ import Dialog from "@ui/components/Dialog.astro";
 <script>
   import { searchWithPagefind } from "@presentation/features/search/pagefind-client";
 
-  const dialog = document.getElementById("quick-search-dialog") as HTMLDialogElement | null;
-  const input = document.getElementById("quick-search-input") as HTMLInputElement | null;
-  const statusEl = document.getElementById("quick-search-status");
-  const resultsEl = document.getElementById("quick-search-results");
   let lastTrigger: HTMLElement | null = null;
   let debounceTimer: number | undefined;
 
-  function openDialog(trigger?: HTMLElement | null) {
+  function initQuickSearch() {
+    const dialog = document.getElementById("quick-search-dialog") as HTMLDialogElement | null;
+    const input = document.getElementById("quick-search-input") as HTMLInputElement | null;
+    const statusEl = document.getElementById("quick-search-status");
+    const resultsEl = document.getElementById("quick-search-results");
     if (!dialog) return;
-    lastTrigger = trigger ?? (document.activeElement as HTMLElement | null);
-    if (!dialog.open) {
-      dialog.showModal();
+
+    const openDialog = (trigger?: HTMLElement | null) => {
+      lastTrigger = trigger ?? (document.activeElement as HTMLElement | null);
+      if (!dialog.open) dialog.showModal();
+      input?.focus();
+      input?.select();
+    };
+
+    const closeDialog = () => {
+      if (dialog.open) dialog.close();
+    };
+
+    if (dialog.dataset.bound !== "true") {
+      dialog.dataset.bound = "true";
+
+      dialog.addEventListener("close", () => lastTrigger?.focus());
+      dialog.addEventListener("click", (event) => {
+        if (event.target === dialog) closeDialog();
+      });
+      dialog.querySelector("[data-dialog-close]")?.addEventListener("click", closeDialog);
+      dialog.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          event.preventDefault();
+          closeDialog();
+        }
+      });
+
+      const runSearch = async (query: string) => {
+        if (!statusEl || !resultsEl) return;
+        const trimmed = query.trim();
+        if (trimmed.length < 2) {
+          resultsEl.innerHTML = "";
+          statusEl.textContent = "Escribe al menos 2 caracteres para buscar.";
+          return;
+        }
+
+        statusEl.textContent = "Buscando...";
+        try {
+          const response = await searchWithPagefind(trimmed, { limit: 8 });
+          if (response.unavailable) {
+            statusEl.textContent = "El índice de búsqueda está disponible tras compilar el sitio.";
+            resultsEl.innerHTML = "";
+            return;
+          }
+          if (response.results.length === 0) {
+            statusEl.textContent = `Sin resultados para "${trimmed}".`;
+            resultsEl.innerHTML = "";
+            return;
+          }
+          statusEl.textContent = `${response.total} resultado(s)`;
+          resultsEl.innerHTML = response.results
+            .map(
+              (item) => `
+            <li>
+              <a
+                href="${item.url}"
+                class="block rounded-xl border border-border/80 bg-background p-3.5 hover:border-primary/50 hover:bg-surface-subtle/50 transition-all duration-150"
+              >
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-heading font-bold text-sm text-foreground">${item.title}</span>
+                  ${item.category ? `<span class="text-[11px] font-semibold text-primary shrink-0">${item.category}</span>` : ""}
+                </div>
+                <p class="mt-1 text-xs text-muted line-clamp-2">${item.excerpt}</p>
+              </a>
+            </li>`
+            )
+            .join("");
+        } catch {
+          statusEl.textContent = "No fue posible consultar el buscador.";
+        }
+      };
+
+      input?.addEventListener("input", () => {
+        window.clearTimeout(debounceTimer);
+        debounceTimer = window.setTimeout(() => void runSearch(input.value), 180);
+      });
     }
-    input?.focus();
-    input?.select();
-  }
 
-  function closeDialog() {
-    if (!dialog || !dialog.open) return;
-    dialog.close();
-  }
-
-  dialog?.addEventListener("close", () => {
-    lastTrigger?.focus();
-  });
-
-  dialog?.addEventListener("click", (event) => {
-    if (event.target === dialog) {
-      closeDialog();
-    }
-  });
-
-  dialog?.querySelector("[data-dialog-close]")?.addEventListener("click", closeDialog);
-
-  dialog?.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-      event.preventDefault();
-      closeDialog();
-    }
-  });
-
-  document.querySelectorAll<HTMLElement>("[data-open-search]").forEach((trigger) => {
-    trigger.addEventListener("click", (event) => {
-      // Progressive enhancement: open dialog when JS is available; fallback href=/search/ works without JS
-      event.preventDefault();
-      openDialog(trigger);
+    document.querySelectorAll<HTMLElement>("[data-open-search]").forEach((trigger) => {
+      if (trigger.dataset.searchBound === "true") return;
+      trigger.dataset.searchBound = "true";
+      trigger.addEventListener("click", (event) => {
+        event.preventDefault();
+        openDialog(trigger);
+      });
     });
-  });
+  }
+
+  document.addEventListener("astro:page-load", initQuickSearch);
 
   document.addEventListener("keydown", (event) => {
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
       event.preventDefault();
-      if (dialog?.open) closeDialog();
-      else openDialog();
-    }
-  });
-
-  async function runQuickSearch(query: string) {
-    if (!statusEl || !resultsEl) return;
-    const trimmed = query.trim();
-
-    if (trimmed.length < 2) {
-      resultsEl.innerHTML = "";
-      statusEl.textContent = "Escribe al menos 2 caracteres para buscar.";
-      return;
-    }
-
-    statusEl.textContent = "Buscando...";
-    try {
-      const response = await searchWithPagefind(trimmed, { limit: 8 });
-      if (response.unavailable) {
-        statusEl.textContent =
-          "El índice de búsqueda está disponible tras compilar el sitio (pnpm build).";
-        resultsEl.innerHTML = "";
-        return;
+      const dialog = document.getElementById("quick-search-dialog") as HTMLDialogElement | null;
+      const input = document.getElementById("quick-search-input") as HTMLInputElement | null;
+      if (!dialog) return;
+      if (dialog.open) dialog.close();
+      else {
+        lastTrigger = document.activeElement as HTMLElement | null;
+        dialog.showModal();
+        input?.focus();
+        input?.select();
       }
-
-      if (response.results.length === 0) {
-        statusEl.textContent = `No se encontraron resultados para "${trimmed}".`;
-        resultsEl.innerHTML = "";
-        return;
-      }
-
-      statusEl.textContent = `${response.total} resultado(s) encontrado(s).`;
-      resultsEl.innerHTML = response.results
-        .map(
-          (item) => `
-        <li>
-          <a
-            href="${item.url}"
-            class="block rounded-[var(--radius-base)] border border-border bg-background p-3 hover:border-primary/50 hover:bg-surface-subtle/50 transition-colors"
-          >
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-medium text-sm text-foreground">${item.title}</span>
-              ${item.category ? `<span class="font-mono text-[11px] text-primary shrink-0">${item.category}</span>` : ""}
-            </div>
-            <p class="mt-1 text-xs text-muted line-clamp-2">${item.excerpt}</p>
-          </a>
-        </li>`
-        )
-        .join("");
-    } catch {
-      statusEl.textContent = "No fue posible consultar el buscador en este momento.";
     }
-  }
-
-  input?.addEventListener("input", () => {
-    window.clearTimeout(debounceTimer);
-    debounceTimer = window.setTimeout(() => {
-      void runQuickSearch(input.value);
-    }, 180);
   });
 </script>

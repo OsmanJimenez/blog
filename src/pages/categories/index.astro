@@ -1,21 +1,27 @@
 ---
+import { ArrowUpRight } from "@lucide/astro";
 import { routes } from "@domain/urls";
 import { editorialService } from "@infrastructure/composition";
 import BaseLayout from "@presentation/layouts/BaseLayout.astro";
 import Container from "@ui/components/Container.astro";
 import Breadcrumbs from "@ui/components/Breadcrumbs.astro";
-import SectionHeader from "@ui/components/SectionHeader.astro";
 import EmptyState from "@ui/components/EmptyState.astro";
-import CategoryCard from "@presentation/features/categories/CategoryCard.astro";
+import CategoryIcon from "@presentation/components/CategoryIcon.astro";
 
 const categories = await editorialService.getCategoriesWithCounts(false);
+const categorySamples = await Promise.all(
+  categories.map(async (entry) => ({
+    ...entry,
+    posts: (await editorialService.getPostsByCategory(entry.category.slug)).slice(0, 3),
+  }))
+);
 ---
 
 <BaseLayout
   title="Categorías"
-  description="Explora todas las categorías editoriales disponibles con publicaciones activas."
+  description="Explora todas las temáticas disponibles con sus publicaciones destacadas."
 >
-  <Container class="py-8 sm:py-12 space-y-8">
+  <Container class="py-7 sm:py-10 space-y-7">
     <Breadcrumbs
       items={[
         { label: "Inicio", href: routes.home() },
@@ -23,24 +29,70 @@ const categories = await editorialService.getCategoriesWithCounts(false);
       ]}
     />
 
-    <SectionHeader
-      headingLevel="h1"
-      eyebrow="Taxonomía editorial"
-      title="Categorías"
-      description="Áreas temáticas activas del portal, generadas automáticamente desde la configuración de contenido."
-    />
+    <h1 class="font-heading text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
+      Categorías
+    </h1>
 
     {
-      categories.length > 0 ? (
-        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {categories.map((item) => (
-            <CategoryCard item={item} />
+      categorySamples.length > 0 ? (
+        <div class="grid gap-6 md:grid-cols-2">
+          {categorySamples.map(({ category, postCount, posts }) => (
+            <section class="surface-card rounded-2xl p-6 flex flex-col justify-between gap-5">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between gap-3">
+                  <a
+                    href={routes.category(category.slug)}
+                    class="group inline-flex items-center gap-3 min-w-0"
+                  >
+                    <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                      <CategoryIcon name={category.icon} class="h-5 w-5" />
+                    </span>
+                    <div class="min-w-0">
+                      <h2 class="font-heading text-xl font-bold text-foreground group-hover:text-primary transition-colors truncate">
+                        {category.name}
+                      </h2>
+                      <p class="text-xs text-muted">
+                        {postCount} {postCount === 1 ? "publicación" : "publicaciones"}
+                      </p>
+                    </div>
+                  </a>
+
+                  <a
+                    href={routes.category(category.slug)}
+                    aria-label={`Ver todas las publicaciones en ${category.name}`}
+                    class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-border bg-background text-muted hover:text-primary hover:border-primary/40 transition-colors"
+                  >
+                    <ArrowUpRight class="h-4 w-4" aria-hidden="true" />
+                  </a>
+                </div>
+
+                <p class="text-sm text-muted leading-relaxed">{category.description}</p>
+              </div>
+
+              {posts.length > 0 && (
+                <ul class="divide-y divide-border/70 border-t border-border/70 pt-2">
+                  {posts.map((post) => (
+                    <li class="py-2.5 last:pb-0">
+                      <a
+                        href={routes.post(post.slug)}
+                        class="group flex items-center justify-between gap-3 text-sm"
+                      >
+                        <span class="font-medium text-foreground group-hover:text-primary transition-colors line-clamp-1">
+                          {post.title}
+                        </span>
+                        <span class="shrink-0 text-xs text-muted">{post.readingMetrics.minutes} min</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
           ))}
         </div>
       ) : (
         <EmptyState
           title="No hay categorías con contenido"
-          description="Las categorías aparecerán aquí automáticamente al publicar artículos asociados."
+          description="Las categorías aparecerán aquí automáticamente al publicar artículos."
         />
       )
     }

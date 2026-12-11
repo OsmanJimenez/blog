@@ -1,0 +1,38 @@
+---
+import { Hash } from "@lucide/astro";
+import type { TagWithCount } from "@domain/entities";
+import { routes } from "@domain/urls";
+
+export interface Props {
+  tags: readonly TagWithCount[];
+}
+
+const { tags } = Astro.props;
+if (tags.length === 0) return;
+---
+
+<section
+  aria-labelledby="discover-tags-heading"
+  class="rounded-2xl border border-border/80 bg-surface p-5 shadow-xs"
+>
+  <div class="flex items-center gap-2 mb-3.5">
+    <Hash class="h-4 w-4 text-primary" aria-hidden="true" />
+    <h2 id="discover-tags-heading" class="font-heading text-sm font-bold text-foreground">
+      Temas y etiquetas
+    </h2>
+  </div>
+
+  <div class="flex flex-wrap gap-2">
+    {
+      tags.slice(0, 12).map(({ tag, postCount }) => (
+        <a
+          href={routes.tag(tag.slug)}
+          class="inline-flex items-center gap-1.5 rounded-xl border border-border bg-background px-2.5 py-1.5 text-xs font-medium text-foreground transition-all duration-150 hover:border-primary/40 hover:text-primary"
+        >
+          <span>#{tag.name}</span>
+          <span class="text-[11px] text-muted">{postCount}</span>
+        </a>
+      ))
+    }
+  </div>
+</section>

@@ -46,10 +46,10 @@ const initials = author.name
       >
         {author.name}
       </a>
-      <span class="font-mono text-xs text-muted">{author.role}</span>
+      <span class="text-xs font-medium text-muted">{author.role}</span>
       {
         typeof postCount === "number" && (
-          <span class="font-mono text-xs text-muted">
+          <span class="text-xs text-muted">
             · {postCount} {postCount === 1 ? "publicación" : "publicaciones"}
           </span>
         )
@@ -58,7 +58,7 @@ const initials = author.name
     <p class="text-sm text-muted leading-relaxed">{author.bio}</p>
     {
       (author.website || author.social.github) && (
-        <div class="flex flex-wrap gap-3 pt-1 text-xs">
+        <div class="flex flex-wrap gap-3 pt-1 text-xs font-medium">
           {author.website && (
             <a
               href={author.website}

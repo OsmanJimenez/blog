@@ -1,0 +1,55 @@
+---
+import { ArrowUpRight, Compass } from "@lucide/astro";
+import type { SiteConfig } from "@domain/entities";
+
+export interface Props {
+  site: SiteConfig;
+}
+
+const { site } = Astro.props;
+
+const resources = [
+  ...site.footer.externalLinks.map((link) => ({
+    label: link.label,
+    href: link.href,
+    meta: "Ecosistema",
+  })),
+  { label: "Astro Docs", href: "https://docs.astro.build/", meta: "Framework" },
+  { label: "Pagefind", href: "https://pagefind.app/", meta: "Búsqueda estática" },
+];
+---
+
+<section
+  aria-labelledby="resources-heading"
+  class="rounded-2xl border border-border/80 bg-surface p-5 shadow-xs"
+>
+  <div class="flex items-center gap-2 mb-3.5">
+    <Compass class="h-4 w-4 text-primary" aria-hidden="true" />
+    <h2 id="resources-heading" class="font-heading text-sm font-bold text-foreground">
+      Recursos
+    </h2>
+  </div>
+
+  <ul class="grid gap-1.5 sm:grid-cols-2">
+    {
+      resources.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group flex items-center justify-between gap-2 rounded-xl border border-border/60 bg-background/60 px-3 py-2.5 text-sm transition-all duration-200 hover:border-primary/40 hover:bg-surface-subtle"
+          >
+            <span class="font-medium text-foreground group-hover:text-primary transition-colors">
+              {item.label}
+            </span>
+            <span class="inline-flex items-center gap-1 text-[11px] text-muted">
+              <span>{item.meta}</span>
+              <ArrowUpRight class="h-3.5 w-3.5 opacity-60 transition-transform duration-200 group-hover:opacity-100 group-hover:text-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>

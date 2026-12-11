@@ -4,9 +4,10 @@ import { Check, Link, Share2 } from "@lucide/astro";
 export interface Props {
   title: string;
   url: string;
+  compact?: boolean;
 }
 
-const { title, url } = Astro.props;
+const { title, url, compact = false } = Astro.props;
 const encodedUrl = encodeURIComponent(url);
 const encodedTitle = encodeURIComponent(title);
 ---
@@ -21,81 +22,104 @@ const encodedTitle = encodeURIComponent(title);
   <button
     type="button"
     data-copy-link
-    class="inline-flex h-9 items-center gap-1.5 rounded-[var(--radius-base)] border border-border bg-surface px-3 text-xs font-medium text-foreground hover:bg-surface-subtle transition-colors cursor-pointer"
+    aria-label="Copiar enlace"
+    title="Copiar enlace"
+    class:list={[
+      "inline-flex items-center justify-center gap-1.5 rounded-xl border border-border/80 bg-surface text-xs font-medium text-foreground transition-all duration-150 hover:bg-surface-subtle hover:border-primary/40 active:scale-95 cursor-pointer",
+      compact ? "h-9 w-9 p-0" : "h-9 px-3",
+    ]}
   >
-    <Link class="h-3.5 w-3.5" data-copy-icon aria-hidden="true" />
-    <Check class="h-3.5 w-3.5 hidden text-success" data-copied-icon aria-hidden="true" />
-    <span data-copy-label>Copiar enlace</span>
+    <Link class="h-4 w-4" data-copy-icon aria-hidden="true" />
+    <Check class="h-4 w-4 hidden text-success" data-copied-icon aria-hidden="true" />
+    {!compact && <span data-copy-label>Copiar enlace</span>}
   </button>
 
   <button
     type="button"
     data-native-share
     hidden
-    class="inline-flex h-9 items-center gap-1.5 rounded-[var(--radius-base)] border border-border bg-surface px-3 text-xs font-medium text-foreground hover:bg-surface-subtle transition-colors cursor-pointer"
+    aria-label="Compartir artículo"
+    title="Compartir"
+    class:list={[
+      "inline-flex items-center justify-center gap-1.5 rounded-xl border border-border/80 bg-surface text-xs font-medium text-foreground transition-all duration-150 hover:bg-surface-subtle hover:border-primary/40 active:scale-95 cursor-pointer",
+      compact ? "h-9 w-9 p-0" : "h-9 px-3",
+    ]}
   >
-    <Share2 class="h-3.5 w-3.5" aria-hidden="true" />
-    <span>Compartir</span>
+    <Share2 class="h-4 w-4" aria-hidden="true" />
+    {!compact && <span>Compartir</span>}
   </button>
 
-  <a
-    href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`}
-    target="_blank"
-    rel="noopener noreferrer"
-    class="inline-flex h-9 items-center rounded-[var(--radius-base)] border border-border bg-surface px-3 text-xs font-medium text-muted hover:text-foreground hover:bg-surface-subtle transition-colors"
-  >
-    LinkedIn
-  </a>
+  {
+    !compact && (
+      <>
+        <a
+          href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex h-9 items-center rounded-xl border border-border/80 bg-surface px-3 text-xs font-medium text-muted hover:text-foreground hover:bg-surface-subtle transition-colors"
+        >
+          LinkedIn
+        </a>
 
-  <a
-    href={`https://x.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`}
-    target="_blank"
-    rel="noopener noreferrer"
-    class="inline-flex h-9 items-center rounded-[var(--radius-base)] border border-border bg-surface px-3 text-xs font-medium text-muted hover:text-foreground hover:bg-surface-subtle transition-colors"
-  >
-    X
-  </a>
+        <a
+          href={`https://x.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex h-9 items-center rounded-xl border border-border/80 bg-surface px-3 text-xs font-medium text-muted hover:text-foreground hover:bg-surface-subtle transition-colors"
+        >
+          X
+        </a>
+      </>
+    )
+  }
 
   <span class="sr-only" aria-live="polite" data-share-status></span>
 </div>
 
 <script>
-  document.querySelectorAll<HTMLElement>("[data-share-root]").forEach((root) => {
-    const title = root.dataset.shareTitle ?? document.title;
-    const url = root.dataset.shareUrl ?? window.location.href;
-    const copyBtn = root.querySelector<HTMLButtonElement>("[data-copy-link]");
-    const nativeBtn = root.querySelector<HTMLButtonElement>("[data-native-share]");
-    const copyIcon = root.querySelector("[data-copy-icon]");
-    const copiedIcon = root.querySelector("[data-copied-icon]");
-    const copyLabel = root.querySelector("[data-copy-label]");
-    const statusEl = root.querySelector("[data-share-status]");
+  function initShareActions() {
+    document.querySelectorAll<HTMLElement>("[data-share-root]").forEach((root) => {
+      if (root.dataset.bound === "true") return;
+      root.dataset.bound = "true";
 
-    if (typeof navigator !== "undefined" && typeof navigator.share === "function" && nativeBtn) {
-      nativeBtn.hidden = false;
-      nativeBtn.addEventListener("click", async () => {
+      const title = root.dataset.shareTitle ?? document.title;
+      const url = root.dataset.shareUrl ?? window.location.href;
+      const copyBtn = root.querySelector<HTMLButtonElement>("[data-copy-link]");
+      const nativeBtn = root.querySelector<HTMLButtonElement>("[data-native-share]");
+      const copyIcon = root.querySelector("[data-copy-icon]");
+      const copiedIcon = root.querySelector("[data-copied-icon]");
+      const copyLabel = root.querySelector("[data-copy-label]");
+      const statusEl = root.querySelector("[data-share-status]");
+
+      if (typeof navigator !== "undefined" && typeof navigator.share === "function" && nativeBtn) {
+        nativeBtn.hidden = false;
+        nativeBtn.addEventListener("click", async () => {
+          try {
+            await navigator.share({ title, url });
+          } catch {
+            // Cancelled
+          }
+        });
+      }
+
+      copyBtn?.addEventListener("click", async () => {
         try {
-          await navigator.share({ title, url });
+          await navigator.clipboard.writeText(url);
+          copyIcon?.classList.add("hidden");
+          copiedIcon?.classList.remove("hidden");
+          if (copyLabel) copyLabel.textContent = "Copiado";
+          if (statusEl) statusEl.textContent = "Enlace copiado al portapapeles";
+          window.setTimeout(() => {
+            copyIcon?.classList.remove("hidden");
+            copiedIcon?.classList.add("hidden");
+            if (copyLabel) copyLabel.textContent = "Copiar enlace";
+          }, 2000);
         } catch {
-          // User cancelled share dialog
+          if (statusEl) statusEl.textContent = "No se pudo copiar el enlace";
         }
       });
-    }
-
-    copyBtn?.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(url);
-        copyIcon?.classList.add("hidden");
-        copiedIcon?.classList.remove("hidden");
-        if (copyLabel) copyLabel.textContent = "Enlace copiado";
-        if (statusEl) statusEl.textContent = "Enlace copiado al portapapeles";
-        window.setTimeout(() => {
-          copyIcon?.classList.remove("hidden");
-          copiedIcon?.classList.add("hidden");
-          if (copyLabel) copyLabel.textContent = "Copiar enlace";
-        }, 2200);
-      } catch {
-        if (statusEl) statusEl.textContent = "No se pudo copiar el enlace";
-      }
     });
-  });
+  }
+
+  document.addEventListener("astro:page-load", initShareActions);
 </script>

@@ -1,93 +1,145 @@
 ---
-import { Search } from "@lucide/astro";
+import { ArrowRight, LayoutGrid, List, Search } from "@lucide/astro";
 import { routes } from "@domain/urls";
 import { editorialService } from "@infrastructure/composition";
 import BaseLayout from "@presentation/layouts/BaseLayout.astro";
 import { buildWebsiteJsonLd } from "@presentation/seo/json-ld";
 import Container from "@ui/components/Container.astro";
-import Button from "@ui/components/Button.astro";
-import SectionHeader from "@ui/components/SectionHeader.astro";
 import EmptyState from "@ui/components/EmptyState.astro";
+import CategoryIcon from "@presentation/components/CategoryIcon.astro";
 import PostCard from "@presentation/features/posts/PostCard.astro";
-import CategoryCard from "@presentation/features/categories/CategoryCard.astro";
+import ContinueReadingWidget from "@presentation/features/home/widgets/ContinueReadingWidget.astro";
+import SavedPostsWidget from "@presentation/features/home/widgets/SavedPostsWidget.astro";
+import SurpriseMeWidget from "@presentation/features/home/widgets/SurpriseMeWidget.astro";
+import QuickReadsWidget from "@presentation/features/home/widgets/QuickReadsWidget.astro";
+import DiscoverTagsWidget from "@presentation/features/home/widgets/DiscoverTagsWidget.astro";
+import ResourcesWidget from "@presentation/features/home/widgets/ResourcesWidget.astro";
 
 const site = editorialService.getSiteConfig();
-const [featuredPosts, allPublicPosts, categories] = await Promise.all([
+const [featuredPosts, allPublicPosts, categories, tags] = await Promise.all([
   editorialService.getFeaturedPosts(),
   editorialService.getPublicPosts(),
   editorialService.getCategoriesWithCounts(false),
+  editorialService.getTagsWithCounts(false),
 ]);
 
-// Build editorial hero from featured posts, or naturally adapt from latest posts if none are featured
-const heroPool = featuredPosts.length > 0 ? featuredPosts : allPublicPosts;
-const leadPost = heroPool[0] ?? null;
-const secondaryPosts = heroPool.slice(1, 3);
-const usedInHeroIds = new Set<string>([
+const leadPost = featuredPosts[0] ?? allPublicPosts[0] ?? null;
+const secondaryFeatured = featuredPosts.slice(1, 3);
+const usedInHero = new Set<string>([
   ...(leadPost ? [leadPost.id] : []),
-  ...secondaryPosts.map((p) => p.id),
+  ...secondaryFeatured.map((p) => p.id),
 ]);
 
 const recentPosts = await editorialService.getRecentPosts(
   site.posts.homeRecentLimit,
-  usedInHeroIds
+  usedInHero
 );
+const validSlugs = allPublicPosts.map((p) => p.slug);
 ---
 
 <BaseLayout jsonLd={buildWebsiteJsonLd(site)}>
-  <!-- Editorial Masthead Band -->
-  <section class="border-b border-border bg-surface/60">
-    <Container class="py-10 sm:py-12">
-      <div class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-        <div class="max-w-2xl space-y-2.5">
-          <p class="font-mono text-xs font-medium tracking-widest uppercase text-primary">
-            Publicación técnica independiente
-          </p>
-          <h1 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-[1.12] text-foreground">
-            {site.tagline}
-          </h1>
-          <p class="text-sm sm:text-base text-muted leading-relaxed">
-            {site.description}
-          </p>
-        </div>
+  <h1 class="sr-only">{site.name}</h1>
 
-        <div class="flex flex-wrap items-center gap-2.5">
-          <Button href={routes.posts()} variant="primary" size="md">
-            Explorar artículos
-          </Button>
-          {
-            site.features.search && (
-              <Button href={routes.search()} variant="outline" size="md" data-open-search>
-                <Search class="h-4 w-4" aria-hidden="true" />
-                <span>Buscar</span>
-              </Button>
-            )
-          }
+  <Container class="py-5 sm:py-7 space-y-7">
+    <!-- Top Discovery Bar -->
+    <section
+      aria-label="Descubrimiento rápido"
+      class="flex items-center justify-between gap-3 animate-soft-enter"
+      data-home-discovery
+    >
+      <div
+        role="tablist"
+        aria-label="Filtrar por categoría"
+        class="flex flex-1 items-center gap-2 overflow-x-auto no-scrollbar py-0.5 -mx-4 px-4 sm:mx-0 sm:px-0"
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected="true"
+          data-home-filter="all"
+          class="inline-flex h-10 shrink-0 items-center gap-2 rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-xs transition-all duration-200 cursor-pointer"
+        >
+          <span>Todo</span>
+          <span class="rounded-full bg-white/20 px-1.5 py-0.5 text-[11px] font-semibold leading-none">
+            {allPublicPosts.length}
+          </span>
+        </button>
+
+        {
+          categories.map(({ category, postCount }) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-home-filter={category.slug}
+              class="group inline-flex h-10 shrink-0 items-center gap-2 rounded-xl border border-border bg-surface px-3.5 text-sm font-medium text-foreground shadow-xs transition-all duration-200 hover:border-primary/40 hover:text-primary cursor-pointer"
+            >
+              <span class="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-primary/10 text-primary transition-colors duration-200 group-hover:bg-primary group-hover:text-primary-foreground">
+                <CategoryIcon name={category.icon} class="h-3.5 w-3.5" />
+              </span>
+              <span>{category.name}</span>
+              <span class="text-xs text-muted">{postCount}</span>
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="hidden sm:flex items-center gap-2 shrink-0">
+        {
+          site.features.search && (
+            <button
+              type="button"
+              data-open-search
+              aria-label="Buscar"
+              title="Buscar (Ctrl+K)"
+              class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-surface text-muted shadow-xs transition-all duration-200 hover:text-primary hover:border-primary/40 cursor-pointer"
+            >
+              <Search class="h-4 w-4" aria-hidden="true" />
+            </button>
+          )
+        }
+
+        <div
+          class="inline-flex rounded-xl border border-border bg-surface p-0.5 shadow-xs"
+          role="group"
+          aria-label="Vista de publicaciones"
+        >
+          <button
+            type="button"
+            data-home-view="grid"
+            aria-pressed="true"
+            aria-label="Vista en cuadrícula"
+            title="Cuadrícula"
+            class="inline-flex h-8.5 w-8.5 items-center justify-center rounded-lg bg-surface-subtle text-foreground transition-colors duration-200 cursor-pointer"
+          >
+            <LayoutGrid class="h-4 w-4" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            data-home-view="compact"
+            aria-pressed="false"
+            aria-label="Vista compacta"
+            title="Listado compacto"
+            class="inline-flex h-8.5 w-8.5 items-center justify-center rounded-lg text-muted hover:text-foreground transition-colors duration-200 cursor-pointer"
+          >
+            <List class="h-4 w-4" aria-hidden="true" />
+          </button>
         </div>
       </div>
-    </Container>
-  </section>
+    </section>
 
-  <!-- Featured Editorial Composition -->
-  <Container class="py-10 sm:py-14 space-y-16">
+    <!-- Asymmetric Featured Bento (zero gap: secondary cards stretch evenly to match lead height) -->
     {
       leadPost ? (
-        <section aria-labelledby="featured-heading">
-          <SectionHeader
-            eyebrow={featuredPosts.length > 0 ? "Destacados" : "Última publicación"}
-            title={featuredPosts.length > 0 ? "Selección editorial" : "Lo más reciente"}
-            actionLabel="Ver todo el archivo"
-            actionHref={routes.posts()}
-            class="mb-6"
-          />
-
-          <div class="grid gap-6 lg:grid-cols-12 items-stretch">
-            <div class={secondaryPosts.length > 0 ? "lg:col-span-7" : "lg:col-span-12"}>
+        <section aria-label="Destacados" data-home-featured class="animate-soft-enter stagger-1">
+          <div class="grid gap-5 xl:grid-cols-12 items-stretch">
+            <div class={secondaryFeatured.length > 0 ? "xl:col-span-8" : "xl:col-span-12"}>
               <PostCard post={leadPost} site={site} variant="featured" priority />
             </div>
 
-            {secondaryPosts.length > 0 && (
-              <div class="lg:col-span-5 rounded-[var(--radius-base)] border border-border bg-surface p-5 sm:p-6 flex flex-col justify-between divide-y divide-border">
-                {secondaryPosts.map((post) => (
+            {secondaryFeatured.length > 0 && (
+              <div class="xl:col-span-4 grid gap-4 content-stretch">
+                {secondaryFeatured.map((post) => (
                   <PostCard post={post} site={site} variant="compact" />
                 ))}
               </div>
@@ -97,50 +149,167 @@ const recentPosts = await editorialService.getRecentPosts(
       ) : (
         <EmptyState
           title="Aún no hay publicaciones disponibles"
-          description="El portal está configurado y listo para publicar nuevos artículos."
+          description="El portal está listo para publicar nuevos artículos."
         />
       )
     }
 
-    <!-- Recent Publications -->
-    {
-      recentPosts.length > 0 && (
-        <section aria-labelledby="recent-heading">
-          <SectionHeader
-            eyebrow="Archivo cronológico"
-            title="Publicaciones recientes"
-            actionLabel="Explorar catálogo completo"
-            actionHref={routes.posts()}
-            class="mb-6"
-          />
-          <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {recentPosts.map((post) => (
-              <PostCard post={post} site={site} variant="standard" />
-            ))}
-          </div>
-        </section>
-      )
-    }
+    <!-- Balanced Main Row: Recent Posts (8 cols) + Compact Widgets (4 cols, matched height) -->
+    <div class="grid gap-6 xl:grid-cols-12 items-start animate-soft-enter stagger-2">
+      <section aria-labelledby="recent-posts-heading" class="xl:col-span-8 space-y-4">
+        <div class="flex items-center justify-between gap-4">
+          <h2
+            id="recent-posts-heading"
+            data-home-feed-title
+            class="font-heading text-xl sm:text-2xl font-extrabold tracking-tight text-foreground"
+          >
+            Más recientes
+          </h2>
+          <a
+            href={routes.posts()}
+            class="group inline-flex items-center gap-1 text-sm font-semibold text-primary hover:opacity-85 transition-opacity shrink-0"
+          >
+            <span>Todos</span>
+            <ArrowRight class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+          </a>
+        </div>
 
-    <!-- Categories -->
-    {
-      categories.length > 0 && (
-        <section aria-labelledby="categories-heading" class="pt-4 border-t border-border">
-          <SectionHeader
-            eyebrow="Temáticas"
-            title="Explorar por categoría"
-            description="Artículos organizados por área técnica, desde arquitectura de software hasta infraestructura y flujos de IA."
-            actionLabel="Todas las categorías"
-            actionHref={routes.categories()}
-            class="mb-6"
-          />
-          <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {categories.map((item) => (
-              <CategoryCard item={item} />
-            ))}
-          </div>
-        </section>
-      )
-    }
+        <div
+          data-home-recent-grid
+          class:list={[
+            "grid gap-5",
+            recentPosts.length === 1
+              ? "grid-cols-1 max-w-xl"
+              : recentPosts.length === 2
+                ? "sm:grid-cols-2"
+                : "sm:grid-cols-2 lg:grid-cols-3",
+          ]}
+        >
+          {recentPosts.map((post) => <PostCard post={post} site={site} variant="standard" />)}
+        </div>
+
+        <div hidden data-home-filtered-grid class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {allPublicPosts.map((post) => <PostCard post={post} site={site} variant="standard" />)}
+        </div>
+      </section>
+
+      <aside aria-label="Descubrimiento interactivo" class="xl:col-span-4 space-y-5">
+        <ContinueReadingWidget validSlugs={validSlugs} />
+        <SavedPostsWidget validSlugs={validSlugs} />
+        <SurpriseMeWidget posts={allPublicPosts} />
+        <QuickReadsWidget posts={allPublicPosts} />
+      </aside>
+    </div>
+
+    <!-- Full-Width Lower Discovery Strip (eliminates dead empty space under left column!) -->
+    <div class="grid gap-5 lg:grid-cols-12 items-stretch animate-soft-enter stagger-3">
+      <div class="lg:col-span-7">
+        <DiscoverTagsWidget tags={tags} />
+      </div>
+      <div class="lg:col-span-5">
+        <ResourcesWidget site={site} />
+      </div>
+    </div>
   </Container>
 </BaseLayout>
+
+<script>
+  function animateVisibleCards(container: HTMLElement | null) {
+    if (!container) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const cards = Array.from(container.querySelectorAll<HTMLElement>("[data-post-card]")).filter(
+      (c) => !c.hidden
+    );
+    cards.forEach((card, idx) => {
+      card.animate(
+        [
+          { opacity: 0, transform: "translateY(10px) scale(0.985)" },
+          { opacity: 1, transform: "translateY(0) scale(1)" },
+        ],
+        {
+          duration: 300,
+          delay: Math.min(idx * 45, 220),
+          easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+          fill: "both",
+        }
+      );
+    });
+  }
+
+  function initHomeDiscovery() {
+    const filterButtons = document.querySelectorAll<HTMLButtonElement>("[data-home-filter]");
+    const featuredSection = document.querySelector<HTMLElement>("[data-home-featured]");
+    const recentGrid = document.querySelector<HTMLElement>("[data-home-recent-grid]");
+    const filteredGrid = document.querySelector<HTMLElement>("[data-home-filtered-grid]");
+    const feedTitle = document.querySelector<HTMLElement>("[data-home-feed-title]");
+    const viewButtons = document.querySelectorAll<HTMLButtonElement>("[data-home-view]");
+
+    if (filterButtons.length === 0) return;
+
+    const setActiveFilter = (slug: string, label: string) => {
+      filterButtons.forEach((btn) => {
+        const active = btn.dataset.homeFilter === slug;
+        btn.setAttribute("aria-selected", String(active));
+        btn.classList.toggle("bg-primary", active);
+        btn.classList.toggle("text-primary-foreground", active);
+        btn.classList.toggle("font-semibold", active);
+        btn.classList.toggle("border", !active);
+        btn.classList.toggle("border-border", !active);
+        btn.classList.toggle("bg-surface", !active);
+        btn.classList.toggle("text-foreground", !active);
+      });
+
+      const isAll = slug === "all";
+      if (featuredSection) featuredSection.hidden = !isAll;
+      if (recentGrid) recentGrid.hidden = !isAll;
+      if (filteredGrid) {
+        filteredGrid.hidden = isAll;
+        if (!isAll) {
+          filteredGrid.querySelectorAll<HTMLElement>("[data-post-card]").forEach((card) => {
+            card.hidden = card.dataset.category !== slug;
+          });
+          animateVisibleCards(filteredGrid);
+        } else {
+          animateVisibleCards(recentGrid);
+        }
+      }
+      if (feedTitle) {
+        feedTitle.textContent = isAll ? "Más recientes" : label;
+      }
+    };
+
+    filterButtons.forEach((btn) => {
+      if (btn.dataset.bound === "true") return;
+      btn.dataset.bound = "true";
+      btn.addEventListener("click", () => {
+        const slug = btn.dataset.homeFilter ?? "all";
+        const label = btn.querySelector("span:nth-child(2)")?.textContent ?? "Artículos";
+        setActiveFilter(slug, label);
+      });
+    });
+
+    viewButtons.forEach((btn) => {
+      if (btn.dataset.bound === "true") return;
+      btn.dataset.bound = "true";
+      btn.addEventListener("click", () => {
+        const isCompact = btn.dataset.homeView === "compact";
+        viewButtons.forEach((other) => {
+          const active = other === btn;
+          other.setAttribute("aria-pressed", String(active));
+          other.classList.toggle("bg-surface-subtle", active);
+          other.classList.toggle("text-foreground", active);
+          other.classList.toggle("text-muted", !active);
+        });
+        [recentGrid, filteredGrid].forEach((grid) => {
+          if (!grid) return;
+          grid.classList.toggle("sm:grid-cols-2", !isCompact);
+          grid.classList.toggle("lg:grid-cols-3", !isCompact);
+          grid.classList.toggle("grid-cols-1", isCompact);
+          if (!grid.hidden) animateVisibleCards(grid);
+        });
+      });
+    });
+  }
+
+  document.addEventListener("astro:page-load", initHomeDiscovery);
+</script>

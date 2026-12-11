@@ -60,7 +60,16 @@ const jsonLd = [
 
       {
         posts.length > 0 ? (
-          <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div
+            class:list={[
+              "grid gap-6",
+              posts.length === 1
+                ? "grid-cols-1 max-w-2xl"
+                : posts.length === 2
+                  ? "sm:grid-cols-2"
+                  : "sm:grid-cols-2 lg:grid-cols-3",
+            ]}
+          >
             {posts.map((post) => (
               <PostCard post={post} site={site} />
             ))}

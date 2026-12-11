@@ -1,0 +1,76 @@
+---
+import { Bookmark } from "@lucide/astro";
+
+export interface Props {
+  slug: string;
+  title: string;
+  category: string;
+  readingMinutes: number;
+  size?: "sm" | "md";
+  class?: string;
+}
+
+const { slug, title, category, readingMinutes, size = "sm", class: className } = Astro.props;
+---
+
+<button
+  type="button"
+  data-bookmark-toggle
+  data-slug={slug}
+  data-title={title}
+  data-category={category}
+  data-reading-minutes={String(readingMinutes)}
+  aria-pressed="false"
+  aria-label={`Guardar ${title}`}
+  title="Guardar para leer después"
+  class:list={[
+    "inline-flex items-center justify-center rounded-xl border border-border/80 bg-surface/90 text-muted transition-all duration-150 hover:text-primary hover:border-primary/40 active:scale-95 cursor-pointer",
+    "data-[saved=true]:text-primary data-[saved=true]:border-primary/40 data-[saved=true]:bg-primary/10",
+    size === "sm" ? "h-8 w-8" : "h-9 w-9",
+    className,
+  ]}
+>
+  <Bookmark class="h-4 w-4 transition-transform duration-150" data-bookmark-icon aria-hidden="true" />
+</button>
+
+<script>
+  import { isArticleSaved, toggleSavedArticle } from "@presentation/lib/reader-store";
+
+  function syncBookmarkButtons() {
+    document.querySelectorAll<HTMLButtonElement>("[data-bookmark-toggle]").forEach((btn) => {
+      const slug = btn.dataset.slug;
+      if (!slug) return;
+      const saved = isArticleSaved(slug);
+      btn.dataset.saved = String(saved);
+      btn.setAttribute("aria-pressed", String(saved));
+      const title = btn.dataset.title ?? "artículo";
+      btn.setAttribute("aria-label", saved ? `Quitar ${title} de guardados` : `Guardar ${title}`);
+      btn.setAttribute("title", saved ? "Guardado (clic para quitar)" : "Guardar para leer después");
+      const icon = btn.querySelector<SVGElement>("[data-bookmark-icon]");
+      if (icon) {
+        icon.style.fill = saved ? "currentColor" : "none";
+      }
+    });
+  }
+
+  function bindBookmarkButtons() {
+    syncBookmarkButtons();
+    document.querySelectorAll<HTMLButtonElement>("[data-bookmark-toggle]").forEach((btn) => {
+      if (btn.dataset.bound === "true") return;
+      btn.dataset.bound = "true";
+      btn.addEventListener("click", (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        const slug = btn.dataset.slug;
+        const title = btn.dataset.title;
+        const category = btn.dataset.category ?? "";
+        const readingMinutes = Number(btn.dataset.readingMinutes ?? 1);
+        if (!slug || !title) return;
+        toggleSavedArticle({ slug, title, category, readingMinutes });
+      });
+    });
+  }
+
+  document.addEventListener("astro:page-load", bindBookmarkButtons);
+  window.addEventListener("blog:bookmarks-changed", syncBookmarkButtons);
+</script>

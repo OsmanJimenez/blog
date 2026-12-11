@@ -27,6 +27,18 @@
 }
 
 @layer base {
+  :root {
+    --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 20px rgba(15, 23, 42, 0.04);
+    --shadow-card-hover: 0 4px 10px rgba(15, 23, 42, 0.06), 0 16px 36px rgba(15, 23, 42, 0.08);
+    --shadow-popover: 0 8px 28px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.06);
+  }
+
+  html.dark {
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.28), 0 8px 24px rgba(0, 0, 0, 0.24);
+    --shadow-card-hover: 0 6px 16px rgba(0, 0, 0, 0.36), 0 20px 44px rgba(0, 0, 0, 0.34);
+    --shadow-popover: 0 12px 32px rgba(0, 0, 0, 0.48), 0 2px 8px rgba(0, 0, 0, 0.32);
+  }
+
   html {
     background-color: var(--color-background);
     color: var(--color-foreground);
@@ -196,11 +208,9 @@
 
 .editorial-prose blockquote {
   border-left: 3px solid var(--color-primary);
-  padding: 0.25rem 0 0.25rem 1.25rem;
+  padding: 0.35rem 0 0.35rem 1.25rem;
   margin-block: 1.75rem;
-  font-family: var(--font-heading);
-  font-style: italic;
-  font-size: 1.125rem;
+  font-size: 1.08rem;
   color: var(--color-muted);
 }
 
@@ -276,10 +286,10 @@
 }
 
 .editorial-prose .callout-title {
-  font-family: var(--font-code);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   margin-bottom: 0.35rem;
 }
@@ -318,8 +328,85 @@
   color: var(--color-danger);
 }
 
-/* Expressive Code container spacing */
+/* Expressive Code container spacing & theme harmony */
 .editorial-prose .expressive-code {
-  margin-block: 1.75rem;
+  margin-block: 1.85rem;
   max-width: 100%;
+  --ec-brdCol: var(--color-border);
+  --ec-brdRad: var(--radius-base);
 }
+
+/* Search match highlights from Pagefind */
+mark {
+  background-color: color-mix(in srgb, var(--color-primary) 18%, transparent);
+  color: var(--color-foreground);
+  border-radius: 0.25rem;
+  padding: 0 0.25rem;
+  font-weight: 600;
+}
+
+/* Modern surface elevation utilities with silky Apple-style easing */
+.surface-card {
+  background-color: var(--color-surface);
+  border: 1px solid color-mix(in srgb, var(--color-border) 75%, transparent);
+  box-shadow: var(--shadow-card);
+  transition:
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 260ms ease;
+}
+
+.surface-card:hover {
+  box-shadow: var(--shadow-card-hover);
+  border-color: color-mix(in srgb, var(--color-primary) 34%, var(--color-border));
+}
+
+.surface-popover {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-popover);
+}
+
+/* Hide scrollbars cleanly on horizontal chip strips */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes menu-pop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-menu-pop {
+  animation: menu-pop 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes soft-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-soft-enter {
+  animation: soft-enter 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.stagger-1 { animation-delay: 40ms; }
+.stagger-2 { animation-delay: 90ms; }
+.stagger-3 { animation-delay: 140ms; }
+.stagger-4 { animation-delay: 190ms; }

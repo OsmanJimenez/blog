@@ -13,9 +13,9 @@ const currentYear = new Date().getFullYear();
 ---
 
 <footer class="mt-auto border-t border-border bg-surface" data-pagefind-ignore>
-  <Container class="py-12">
-    <div class="grid gap-8 md:grid-cols-12">
-      <div class="md:col-span-6 space-y-3">
+  <Container class="py-10 sm:py-12">
+    <div class="grid gap-8 md:grid-cols-12 items-start">
+      <div class="md:col-span-6 space-y-2.5">
         <a href={routes.home()} class="inline-flex items-center gap-2.5 text-foreground">
           <img src={site.identity.logo} alt="" width="28" height="28" class="h-7 w-7" />
           <span class="font-heading text-lg font-semibold tracking-tight">{site.name}</span>
@@ -25,17 +25,17 @@ const currentYear = new Date().getFullYear();
         </p>
       </div>
 
-      <div class="md:col-span-3 space-y-3">
-        <h2 class="font-mono text-xs font-semibold tracking-wider uppercase text-muted">Portal</h2>
+      <div class="md:col-span-3 space-y-2.5">
+        <h2 class="text-xs font-semibold tracking-[0.08em] uppercase text-foreground">Publicación</h2>
         <ul class="space-y-2 text-sm">
           {
             site.footer.secondaryLinks.map((link) => (
               <li>
                 <a
                   href={link.href}
-                  class="inline-flex items-center gap-1.5 text-muted hover:text-foreground transition-colors"
+                  class="inline-flex items-center gap-1.5 text-muted hover:text-primary transition-colors"
                 >
-                  {link.href === routes.rss() && <Rss class="h-3.5 w-3.5" aria-hidden="true" />}
+                  {link.href === routes.rss() && <Rss class="h-3.5 w-3.5 text-primary" aria-hidden="true" />}
                   <span>{link.label}</span>
                 </a>
               </li>
@@ -44,8 +44,8 @@ const currentYear = new Date().getFullYear();
         </ul>
       </div>
 
-      <div class="md:col-span-3 space-y-3">
-        <h2 class="font-mono text-xs font-semibold tracking-wider uppercase text-muted">Enlaces</h2>
+      <div class="md:col-span-3 space-y-2.5">
+        <h2 class="text-xs font-semibold tracking-[0.08em] uppercase text-foreground">Autor y código</h2>
         <ul class="space-y-2 text-sm">
           {
             site.footer.externalLinks.map((link) => (
@@ -54,7 +54,7 @@ const currentYear = new Date().getFullYear();
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1 text-muted hover:text-foreground transition-colors"
+                  class="inline-flex items-center gap-1 text-muted hover:text-primary transition-colors"
                 >
                   <span>{link.label}</span>
                   <ArrowUpRight class="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
@@ -66,9 +66,9 @@ const currentYear = new Date().getFullYear();
       </div>
     </div>
 
-    <div class="mt-10 flex flex-col gap-2 border-t border-border pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
-      <p>&copy; {currentYear} {site.name}. Contenido técnico publicado en formato estático.</p>
-      <p class="font-mono">{new URL(site.url).hostname}</p>
+    <div class="mt-9 flex flex-col gap-2 border-t border-border pt-5 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
+      <p>&copy; {currentYear} {site.name}</p>
+      <p>{new URL(site.url).hostname}</p>
     </div>
   </Container>
 </footer>

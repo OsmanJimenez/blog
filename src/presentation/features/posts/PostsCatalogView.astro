@@ -3,7 +3,6 @@ import { Funnel, LayoutGrid, List, RotateCcw, Search } from "@lucide/astro";
 import type { CategoryWithCount, PostSummary, SiteConfig, TagWithCount } from "@domain/entities";
 import { routes } from "@domain/urls";
 import Container from "@ui/components/Container.astro";
-import SectionHeader from "@ui/components/SectionHeader.astro";
 import Breadcrumbs from "@ui/components/Breadcrumbs.astro";
 import Pagination from "@ui/components/Pagination.astro";
 import EmptyState from "@ui/components/EmptyState.astro";
@@ -23,20 +22,23 @@ export interface Props {
 const { site, posts, categories, tags, currentPage, totalPages, totalItems } = Astro.props;
 ---
 
-<Container class="py-8 sm:py-12 space-y-8">
-  <Breadcrumbs
-    items={[
-      { label: "Inicio", href: routes.home() },
-      { label: "Artículos" },
-    ]}
-  />
-
-  <SectionHeader
-    headingLevel="h1"
-    eyebrow="Catálogo editorial"
-    title="Artículos y guías técnicas"
-    description={`Explora ${totalItems} ${totalItems === 1 ? "publicación disponible" : "publicaciones disponibles"} sobre ingeniería de software, IA e infraestructura.`}
-  />
+<Container class="py-7 sm:py-10 space-y-6">
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <div class="space-y-1">
+      <Breadcrumbs
+        items={[
+          { label: "Inicio", href: routes.home() },
+          { label: "Artículos" },
+        ]}
+      />
+      <h1 class="font-heading text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground pt-1">
+        Artículos
+      </h1>
+    </div>
+    <span class="text-sm font-medium text-muted">
+      {totalItems} {totalItems === 1 ? "publicación" : "publicaciones"}
+    </span>
+  </div>
 
   <!-- Interactive Filter & Search Bar (powered by Pagefind over the complete catalog) -->
   <section
@@ -155,7 +157,14 @@ const { site, posts, categories, tags, currentPage, totalPages, totalItems } = A
       posts.length > 0 ? (
         <div
           id="catalog-static-grid"
-          class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+          class:list={[
+            "grid gap-6",
+            posts.length === 1
+              ? "grid-cols-1 max-w-2xl"
+              : posts.length === 2
+                ? "sm:grid-cols-2"
+                : "sm:grid-cols-2 lg:grid-cols-3",
+          ]}
         >
           {posts.map((post) => (
             <PostCard post={post} site={site} variant="standard" />
@@ -182,146 +191,148 @@ const { site, posts, categories, tags, currentPage, totalPages, totalItems } = A
 <script>
   import { searchWithPagefind } from "@presentation/features/search/pagefind-client";
 
-  const searchInput = document.getElementById("catalog-search") as HTMLInputElement | null;
-  const categorySelect = document.getElementById("catalog-category") as HTMLSelectElement | null;
-  const tagSelect = document.getElementById("catalog-tag") as HTMLSelectElement | null;
-  const sortSelect = document.getElementById("catalog-sort") as HTMLSelectElement | null;
-  const statusEl = document.getElementById("catalog-status");
-  const resetBtn = document.getElementById("catalog-reset") as HTMLButtonElement | null;
-  const staticView = document.getElementById("catalog-static-view");
-  const staticGrid = document.getElementById("catalog-static-grid");
-  const dynamicSection = document.getElementById("catalog-dynamic-results");
-  const dynamicList = document.getElementById("catalog-dynamic-list");
-  const dynamicEmpty = document.getElementById("catalog-dynamic-empty");
-  const defaultStatus = statusEl?.textContent ?? "";
+  function initCatalogView() {
+    const root = document.querySelector<HTMLElement>("[data-catalog-filter-root]");
+    if (!root || root.dataset.bound === "true") return;
+    root.dataset.bound = "true";
 
-  let debounceTimer: number | undefined;
+    const searchInput = document.getElementById("catalog-search") as HTMLInputElement | null;
+    const categorySelect = document.getElementById("catalog-category") as HTMLSelectElement | null;
+    const tagSelect = document.getElementById("catalog-tag") as HTMLSelectElement | null;
+    const sortSelect = document.getElementById("catalog-sort") as HTMLSelectElement | null;
+    const statusEl = document.getElementById("catalog-status");
+    const resetBtn = document.getElementById("catalog-reset") as HTMLButtonElement | null;
+    const staticView = document.getElementById("catalog-static-view");
+    const staticGrid = document.getElementById("catalog-static-grid");
+    const dynamicSection = document.getElementById("catalog-dynamic-results");
+    const dynamicList = document.getElementById("catalog-dynamic-list");
+    const dynamicEmpty = document.getElementById("catalog-dynamic-empty");
+    const defaultStatus = statusEl?.textContent ?? "";
 
-  function syncUrlParams() {
-    const url = new URL(window.location.href);
-    const q = searchInput?.value.trim() ?? "";
-    const cat = categorySelect?.value ?? "";
-    const tag = tagSelect?.value ?? "";
-    const sort = sortSelect?.value ?? "desc";
+    let debounceTimer: number | undefined;
 
-    if (q) url.searchParams.set("q", q);
-    else url.searchParams.delete("q");
-    if (cat) url.searchParams.set("category", cat);
-    else url.searchParams.delete("category");
-    if (tag) url.searchParams.set("tag", tag);
-    else url.searchParams.delete("tag");
-    if (sort !== "desc") url.searchParams.set("sort", sort);
-    else url.searchParams.delete("sort");
+    function syncUrlParams() {
+      const url = new URL(window.location.href);
+      const q = searchInput?.value.trim() ?? "";
+      const cat = categorySelect?.value ?? "";
+      const tag = tagSelect?.value ?? "";
+      const sort = sortSelect?.value ?? "desc";
 
-    window.history.replaceState({}, "", url.toString());
-  }
+      if (q) url.searchParams.set("q", q);
+      else url.searchParams.delete("q");
+      if (cat) url.searchParams.set("category", cat);
+      else url.searchParams.delete("category");
+      if (tag) url.searchParams.set("tag", tag);
+      else url.searchParams.delete("tag");
+      if (sort !== "desc") url.searchParams.set("sort", sort);
+      else url.searchParams.delete("sort");
 
-  async function applyFilters() {
-    const q = searchInput?.value.trim() ?? "";
-    const category = categorySelect?.value ?? "";
-    const tag = tagSelect?.value ?? "";
-    const sort = sortSelect?.value ?? "desc";
-
-    const hasActiveFilters = Boolean(q || category || tag || sort !== "desc");
-    syncUrlParams();
-
-    if (resetBtn) resetBtn.hidden = !hasActiveFilters;
-
-    if (!hasActiveFilters) {
-      if (staticView) staticView.hidden = false;
-      if (dynamicSection) dynamicSection.hidden = true;
-      if (statusEl) statusEl.textContent = defaultStatus;
-      return;
+      window.history.replaceState({}, "", url.toString());
     }
 
-    if (staticView) staticView.hidden = true;
-    if (dynamicSection) dynamicSection.hidden = false;
-    if (statusEl) statusEl.textContent = "Filtrando catálogo completo...";
+    async function applyFilters() {
+      const q = searchInput?.value.trim() ?? "";
+      const category = categorySelect?.value ?? "";
+      const tag = tagSelect?.value ?? "";
+      const sort = sortSelect?.value ?? "desc";
 
-    const sortByDate = sort === "relevance" ? null : (sort as "asc" | "desc");
-    const response = await searchWithPagefind(q, {
-      category: category || undefined,
-      tag: tag || undefined,
-      sortByDate,
-      limit: 50,
+      const hasActiveFilters = Boolean(q || category || tag || sort !== "desc");
+      syncUrlParams();
+
+      if (resetBtn) resetBtn.hidden = !hasActiveFilters;
+
+      if (!hasActiveFilters) {
+        if (staticView) staticView.hidden = false;
+        if (dynamicSection) dynamicSection.hidden = true;
+        if (statusEl) statusEl.textContent = defaultStatus;
+        return;
+      }
+
+      if (staticView) staticView.hidden = true;
+      if (dynamicSection) dynamicSection.hidden = false;
+      if (statusEl) statusEl.textContent = "Filtrando catálogo completo...";
+
+      const sortByDate = sort === "relevance" ? null : (sort as "asc" | "desc");
+      const response = await searchWithPagefind(q, {
+        category: category || undefined,
+        tag: tag || undefined,
+        sortByDate,
+        limit: 50,
+      });
+
+      if (response.unavailable) {
+        if (statusEl) statusEl.textContent = "El índice Pagefind estará activo tras ejecutar pnpm build.";
+        if (dynamicList) dynamicList.innerHTML = "";
+        if (dynamicEmpty) dynamicEmpty.hidden = false;
+        return;
+      }
+
+      if (statusEl) {
+        statusEl.textContent = `${response.total} publicación(es) coinciden con los filtros.`;
+      }
+
+      if (response.results.length === 0) {
+        if (dynamicList) dynamicList.innerHTML = "";
+        if (dynamicEmpty) dynamicEmpty.hidden = false;
+        return;
+      }
+
+      if (dynamicEmpty) dynamicEmpty.hidden = true;
+      if (dynamicList) {
+        dynamicList.innerHTML = response.results
+          .map(
+            (item) => `
+          <li class="surface-card rounded-2xl p-5 flex flex-col justify-between gap-3 hover:-translate-y-0.5">
+            <div class="space-y-2">
+              ${item.category ? `<span class="text-xs font-semibold uppercase tracking-wide text-primary">${item.category}</span>` : ""}
+              <h3 class="font-heading text-lg font-bold leading-snug text-foreground">
+                <a href="${item.url}" class="hover:text-primary transition-colors">${item.title}</a>
+              </h3>
+              <p class="text-sm text-muted line-clamp-3">${item.excerpt}</p>
+            </div>
+            ${item.author ? `<p class="text-xs text-muted pt-3 border-t border-border/70">${item.author}</p>` : ""}
+          </li>`
+          )
+          .join("");
+      }
+    }
+
+    const initialParams = new URLSearchParams(window.location.search);
+    if (searchInput && initialParams.get("q")) searchInput.value = initialParams.get("q") ?? "";
+    if (categorySelect && initialParams.get("category")) categorySelect.value = initialParams.get("category") ?? "";
+    if (tagSelect && initialParams.get("tag")) tagSelect.value = initialParams.get("tag") ?? "";
+    if (sortSelect && initialParams.get("sort")) sortSelect.value = initialParams.get("sort") ?? "desc";
+
+    if (initialParams.toString().length > 0) {
+      void applyFilters();
+    }
+
+    searchInput?.addEventListener("input", () => {
+      window.clearTimeout(debounceTimer);
+      debounceTimer = window.setTimeout(() => void applyFilters(), 180);
+    });
+    categorySelect?.addEventListener("change", () => void applyFilters());
+    tagSelect?.addEventListener("change", () => void applyFilters());
+    sortSelect?.addEventListener("change", () => void applyFilters());
+
+    resetBtn?.addEventListener("click", () => {
+      if (searchInput) searchInput.value = "";
+      if (categorySelect) categorySelect.value = "";
+      if (tagSelect) tagSelect.value = "";
+      if (sortSelect) sortSelect.value = "desc";
+      void applyFilters();
     });
 
-    if (response.unavailable) {
-      if (statusEl) statusEl.textContent = "El índice Pagefind estará activo tras ejecutar pnpm build.";
-      if (dynamicList) dynamicList.innerHTML = "";
-      if (dynamicEmpty) dynamicEmpty.hidden = false;
-      return;
-    }
+    const VIEW_STORAGE_KEY = "blog-catalog-view-mode";
 
-    if (statusEl) {
-      statusEl.textContent = `${response.total} publicación(es) coinciden con los filtros en todo el catálogo.`;
-    }
-
-    if (response.results.length === 0) {
-      if (dynamicList) dynamicList.innerHTML = "";
-      if (dynamicEmpty) dynamicEmpty.hidden = false;
-      return;
-    }
-
-    if (dynamicEmpty) dynamicEmpty.hidden = true;
-    if (dynamicList) {
-      dynamicList.innerHTML = response.results
-        .map(
-          (item) => `
-        <li class="rounded-[var(--radius-base)] border border-border bg-surface p-5 hover:border-foreground/25 transition-colors flex flex-col justify-between gap-3">
-          <div class="space-y-2">
-            ${item.category ? `<span class="font-mono text-xs text-primary">${item.category}</span>` : ""}
-            <h3 class="font-heading text-lg font-semibold leading-snug text-foreground">
-              <a href="${item.url}" class="hover:text-primary transition-colors">${item.title}</a>
-            </h3>
-            <p class="text-sm text-muted line-clamp-3">${item.excerpt}</p>
-          </div>
-          ${item.author ? `<p class="text-xs text-muted pt-3 border-t border-border">${item.author}</p>` : ""}
-        </li>`
-        )
-        .join("");
-    }
-  }
-
-  // Hydrate initial state from URL params
-  const initialParams = new URLSearchParams(window.location.search);
-  if (searchInput && initialParams.get("q")) searchInput.value = initialParams.get("q") ?? "";
-  if (categorySelect && initialParams.get("category")) categorySelect.value = initialParams.get("category") ?? "";
-  if (tagSelect && initialParams.get("tag")) tagSelect.value = initialParams.get("tag") ?? "";
-  if (sortSelect && initialParams.get("sort")) sortSelect.value = initialParams.get("sort") ?? "desc";
-
-  if (initialParams.toString().length > 0) {
-    void applyFilters();
-  }
-
-  searchInput?.addEventListener("input", () => {
-    window.clearTimeout(debounceTimer);
-    debounceTimer = window.setTimeout(() => void applyFilters(), 180);
-  });
-  categorySelect?.addEventListener("change", () => void applyFilters());
-  tagSelect?.addEventListener("change", () => void applyFilters());
-  sortSelect?.addEventListener("change", () => void applyFilters());
-
-  resetBtn?.addEventListener("click", () => {
-    if (searchInput) searchInput.value = "";
-    if (categorySelect) categorySelect.value = "";
-    if (tagSelect) tagSelect.value = "";
-    if (sortSelect) sortSelect.value = "desc";
-    void applyFilters();
-  });
-
-  // Grid / List view toggle
-  document.querySelectorAll<HTMLButtonElement>("[data-view-mode]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const mode = btn.dataset.viewMode;
+    function applyViewMode(mode: string) {
       const isList = mode === "list";
-
-      document.querySelectorAll<HTMLButtonElement>("[data-view-mode]").forEach((other) => {
-        const active = other === btn;
-        other.setAttribute("aria-pressed", String(active));
-        other.classList.toggle("bg-surface-subtle", active);
-        other.classList.toggle("text-foreground", active);
-        other.classList.toggle("text-muted", !active);
+      document.querySelectorAll<HTMLButtonElement>("[data-view-mode]").forEach((btn) => {
+        const active = btn.dataset.viewMode === mode;
+        btn.setAttribute("aria-pressed", String(active));
+        btn.classList.toggle("bg-surface-subtle", active);
+        btn.classList.toggle("text-foreground", active);
+        btn.classList.toggle("text-muted", !active);
       });
 
       [staticGrid, dynamicList].forEach((el) => {
@@ -330,6 +341,21 @@ const { site, posts, categories, tags, currentPage, totalPages, totalItems } = A
         el.classList.toggle("lg:grid-cols-3", !isList);
         el.classList.toggle("grid-cols-1", isList);
       });
+    }
+
+    const savedView = localStorage.getItem(VIEW_STORAGE_KEY);
+    if (savedView === "list" || savedView === "grid") {
+      applyViewMode(savedView);
+    }
+
+    document.querySelectorAll<HTMLButtonElement>("[data-view-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const mode = btn.dataset.viewMode ?? "grid";
+        localStorage.setItem(VIEW_STORAGE_KEY, mode);
+        applyViewMode(mode);
+      });
     });
-  });
+  }
+
+  document.addEventListener("astro:page-load", initCatalogView);
 </script>

@@ -146,116 +146,124 @@ const [categories, tags, authors] = await Promise.all([
 <script>
   import { searchWithPagefind } from "@presentation/features/search/pagefind-client";
 
-  const qInput = document.getElementById("adv-search-q") as HTMLInputElement | null;
-  const catSelect = document.getElementById("adv-search-category") as HTMLSelectElement | null;
-  const tagSelect = document.getElementById("adv-search-tag") as HTMLSelectElement | null;
-  const authorSelect = document.getElementById("adv-search-author") as HTMLSelectElement | null;
-  const sortSelect = document.getElementById("adv-search-sort") as HTMLSelectElement | null;
-  const resetBtn = document.getElementById("adv-search-reset");
-  const statusEl = document.getElementById("adv-search-status");
-  const resultsEl = document.getElementById("adv-search-results");
-  const emptyEl = document.getElementById("adv-search-empty");
+  function initAdvancedSearch() {
+    const form = document.getElementById("advanced-search-form");
+    if (!form || form.dataset.bound === "true") return;
+    form.dataset.bound = "true";
 
-  let debounceTimer: number | undefined;
+    const qInput = document.getElementById("adv-search-q") as HTMLInputElement | null;
+    const catSelect = document.getElementById("adv-search-category") as HTMLSelectElement | null;
+    const tagSelect = document.getElementById("adv-search-tag") as HTMLSelectElement | null;
+    const authorSelect = document.getElementById("adv-search-author") as HTMLSelectElement | null;
+    const sortSelect = document.getElementById("adv-search-sort") as HTMLSelectElement | null;
+    const resetBtn = document.getElementById("adv-search-reset");
+    const statusEl = document.getElementById("adv-search-status");
+    const resultsEl = document.getElementById("adv-search-results");
+    const emptyEl = document.getElementById("adv-search-empty");
 
-  async function executeSearch() {
-    const q = qInput?.value.trim() ?? "";
-    const category = catSelect?.value ?? "";
-    const tag = tagSelect?.value ?? "";
-    const author = authorSelect?.value ?? "";
-    const sort = sortSelect?.value ?? "relevance";
+    let debounceTimer: number | undefined;
 
-    const url = new URL(window.location.href);
-    if (q) url.searchParams.set("q", q);
-    else url.searchParams.delete("q");
-    if (category) url.searchParams.set("category", category);
-    else url.searchParams.delete("category");
-    if (tag) url.searchParams.set("tag", tag);
-    else url.searchParams.delete("tag");
-    if (author) url.searchParams.set("author", author);
-    else url.searchParams.delete("author");
-    window.history.replaceState({}, "", url.toString());
+    async function executeSearch() {
+      const q = qInput?.value.trim() ?? "";
+      const category = catSelect?.value ?? "";
+      const tag = tagSelect?.value ?? "";
+      const author = authorSelect?.value ?? "";
+      const sort = sortSelect?.value ?? "relevance";
 
-    if (!q && !category && !tag && !author) {
-      if (resultsEl) resultsEl.innerHTML = "";
+      const url = new URL(window.location.href);
+      if (q) url.searchParams.set("q", q);
+      else url.searchParams.delete("q");
+      if (category) url.searchParams.set("category", category);
+      else url.searchParams.delete("category");
+      if (tag) url.searchParams.set("tag", tag);
+      else url.searchParams.delete("tag");
+      if (author) url.searchParams.set("author", author);
+      else url.searchParams.delete("author");
+      window.history.replaceState({}, "", url.toString());
+
+      if (!q && !category && !tag && !author) {
+        if (resultsEl) resultsEl.innerHTML = "";
+        if (emptyEl) emptyEl.hidden = true;
+        if (statusEl) statusEl.textContent = "Escribe un término o selecciona un filtro para consultar el índice.";
+        return;
+      }
+
+      if (statusEl) statusEl.textContent = "Buscando...";
+
+      const sortByDate = sort === "relevance" ? null : (sort as "asc" | "desc");
+      const response = await searchWithPagefind(q, {
+        category: category || undefined,
+        tag: tag || undefined,
+        author: author || undefined,
+        sortByDate,
+        limit: 30,
+      });
+
+      if (response.unavailable) {
+        if (statusEl) statusEl.textContent = "El índice Pagefind está disponible tras ejecutar pnpm build.";
+        if (resultsEl) resultsEl.innerHTML = "";
+        return;
+      }
+
+      if (response.results.length === 0) {
+        if (statusEl) statusEl.textContent = "0 resultados encontrados.";
+        if (resultsEl) resultsEl.innerHTML = "";
+        if (emptyEl) emptyEl.hidden = false;
+        return;
+      }
+
       if (emptyEl) emptyEl.hidden = true;
-      if (statusEl) statusEl.textContent = "Escribe un término o selecciona un filtro para consultar el índice.";
-      return;
+      if (statusEl) statusEl.textContent = `${response.total} resultado(s) encontrado(s).`;
+      if (resultsEl) {
+        resultsEl.innerHTML = response.results
+          .map(
+            (item) => `
+          <li>
+            <a
+              href="${item.url}"
+              class="block surface-card rounded-2xl p-5 hover:-translate-y-0.5"
+            >
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 class="font-heading text-lg font-bold text-foreground">${item.title}</h2>
+                ${item.category ? `<span class="text-xs font-semibold text-primary">${item.category}</span>` : ""}
+              </div>
+              <p class="mt-2 text-sm text-muted leading-relaxed">${item.excerpt}</p>
+              ${item.author ? `<p class="mt-3 text-xs text-muted">${item.author}</p>` : ""}
+            </a>
+          </li>`
+          )
+          .join("");
+      }
     }
 
-    if (statusEl) statusEl.textContent = "Buscando en el índice estático...";
+    const params = new URLSearchParams(window.location.search);
+    if (qInput && params.get("q")) qInput.value = params.get("q") ?? "";
+    if (catSelect && params.get("category")) catSelect.value = params.get("category") ?? "";
+    if (tagSelect && params.get("tag")) tagSelect.value = params.get("tag") ?? "";
+    if (authorSelect && params.get("author")) authorSelect.value = params.get("author") ?? "";
 
-    const sortByDate = sort === "relevance" ? null : (sort as "asc" | "desc");
-    const response = await searchWithPagefind(q, {
-      category: category || undefined,
-      tag: tag || undefined,
-      author: author || undefined,
-      sortByDate,
-      limit: 30,
+    if (params.toString().length > 0) {
+      void executeSearch();
+    }
+
+    qInput?.addEventListener("input", () => {
+      window.clearTimeout(debounceTimer);
+      debounceTimer = window.setTimeout(() => void executeSearch(), 180);
     });
+    catSelect?.addEventListener("change", () => void executeSearch());
+    tagSelect?.addEventListener("change", () => void executeSearch());
+    authorSelect?.addEventListener("change", () => void executeSearch());
+    sortSelect?.addEventListener("change", () => void executeSearch());
 
-    if (response.unavailable) {
-      if (statusEl) statusEl.textContent = "El índice Pagefind está disponible tras ejecutar pnpm build.";
-      if (resultsEl) resultsEl.innerHTML = "";
-      return;
-    }
-
-    if (response.results.length === 0) {
-      if (statusEl) statusEl.textContent = "0 resultados encontrados.";
-      if (resultsEl) resultsEl.innerHTML = "";
-      if (emptyEl) emptyEl.hidden = false;
-      return;
-    }
-
-    if (emptyEl) emptyEl.hidden = true;
-    if (statusEl) statusEl.textContent = `${response.total} resultado(s) encontrado(s).`;
-    if (resultsEl) {
-      resultsEl.innerHTML = response.results
-        .map(
-          (item) => `
-        <li>
-          <a
-            href="${item.url}"
-            class="block rounded-[var(--radius-base)] border border-border bg-surface p-5 hover:border-primary/50 transition-colors"
-          >
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <h2 class="font-heading text-lg font-semibold text-foreground">${item.title}</h2>
-              ${item.category ? `<span class="font-mono text-xs text-primary">${item.category}</span>` : ""}
-            </div>
-            <p class="mt-2 text-sm text-muted leading-relaxed">${item.excerpt}</p>
-            ${item.author ? `<p class="mt-3 text-xs text-muted font-mono">${item.author}</p>` : ""}
-          </a>
-        </li>`
-        )
-        .join("");
-    }
+    resetBtn?.addEventListener("click", () => {
+      if (qInput) qInput.value = "";
+      if (catSelect) catSelect.value = "";
+      if (tagSelect) tagSelect.value = "";
+      if (authorSelect) authorSelect.value = "";
+      if (sortSelect) sortSelect.value = "relevance";
+      void executeSearch();
+    });
   }
 
-  const params = new URLSearchParams(window.location.search);
-  if (qInput && params.get("q")) qInput.value = params.get("q") ?? "";
-  if (catSelect && params.get("category")) catSelect.value = params.get("category") ?? "";
-  if (tagSelect && params.get("tag")) tagSelect.value = params.get("tag") ?? "";
-  if (authorSelect && params.get("author")) authorSelect.value = params.get("author") ?? "";
-
-  if (params.toString().length > 0) {
-    void executeSearch();
-  }
-
-  qInput?.addEventListener("input", () => {
-    window.clearTimeout(debounceTimer);
-    debounceTimer = window.setTimeout(() => void executeSearch(), 180);
-  });
-  catSelect?.addEventListener("change", () => void executeSearch());
-  tagSelect?.addEventListener("change", () => void executeSearch());
-  authorSelect?.addEventListener("change", () => void executeSearch());
-  sortSelect?.addEventListener("change", () => void executeSearch());
-
-  resetBtn?.addEventListener("click", () => {
-    if (qInput) qInput.value = "";
-    if (catSelect) catSelect.value = "";
-    if (tagSelect) tagSelect.value = "";
-    if (authorSelect) authorSelect.value = "";
-    if (sortSelect) sortSelect.value = "relevance";
-    void executeSearch();
-  });
+  document.addEventListener("astro:page-load", initAdvancedSearch);
 </script>

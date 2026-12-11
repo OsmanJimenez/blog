@@ -1,0 +1,45 @@
+---
+import { Clock } from "@lucide/astro";
+import type { PostSummary } from "@domain/entities";
+import { routes } from "@domain/urls";
+
+export interface Props {
+  posts: readonly PostSummary[];
+}
+
+const { posts } = Astro.props;
+const quickReads = [...posts]
+  .sort((a, b) => a.readingMetrics.minutes - b.readingMetrics.minutes)
+  .slice(0, 3);
+
+if (quickReads.length === 0) return;
+---
+
+<section
+  aria-labelledby="quick-reads-heading"
+  class="rounded-2xl border border-border/80 bg-surface p-5 shadow-xs"
+>
+  <div class="flex items-center gap-2 mb-3.5">
+    <Clock class="h-4 w-4 text-primary" aria-hidden="true" />
+    <h2 id="quick-reads-heading" class="font-heading text-sm font-bold text-foreground">
+      Lecturas rápidas
+    </h2>
+  </div>
+
+  <ul class="divide-y divide-border/70">
+    {
+      quickReads.map((post) => (
+        <li class="py-2.5 first:pt-0 last:pb-0">
+          <a href={routes.post(post.slug)} class="group flex items-start justify-between gap-3">
+            <span class="min-w-0 flex-1 text-sm font-medium text-foreground group-hover:text-primary transition-colors leading-snug line-clamp-2">
+              {post.title}
+            </span>
+            <span class="shrink-0 rounded-lg bg-surface-subtle px-2 py-0.5 text-[11px] font-semibold text-muted">
+              {post.readingMetrics.minutes} min
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>

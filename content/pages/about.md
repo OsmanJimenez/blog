@@ -1,16 +1,18 @@
-## Propósito del portal
+## Qué encontrarás aquí
 
-**blog.osmanjimenez.dev** es una publicación técnica independiente enfocada en ingeniería de software, inteligencia artificial, infraestructura web y herramientas digitales.
+**blog.osmanjimenez.dev** es un espacio editorial independiente dedicado a ingeniería de software, inteligencia artificial, infraestructura web y herramientas digitales.
 
-Este espacio busca compartir guías prácticas, análisis de arquitectura y documentación técnica verificada, evitando el ruido innecesario y priorizando la claridad y el rigor.
+Cada publicación busca resolver problemas reales con rigor técnico, ejemplos verificables y explicaciones directas, evitando el relleno innecesario y el sensacionalismo.
 
-## Principios técnicos
+## Temáticas principales
 
-- **Contenido primero:** HTML estático generado en compilación, tipografía pensada para lectura prolongada y JavaScript mínimo.
-- **Fuente única de verdad:** Autores, categorías, etiquetas y configuraciones normalizadas sin duplicación.
-- **Transparencia:** Cada publicación cita sus fuentes técnicas y declara su autoría real.
-- **Accesibilidad:** Navegación por teclado, contraste verificado y soporte completo sin JavaScript para la lectura esencial.
+- **Desarrollo de software:** diseño de sistemas mantenibles, TypeScript, arquitecturas modernas y patrones prácticos.
+- **Inteligencia artificial:** flujos de trabajo asistidos por modelos, automatización responsable y criterio técnico en producción.
+- **Infraestructura y rendimiento:** despliegue en el borde, velocidad real de carga, accesibilidad y SEO técnico.
+- **Herramientas digitales:** guías concretas sobre software open source y utilidades que mejoran el trabajo diario.
 
-## Relación con el portafolio principal
+## Criterio editorial y autoría
 
-Este portal opera de forma independiente del portafolio profesional disponible en [osmanjimenez.dev](https://osmanjimenez.dev).
+Este portal es impulsado por **Osman Jimenez** (Ingeniero de sistemas y desarrollador de software) junto con guías redactadas y revisadas bajo el sello del **Equipo Editorial**.
+
+Toda publicación cita sus fuentes técnicas cuando corresponde y prioriza información comprobada por encima de modas pasajeras. Puedes conocer el trabajo profesional principal en [osmanjimenez.dev](https://osmanjimenez.dev).

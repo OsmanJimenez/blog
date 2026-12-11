@@ -29,7 +29,7 @@ const Heading = headingLevel;
   <div class="space-y-1.5">
     {
       eyebrow && (
-        <p class="font-mono text-xs font-medium tracking-wider uppercase text-primary">
+        <p class="text-xs font-semibold tracking-[0.1em] uppercase text-primary">
           {eyebrow}
         </p>
       )
@@ -37,22 +37,24 @@ const Heading = headingLevel;
     <Heading
       class={cn(
         "font-heading font-semibold tracking-tight text-foreground",
-        headingLevel === "h1" ? "text-3xl sm:text-4xl lg:text-[2.6rem] leading-[1.15]" : "text-2xl sm:text-3xl leading-[1.2]"
+        headingLevel === "h1"
+          ? "text-3xl sm:text-4xl lg:text-[2.75rem] leading-[1.12]"
+          : "text-2xl sm:text-[1.75rem] leading-[1.18]"
       )}
     >
       {title}
     </Heading>
-    {description && <p class="max-w-2xl text-sm sm:text-base text-muted">{description}</p>}
+    {description && <p class="max-w-2xl text-sm sm:text-[0.95rem] text-muted leading-relaxed">{description}</p>}
   </div>
 
   {
     actionLabel && actionHref && (
       <a
         href={actionHref}
-        class="group inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-primary hover:underline underline-offset-4"
+        class="group inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-foreground hover:text-primary transition-colors"
       >
         <span>{actionLabel}</span>
-        <ArrowRight class="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+        <ArrowRight class="h-4 w-4 text-primary transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
       </a>
     )
   }

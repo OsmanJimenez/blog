@@ -9,6 +9,7 @@ import Container from "@ui/components/Container.astro";
 import Badge from "@ui/components/Badge.astro";
 import Breadcrumbs from "@ui/components/Breadcrumbs.astro";
 import AdSlot from "@presentation/components/AdSlot.astro";
+import BookmarkButton from "@presentation/components/BookmarkButton.astro";
 import PostMetadata from "@presentation/features/posts/PostMetadata.astro";
 import TableOfContents from "@presentation/features/posts/TableOfContents.astro";
 import ShareActions from "@presentation/features/posts/ShareActions.astro";
@@ -75,29 +76,51 @@ const jsonLd = [
   noindex={post.seo?.noindex ?? false}
   jsonLd={jsonLd}
 >
-  <Container class="py-8 sm:py-12">
-    <Breadcrumbs items={breadcrumbItems} class="mb-6" />
+  <!-- Subtle top reading progress indicator -->
+  <div
+    aria-hidden="true"
+    class="fixed top-0 left-0 right-0 z-50 h-[3px] bg-transparent pointer-events-none"
+  >
+    <div
+      id="reading-progress-bar"
+      class="h-full w-0 bg-primary transition-[width] duration-150 ease-out"
+    ></div>
+  </div>
+
+  <Container class="py-7 sm:py-10">
+    <Breadcrumbs items={breadcrumbItems} class="mb-5" />
 
     <article
       data-pagefind-body
       data-pagefind-meta={`title:${post.title}`}
+      data-article-reader
+      data-slug={post.slug}
+      data-title={post.title}
+      data-category={post.category.name}
+      class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px] xl:grid-cols-[minmax(0,1fr)_360px] xl:gap-12 lg:items-start"
     >
-      <!-- Pagefind structured metadata (visually hidden, keeps search filters accurate) -->
-      <span class="sr-only" data-pagefind-filter="category">{post.category.name}</span>
-      <span class="sr-only" data-pagefind-filter="author">{post.author.name}</span>
-      {post.tags.map((tag) => <span class="sr-only" data-pagefind-filter="tag">{tag.name}</span>)}
-      {post.publishedAt && <span class="sr-only" data-pagefind-sort={`date:${post.publishedAt}`}>{post.publishedAt}</span>}
+      <div class="min-w-0 space-y-8">
+        <span class="sr-only" data-pagefind-filter="category">{post.category.name}</span>
+        <span class="sr-only" data-pagefind-filter="author">{post.author.name}</span>
+        {post.tags.map((tag) => <span class="sr-only" data-pagefind-filter="tag">{tag.name}</span>)}
+        {post.publishedAt && <span class="sr-only" data-pagefind-sort={`date:${post.publishedAt}`}>{post.publishedAt}</span>}
 
-      <!-- Article Header -->
-      <header class="max-w-3xl space-y-4">
-        <div class="flex flex-wrap items-center gap-2">
-          <Badge variant="primary" href={routes.category(post.category.slug)}>
+        <!-- Compact Editorial Article Header -->
+        <header class="max-w-[74ch] space-y-3.5">
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <a
+            href={routes.category(post.category.slug)}
+            class="inline-flex items-center rounded-full bg-primary/10 px-2.5 py-1 font-semibold text-primary hover:bg-primary/15 transition-colors"
+          >
             {post.category.name}
-          </Badge>
-          <Badge variant="outline">{TYPE_LABELS[post.type]}</Badge>
+          </a>
+          <span class="text-muted font-medium">{TYPE_LABELS[post.type]}</span>
         </div>
 
-        <h1 class="font-heading text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-tight leading-[1.14] text-foreground">
+        <h1
+          class="font-heading text-3xl sm:text-4xl lg:text-[2.7rem] font-extrabold tracking-tight leading-[1.13] text-foreground"
+          transition:name={`post-title-${post.slug}`}
+        >
           {post.title}
         </h1>
 
@@ -105,22 +128,35 @@ const jsonLd = [
           {post.description}
         </p>
 
-        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 border-t border-border">
-          <PostMetadata post={post} site={site} />
-          {
-            updatedFormatted && post.updatedAt && (
-              <span class="text-xs text-muted">
-                Actualizado el <time datetime={post.updatedAt}>{updatedFormatted}</time>
-              </span>
-            )
-          }
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-3.5 border-t border-border/80">
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <PostMetadata post={post} site={site} />
+            {
+              updatedFormatted && post.updatedAt && (
+                <span class="text-xs text-muted">
+                  · Actualizado el <time datetime={post.updatedAt}>{updatedFormatted}</time>
+                </span>
+              )
+            }
+          </div>
+
+          <div class="flex items-center gap-2" data-pagefind-ignore>
+            <BookmarkButton
+              slug={post.slug}
+              title={post.title}
+              category={post.category.name}
+              readingMinutes={post.readingMetrics.minutes}
+              size="md"
+            />
+            <ShareActions title={post.title} url={canonicalUrl} compact />
+          </div>
         </div>
       </header>
 
       <!-- Optional Cover Image -->
       {
         post.cover && (
-          <figure class="mt-8 max-w-4xl">
+          <figure class="mt-7 max-w-4xl" transition:name={`post-cover-${post.slug}`}>
             <img
               src={post.cover.src}
               alt={post.cover.alt}
@@ -129,38 +165,34 @@ const jsonLd = [
               loading="eager"
               fetchpriority="high"
               decoding="async"
-              class="w-full rounded-[var(--radius-base)] border border-border object-cover"
+              class="w-full rounded-2xl border border-border object-cover"
             />
             {(post.cover.caption || post.cover.credit) && (
-              <figcaption class="mt-2.5 flex flex-wrap justify-between gap-2 text-xs text-muted">
+              <figcaption class="mt-2 flex flex-wrap justify-between gap-2 text-xs text-muted">
                 {post.cover.caption && <span>{post.cover.caption}</span>}
-                {post.cover.credit && <span class="font-mono">Crédito: {post.cover.credit}</span>}
+                {post.cover.credit && <span>Crédito: {post.cover.credit}</span>}
               </figcaption>
             )}
           </figure>
         )
       }
 
-      <!-- Main Reading Grid -->
-      <div class="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_240px] lg:items-start">
-        <div class="min-w-0 space-y-8">
-          {site.features.tableOfContents && <TableOfContents headings={post.headings} mode="mobile" />}
+        {site.features.tableOfContents && <TableOfContents headings={post.headings} mode="mobile" />}
 
-          <div class="editorial-prose" set:html={post.html} />
+        <div class="editorial-prose" set:html={post.html} />
 
           <AdSlot placement="articleEnd" advertising={site.integrations.advertising} />
 
-          <!-- Sources & References -->
           {
             post.sources.length > 0 && (
               <section
                 aria-labelledby="sources-heading"
-                class="rounded-[var(--radius-base)] border border-border bg-surface p-5 sm:p-6"
+                class="rounded-2xl border border-border/80 bg-surface p-5 sm:p-6 shadow-xs"
                 data-pagefind-ignore
               >
                 <h2
                   id="sources-heading"
-                  class="flex items-center gap-2 font-mono text-xs font-semibold tracking-wider uppercase text-muted mb-3"
+                  class="flex items-center gap-2 text-xs font-bold tracking-wider uppercase text-foreground mb-3"
                 >
                   <BookOpen class="h-3.5 w-3.5 text-primary" aria-hidden="true" />
                   <span>Fuentes y referencias</span>
@@ -184,9 +216,8 @@ const jsonLd = [
             )
           }
 
-          <!-- Tags & Share -->
           <div
-            class="flex flex-col gap-4 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between"
+            class="flex flex-col gap-4 border-t border-border/80 pt-6 sm:flex-row sm:items-center sm:justify-between"
             data-pagefind-ignore
           >
             <div class="flex flex-wrap items-center gap-2">
@@ -199,20 +230,133 @@ const jsonLd = [
             <ShareActions title={post.title} url={canonicalUrl} />
           </div>
 
-          <!-- Author Profile Card -->
-          <div data-pagefind-ignore>
-            <AuthorCard author={post.author} />
-          </div>
+        <div data-pagefind-ignore class="max-w-[74ch]">
+          <AuthorCard author={post.author} />
         </div>
+      </div>
 
-        <!-- Desktop Sticky TOC + Optional Sidebar Ad -->
-        <div class="hidden lg:block space-y-6">
+      <!-- Sticky Complementary Reading Rail (aligned from the top of the article!) -->
+      <div class="hidden lg:block sticky top-20 space-y-5" data-pagefind-ignore>
           {site.features.tableOfContents && <TableOfContents headings={post.headings} mode="desktop" />}
-          <AdSlot placement="sidebar" advertising={site.integrations.advertising} />
-        </div>
+
+          {
+            relatedPosts.length > 0 && (
+              <section
+                aria-label="Siguiente lectura"
+                class="rounded-2xl border border-border/80 bg-surface p-5 shadow-xs space-y-3"
+              >
+                <p class="font-heading text-sm font-bold text-foreground">Siguiente lectura</p>
+                <ul class="divide-y divide-border/70">
+                  {relatedPosts.slice(0, 2).map((rel) => (
+                    <li class="py-2.5 first:pt-0 last:pb-0">
+                      <a href={routes.post(rel.slug)} class="group block space-y-1">
+                        <span class="text-[11px] font-semibold uppercase tracking-wide text-primary">
+                          {rel.category.name}
+                        </span>
+                        <p class="text-sm font-semibold text-foreground group-hover:text-primary transition-colors leading-snug line-clamp-2">
+                          {rel.title}
+                        </p>
+                        <p class="text-[11px] text-muted">{rel.readingMetrics.minutes} min de lectura</p>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )
+          }
+
+        <AdSlot placement="sidebar" advertising={site.integrations.advertising} />
       </div>
     </article>
 
     <RelatedPosts posts={relatedPosts} site={site} />
   </Container>
 </BaseLayout>
+
+<script>
+  import { getArticleProgress, saveReadingProgress } from "@presentation/lib/reader-store";
+
+  let cleanupReader: (() => void) | null = null;
+
+  function initArticleReader() {
+    cleanupReader?.();
+    cleanupReader = null;
+
+    const article = document.querySelector<HTMLElement>("[data-article-reader]");
+    const bar = document.getElementById("reading-progress-bar");
+    if (!article) return;
+
+    const slug = article.dataset.slug ?? "";
+    const title = article.dataset.title ?? "";
+    const category = article.dataset.category ?? "";
+
+    // Resume reading position when arriving from "Continuar leyendo"
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("resume") === "1" && slug) {
+      const saved = getArticleProgress(slug);
+      if (saved && saved.scrollY > 120) {
+        window.requestAnimationFrame(() => {
+          window.scrollTo({ top: saved.scrollY, behavior: "smooth" });
+        });
+      }
+    }
+
+    let saveTimer: number | undefined;
+    const computeProgress = () => {
+      const rect = article.getBoundingClientRect();
+      const total = Math.max(1, article.offsetHeight - window.innerHeight * 0.6);
+      const scrolled = Math.max(0, -rect.top);
+      return Math.min(100, Math.max(0, (scrolled / total) * 100));
+    };
+
+    const onScroll = () => {
+      const pct = computeProgress();
+      if (bar) bar.style.width = `${pct.toFixed(1)}%`;
+      const tocPill = document.getElementById("toc-progress-pill");
+      if (tocPill) tocPill.textContent = `${Math.round(pct)}%`;
+
+      window.clearTimeout(saveTimer);
+      saveTimer = window.setTimeout(() => {
+        if (slug && title) {
+          saveReadingProgress({ slug, title, category, progress: pct, scrollY: window.scrollY });
+        }
+      }, 450);
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    // Active heading highlight in desktop TOC
+    const tocLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>("aside[aria-label='Tabla de contenido'] a[href^='#']"));
+    const headingEls = tocLinks
+      .map((link) => document.getElementById(link.getAttribute("href")?.slice(1) ?? ""))
+      .filter((el): el is HTMLElement => Boolean(el));
+
+    let observer: IntersectionObserver | null = null;
+    if (headingEls.length > 0) {
+      observer = new IntersectionObserver(
+        (entries) => {
+          const visible = entries.find((e) => e.isIntersecting);
+          if (!visible) return;
+          const activeId = visible.target.id;
+          tocLinks.forEach((link) => {
+            const isActive = link.getAttribute("href") === `#${activeId}`;
+            link.classList.toggle("text-primary", isActive);
+            link.classList.toggle("font-semibold", isActive);
+            link.classList.toggle("border-primary", isActive);
+          });
+        },
+        { rootMargin: "-90px 0px -65% 0px", threshold: 0.1 }
+      );
+      headingEls.forEach((el) => observer?.observe(el));
+    }
+
+    cleanupReader = () => {
+      window.removeEventListener("scroll", onScroll);
+      window.clearTimeout(saveTimer);
+      observer?.disconnect();
+    };
+  }
+
+  document.addEventListener("astro:page-load", initArticleReader);
+</script>

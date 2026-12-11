@@ -26,7 +26,7 @@ const { page } = Astro.props;
     <p class="text-base text-muted leading-relaxed">{page.description}</p>
     {
       page.updatedAt && (
-        <p class="font-mono text-xs text-muted">Última actualización: {page.updatedAt}</p>
+        <p class="text-xs text-muted">Última actualización: {page.updatedAt}</p>
       )
     }
   </header>

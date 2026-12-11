@@ -19,7 +19,16 @@ if (posts.length === 0) return;
     title="Publicaciones relacionadas"
     class="mb-6"
   />
-  <div class="grid gap-6 sm:grid-cols-2">
+  <div
+    class:list={[
+      "grid gap-6",
+      posts.length === 1
+        ? "grid-cols-1 max-w-2xl"
+        : posts.length === 2
+          ? "sm:grid-cols-2"
+          : "sm:grid-cols-2 lg:grid-cols-3",
+    ]}
+  >
     {posts.map((post) => <PostCard post={post} site={site} variant="standard" />)}
   </div>
 </section>

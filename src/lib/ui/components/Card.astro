@@ -24,8 +24,8 @@ const paddingClasses = {
 }[padding];
 
 const classes = cn(
-  "rounded-[var(--radius-base)] border border-border bg-surface",
-  interactive && "transition-colors duration-150 hover:border-foreground/25",
+  "rounded-2xl border border-border/80 bg-surface",
+  interactive && "surface-card hover:-translate-y-0.5",
   paddingClasses,
   className
 );

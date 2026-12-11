@@ -1,0 +1,131 @@
+---
+import type { Category } from "@domain/entities";
+
+export interface Props {
+  category: Category;
+  slug: string;
+  label?: string;
+  size?: "featured" | "card" | "thumb";
+}
+
+const { category, slug, label, size = "card" } = Astro.props;
+
+// Deterministic hash from slug selects among 6 distinct visual patterns
+let hash = 0;
+for (let i = 0; i < slug.length; i++) {
+  hash = (hash * 33 + slug.charCodeAt(i)) >>> 0;
+}
+const patternIndex = hash % 6;
+const shiftX = (hash % 32) - 16;
+const shiftY = ((hash >> 3) % 20) - 10;
+
+const PALETTES: Record<string, { bg1: string; bg2: string; accent: string; glow: string }> = {
+  software: { bg1: "#1D2A6D", bg2: "#3759EF", accent: "#A5B4FC", glow: "#60A5FA" },
+  "artificial-intelligence": { bg1: "#2D1868", bg2: "#6D3DF2", accent: "#C4B5FD", glow: "#A78BFA" },
+  infrastructure: { bg1: "#0F3D43", bg2: "#0D9488", accent: "#99F6E4", glow: "#2DD4BF" },
+  "digital-tools": { bg1: "#1B2A48", bg2: "#2563EB", accent: "#93C5FD", glow: "#38BDF8" },
+};
+
+const palette = PALETTES[category.id] ?? PALETTES.software!;
+const uid = `art-${slug.replace(/[^a-z0-9]/gi, "").slice(0, 14)}-${size}`;
+
+const sizeClass =
+  size === "featured"
+    ? "aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[310px]"
+    : size === "thumb"
+      ? "aspect-square h-full w-full"
+      : "aspect-[16/9]";
+---
+
+<div aria-hidden="true" class:list={["relative w-full overflow-hidden select-none", sizeClass]}>
+  <svg
+    viewBox="0 0 640 360"
+    fill="none"
+    preserveAspectRatio="xMidYMid slice"
+    class="h-full w-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+  >
+    <defs>
+      <linearGradient id={`${uid}-bg`} x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color={palette.bg1} />
+        <stop offset="100%" stop-color={palette.bg2} />
+      </linearGradient>
+      <radialGradient id={`${uid}-glow`} cx="78%" cy="20%" r="65%">
+        <stop offset="0%" stop-color={palette.glow} stop-opacity="0.45" />
+        <stop offset="100%" stop-color={palette.bg1} stop-opacity="0" />
+      </radialGradient>
+      <pattern id={`${uid}-dots`} width="24" height="24" patternUnits="userSpaceOnUse">
+        <circle cx="2" cy="2" r="1" fill="#FFFFFF" fill-opacity="0.14" />
+      </pattern>
+    </defs>
+
+    <rect width="640" height="360" fill={`url(#${uid}-bg)`} />
+    <rect width="640" height="360" fill={`url(#${uid}-glow)`} />
+    <rect width="640" height="360" fill={`url(#${uid}-dots)`} />
+
+    {
+      patternIndex === 0 ? (
+        <g transform={`translate(${shiftX}, ${shiftY})`}>
+          <rect x="76" y="64" width="224" height="232" rx="18" fill="#FFFFFF" fill-opacity="0.09" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="1.5" />
+          <rect x="106" y="100" width="108" height="10" rx="5" fill={palette.accent} fill-opacity="0.75" />
+          <rect x="106" y="126" width="160" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.25" />
+          <rect x="106" y="150" width="128" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.18" />
+          <rect x="334" y="84" width="228" height="84" rx="16" fill="#FFFFFF" fill-opacity="0.13" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="1.5" />
+          <rect x="334" y="192" width="228" height="84" rx="16" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1.5" />
+          <path d="M300 126 H334 M300 234 H334" stroke={palette.accent} stroke-width="2" stroke-dasharray="5 5" />
+          <circle cx="334" cy="126" r="5" fill={palette.accent} />
+        </g>
+      ) : patternIndex === 1 ? (
+        <g transform={`translate(${shiftX}, ${shiftY})`}>
+          <circle cx="320" cy="180" r="134" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1.5" />
+          <circle cx="320" cy="180" r="92" fill="#FFFFFF" fill-opacity="0.06" stroke={palette.accent} stroke-opacity="0.58" stroke-width="1.75" stroke-dasharray="8 8" />
+          <circle cx="320" cy="180" r="46" fill="#FFFFFF" fill-opacity="0.13" stroke="#FFFFFF" stroke-opacity="0.36" stroke-width="1.5" />
+          <circle cx="320" cy="180" r="12" fill={palette.accent} />
+          <circle cx="412" cy="180" r="6" fill="#FFFFFF" />
+          <circle cx="228" cy="180" r="6" fill={palette.accent} />
+          <circle cx="320" cy="88" r="6" fill="#FFFFFF" fill-opacity="0.75" />
+        </g>
+      ) : patternIndex === 2 ? (
+        <g transform={`translate(${shiftX}, ${shiftY})`}>
+          <path d="M120 228 L320 138 L520 228 L320 318 Z" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="1.5" />
+          <path d="M120 180 L320 90 L520 180 L320 270 Z" fill="#FFFFFF" fill-opacity="0.1" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1.5" />
+          <path d="M120 132 L320 42 L520 132 L320 222 Z" fill="#FFFFFF" fill-opacity="0.15" stroke={palette.accent} stroke-opacity="0.78" stroke-width="2" />
+          <circle cx="320" cy="132" r="8" fill={palette.accent} />
+        </g>
+      ) : patternIndex === 3 ? (
+        <g transform={`translate(${shiftX}, ${shiftY})`}>
+          <path d="M60 220 C160 110, 240 270, 340 160 C420 75, 500 230, 580 140" stroke={palette.accent} stroke-width="3" fill="none" />
+          <path d="M60 250 C160 150, 240 300, 340 190 C420 110, 500 260, 580 175" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="1.5" fill="none" />
+          <circle cx="195" cy="176" r="8" fill="#FFFFFF" />
+          <circle cx="340" cy="160" r="10" fill={palette.accent} />
+          <circle cx="480" cy="175" r="7" fill="#FFFFFF" fill-opacity="0.8" />
+        </g>
+      ) : patternIndex === 4 ? (
+        <g transform={`translate(${shiftX}, ${shiftY})`}>
+          <rect x="112" y="70" width="220" height="220" rx="22" fill="#FFFFFF" fill-opacity="0.11" stroke="#FFFFFF" stroke-opacity="0.26" stroke-width="1.5" />
+          <rect x="352" y="70" width="176" height="100" rx="18" fill={palette.accent} fill-opacity="0.24" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="1.5" />
+          <rect x="352" y="190" width="176" height="100" rx="18" fill="#FFFFFF" fill-opacity="0.07" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="1.5" />
+          <circle cx="164" cy="124" r="18" fill={palette.accent} fill-opacity="0.7" />
+          <rect x="146" y="168" width="144" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.35" />
+          <rect x="146" y="192" width="108" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.2" />
+        </g>
+      ) : (
+        <g transform={`translate(${shiftX}, ${shiftY})`}>
+          <rect x="136" y="74" width="368" height="212" rx="20" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="1.5" />
+          <line x1="258" y1="74" x2="258" y2="286" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1.5" />
+          <line x1="382" y1="74" x2="382" y2="286" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1.5" />
+          <line x1="136" y1="180" x2="504" y2="180" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1.5" />
+          <circle cx="258" cy="180" r="14" fill={palette.accent} />
+          <circle cx="382" cy="180" r="8" fill="#FFFFFF" fill-opacity="0.85" />
+        </g>
+      )
+    }
+  </svg>
+
+  {
+    label && size !== "thumb" && (
+      <span class="pointer-events-none absolute top-3.5 left-3.5 rounded-full bg-black/35 px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-white backdrop-blur-md">
+        {label}
+      </span>
+    )
+  }
+</div>
