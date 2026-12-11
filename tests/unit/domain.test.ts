@@ -7,6 +7,7 @@ import {
   isActiveRoute,
   isPostPublic,
   routes,
+  selectFeaturedRotations,
   sortPostsByDateDesc,
   type Author,
   type Category,
@@ -131,5 +132,27 @@ describe("Domain publication rules", () => {
     const formatted = formatPostDate("2026-01-14T09:00:00-05:00", "es-ES", "America/Bogota");
     expect(formatted).toContain("14 de enero de 2026");
     expect(formatted).toContain("09:00");
+  });
+
+  it("rotates featured post slides deterministically by date without duplicates", () => {
+    const catalog = Array.from({ length: 15 }, (_, idx) =>
+      makePost({
+        id: `post-${idx + 1}`,
+        slug: `post-${idx + 1}`,
+        featured: idx < 3,
+        cover: { src: `/cover-${idx + 1}.webp`, alt: "Cover" },
+      })
+    );
+
+    const dayA1 = selectFeaturedRotations(catalog, new Date("2026-05-01T12:00:00Z"), { slides: 5, perSlide: 3 });
+    const dayA2 = selectFeaturedRotations(catalog, new Date("2026-05-01T18:00:00Z"), { slides: 5, perSlide: 3 });
+    const dayB = selectFeaturedRotations(catalog, new Date("2026-05-02T12:00:00Z"), { slides: 5, perSlide: 3 });
+
+    expect(dayA1).toHaveLength(5);
+    expect(dayA1.map((g) => g.map((p) => p.id))).toEqual(dayA2.map((g) => g.map((p) => p.id)));
+    expect(dayA1.map((g) => g.map((p) => p.id))).not.toEqual(dayB.map((g) => g.map((p) => p.id)));
+
+    const flatIds = dayA1.flat().map((p) => p.id);
+    expect(new Set(flatIds).size).toBe(flatIds.length);
   });
 });

@@ -1,5 +1,6 @@
 ---
-import { ArrowRight, LayoutGrid, List, Search } from "@lucide/astro";
+import { ArrowRight, LayoutGrid, List, Search, Shuffle } from "@lucide/astro";
+import { selectFeaturedRotations } from "@domain/publication-rules";
 import { routes } from "@domain/urls";
 import { editorialService } from "@infrastructure/composition";
 import BaseLayout from "@presentation/layouts/BaseLayout.astro";
@@ -18,19 +19,18 @@ import EditorialFormatTabs from "@presentation/features/home/EditorialFormatTabs
 import CategoryShowcase, { type CategoryBlock } from "@presentation/features/home/CategoryShowcase.astro";
 
 const site = editorialService.getSiteConfig();
-const [featuredPosts, allPublicPosts, categories, tags] = await Promise.all([
-  editorialService.getFeaturedPosts(),
+const [allPublicPosts, categories, tags] = await Promise.all([
   editorialService.getPublicPosts(),
   editorialService.getCategoriesWithCounts(false),
   editorialService.getTagsWithCounts(false),
 ]);
 
-const leadPost = featuredPosts[0] ?? allPublicPosts[0] ?? null;
-const secondaryFeatured = featuredPosts.slice(1, 3);
-const usedInHero = new Set<string>([
-  ...(leadPost ? [leadPost.id] : []),
-  ...secondaryFeatured.map((p) => p.id),
-]);
+const featuredSlides = selectFeaturedRotations(allPublicPosts, new Date(), {
+  slides: 5,
+  perSlide: 3,
+});
+const initialSlide = featuredSlides[0] ?? [];
+const usedInHero = new Set<string>(initialSlide.map((p) => p.id));
 
 const recentPosts = await editorialService.getRecentPosts(
   site.posts.homeRecentLimit,
@@ -148,23 +148,74 @@ const validSlugs = allPublicPosts.map((p) => p.slug);
       </div>
     </section>
 
-    <!-- Asymmetric Featured Bento (zero gap: secondary cards stretch evenly to match lead height) -->
+    <!-- Rotating Asymmetric Featured Bento (5 daily-seeded slides, auto-rotates every 4h + manual shuffle) -->
     {
-      leadPost ? (
-        <section aria-label="Destacados" data-home-featured class="animate-soft-enter stagger-1">
-          <div class="grid gap-5 xl:grid-cols-12 items-stretch">
-            <div class={secondaryFeatured.length > 0 ? "xl:col-span-8" : "xl:col-span-12"}>
-              <PostCard post={leadPost} site={site} variant="featured" priority />
-            </div>
+      featuredSlides.length > 0 ? (
+        <section
+          aria-label="Destacados"
+          data-home-featured
+          data-featured-rotator
+          class="space-y-3 animate-soft-enter stagger-1"
+        >
+          {featuredSlides.map((slide, slideIdx) => {
+            const slideLead = slide[0]!;
+            const slideSecondary = slide.slice(1, 3);
+            return (
+              <div
+                data-featured-slide={String(slideIdx)}
+                hidden={slideIdx !== 0}
+                class="grid gap-5 xl:grid-cols-12 items-stretch"
+              >
+                <div class={slideSecondary.length > 0 ? "xl:col-span-8" : "xl:col-span-12"}>
+                  <PostCard post={slideLead} site={site} variant="featured" priority={slideIdx === 0} />
+                </div>
 
-            {secondaryFeatured.length > 0 && (
-              <div class="xl:col-span-4 grid gap-4 content-stretch">
-                {secondaryFeatured.map((post) => (
-                  <PostCard post={post} site={site} variant="compact" />
+                {slideSecondary.length > 0 && (
+                  <div class="xl:col-span-4 grid gap-4 content-stretch">
+                    {slideSecondary.map((post) => (
+                      <PostCard post={post} site={site} variant="compact" />
+                    ))}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+
+          {featuredSlides.length > 1 && (
+            <div class="flex items-center justify-between gap-3 px-1">
+              <div class="flex items-center gap-1.5" role="group" aria-label="Selecciones destacadas">
+                {featuredSlides.map((_, idx) => (
+                  <button
+                    type="button"
+                    data-featured-dot={String(idx)}
+                    aria-label={`Ver selección destacada ${idx + 1} de ${featuredSlides.length}`}
+                    aria-pressed={idx === 0 ? "true" : "false"}
+                    class="inline-flex h-6 w-6 items-center justify-center rounded-full cursor-pointer group"
+                  >
+                    <span
+                      data-featured-dot-inner
+                      class:list={[
+                        "h-1.5 rounded-full transition-all duration-200",
+                        idx === 0
+                          ? "w-5 bg-primary"
+                          : "w-1.5 bg-border group-hover:bg-muted",
+                      ]}
+                    />
+                  </button>
                 ))}
               </div>
-            )}
-          </div>
+
+              <button
+                type="button"
+                data-featured-next
+                aria-label="Ver otra selección destacada"
+                class="inline-flex h-8 items-center gap-1.5 rounded-xl border border-border bg-surface px-3 text-xs font-semibold text-foreground hover:border-primary/40 hover:text-primary transition-colors cursor-pointer"
+              >
+                <Shuffle class="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+                <span>Otra selección</span>
+              </button>
+            </div>
+          )}
         </section>
       ) : (
         <EmptyState
@@ -378,5 +429,66 @@ const validSlugs = allPublicPosts.map((p) => p.slug);
     });
   }
 
-  document.addEventListener("astro:page-load", initHomeDiscovery);
+  function initFeaturedRotation() {
+    const rotator = document.querySelector<HTMLElement>("[data-featured-rotator]");
+    if (!rotator) return;
+
+    const slides = Array.from(rotator.querySelectorAll<HTMLElement>("[data-featured-slide]"));
+    const dots = Array.from(rotator.querySelectorAll<HTMLButtonElement>("[data-featured-dot]"));
+    const nextBtn = rotator.querySelector<HTMLButtonElement>("[data-featured-next]");
+    if (slides.length <= 1) return;
+
+    const FOUR_HOURS_MS = 4 * 60 * 60 * 1000;
+    let activeIdx = Math.floor(Date.now() / FOUR_HOURS_MS) % slides.length;
+
+    const showSlide = (idx: number, animate = false) => {
+      activeIdx = ((idx % slides.length) + slides.length) % slides.length;
+      slides.forEach((slide, i) => {
+        const isCurrent = i === activeIdx;
+        slide.hidden = !isCurrent;
+        if (isCurrent && animate && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          slide.animate(
+            [
+              { opacity: 0, transform: "translateY(6px)" },
+              { opacity: 1, transform: "translateY(0)" },
+            ],
+            { duration: 240, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+          );
+        }
+      });
+
+      dots.forEach((dot, i) => {
+        const isCurrent = i === activeIdx;
+        dot.setAttribute("aria-pressed", String(isCurrent));
+        const inner = dot.querySelector<HTMLElement>("[data-featured-dot-inner]");
+        if (inner) {
+          inner.classList.toggle("w-5", isCurrent);
+          inner.classList.toggle("bg-primary", isCurrent);
+          inner.classList.toggle("w-1.5", !isCurrent);
+          inner.classList.toggle("bg-border", !isCurrent);
+        }
+      });
+    };
+
+    showSlide(activeIdx, false);
+
+    if (nextBtn && nextBtn.dataset.bound !== "true") {
+      nextBtn.dataset.bound = "true";
+      nextBtn.addEventListener("click", () => showSlide(activeIdx + 1, true));
+    }
+
+    dots.forEach((dot) => {
+      if (dot.dataset.bound === "true") return;
+      dot.dataset.bound = "true";
+      dot.addEventListener("click", () => {
+        const idx = Number(dot.dataset.featuredDot ?? 0);
+        showSlide(idx, true);
+      });
+    });
+  }
+
+  document.addEventListener("astro:page-load", () => {
+    initHomeDiscovery();
+    initFeaturedRotation();
+  });
 </script>
