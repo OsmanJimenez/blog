@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight, BookOpen, FolderKanban, Hash, Rss, ShieldChec
 import { routes } from "@domain/urls";
 import { editorialService } from "@infrastructure/composition";
 import BaseLayout from "@presentation/layouts/BaseLayout.astro";
+import { buildBreadcrumbJsonLd } from "@presentation/seo/json-ld";
 import Container from "@ui/components/Container.astro";
 import Breadcrumbs from "@ui/components/Breadcrumbs.astro";
 import CategoryIcon from "@presentation/components/CategoryIcon.astro";
@@ -33,9 +34,13 @@ function formatIsoDay(iso: string): string {
 }
 
 const formattedUpdatedAt = page.updatedAt ? formatIsoDay(page.updatedAt) : null;
+const breadcrumbJsonLd = buildBreadcrumbJsonLd(site, [
+  { name: "Inicio", href: routes.home() },
+  { name: page.title, href: "/about/" },
+]);
 ---
 
-<BaseLayout title={page.title} description={page.description}>
+<BaseLayout title={page.title} description={page.description} jsonLd={breadcrumbJsonLd}>
   <Container class="py-7 sm:py-10 space-y-8">
     <Breadcrumbs
       items={[
@@ -63,8 +68,8 @@ const formattedUpdatedAt = page.updatedAt ? formatIsoDay(page.updatedAt) : null;
 
     <div class="grid gap-6 lg:grid-cols-12 items-start">
       <!-- Primary Editorial Narrative + Real Authors -->
-      <div class="lg:col-span-8 space-y-6">
-        <article class="surface-card rounded-3xl p-6 sm:p-8">
+      <div class="lg:col-span-8 min-w-0 space-y-6">
+        <article class="surface-card min-w-0 overflow-hidden rounded-3xl p-5 sm:p-8">
           <div class="editorial-prose" set:html={page.html} />
         </article>
 
@@ -150,7 +155,7 @@ const formattedUpdatedAt = page.updatedAt ? formatIsoDay(page.updatedAt) : null;
       </div>
 
       <!-- Sticky Editorial Sidebar: Real Metrics, Topics & Transparency -->
-      <aside aria-label="Resumen del portal" class="lg:col-span-4 space-y-5 lg:sticky lg:top-24">
+      <aside aria-label="Resumen del portal" class="lg:col-span-4 min-w-0 space-y-5 lg:sticky lg:top-24">
         <section aria-labelledby="portal-stats-heading" class="surface-card rounded-3xl p-5 sm:p-6 space-y-4">
           <h2 id="portal-stats-heading" class="font-heading text-base font-extrabold tracking-tight text-foreground">
             El portal en cifras

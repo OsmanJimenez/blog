@@ -1,6 +1,8 @@
 ---
+import { routes } from "@domain/urls";
 import { editorialService } from "@infrastructure/composition";
 import BaseLayout from "@presentation/layouts/BaseLayout.astro";
+import { buildBreadcrumbJsonLd } from "@presentation/seo/json-ld";
 import PostsCatalogView from "@presentation/features/posts/PostsCatalogView.astro";
 
 const site = editorialService.getSiteConfig();
@@ -11,11 +13,16 @@ const [allPosts, categories, tags] = await Promise.all([
 ]);
 
 const page = editorialService.paginate(allPosts, 1);
+const breadcrumbJsonLd = buildBreadcrumbJsonLd(site, [
+  { name: "Inicio", href: routes.home() },
+  { name: "Artículos", href: routes.posts() },
+]);
 ---
 
 <BaseLayout
   title="Artículos"
   description="Archivo completo de artículos, guías técnicas y análisis publicados en el portal."
+  jsonLd={breadcrumbJsonLd}
 >
   <PostsCatalogView
     site={site}

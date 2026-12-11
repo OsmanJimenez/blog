@@ -1,14 +1,21 @@
 ---
+import { routes } from "@domain/urls";
 import { editorialService } from "@infrastructure/composition";
 import BaseLayout from "@presentation/layouts/BaseLayout.astro";
+import { buildBreadcrumbJsonLd } from "@presentation/seo/json-ld";
 import StaticPageView from "@presentation/components/StaticPageView.astro";
 
+const site = editorialService.getSiteConfig();
 const page = await editorialService.getStaticPage("editorial-policy");
 if (!page) {
   throw new Error("Missing static page content/pages/editorial-policy.json");
 }
+const jsonLd = buildBreadcrumbJsonLd(site, [
+  { name: "Inicio", href: routes.home() },
+  { name: page.title, href: "/editorial-policy/" },
+]);
 ---
 
-<BaseLayout title={page.title} description={page.description}>
+<BaseLayout title={page.title} description={page.description} jsonLd={jsonLd}>
   <StaticPageView page={page} />
 </BaseLayout>

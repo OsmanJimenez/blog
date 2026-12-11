@@ -4,6 +4,7 @@ import { formatPostDate } from "@domain/publication-rules";
 import { routes } from "@domain/urls";
 import { editorialService } from "@infrastructure/composition";
 import BaseLayout from "@presentation/layouts/BaseLayout.astro";
+import { buildBreadcrumbJsonLd } from "@presentation/seo/json-ld";
 import Container from "@ui/components/Container.astro";
 import Breadcrumbs from "@ui/components/Breadcrumbs.astro";
 import EmptyState from "@ui/components/EmptyState.astro";
@@ -43,11 +44,17 @@ const categorySamples = await Promise.all(
     };
   })
 );
+
+const breadcrumbJsonLd = buildBreadcrumbJsonLd(site, [
+  { name: "Inicio", href: routes.home() },
+  { name: "Categorías", href: routes.categories() },
+]);
 ---
 
 <BaseLayout
   title="Categorías"
   description="Explora todas las temáticas y etiquetas del portal con sus publicaciones más recientes."
+  jsonLd={breadcrumbJsonLd}
 >
   <Container class="py-7 sm:py-10 space-y-8">
     <Breadcrumbs
@@ -103,9 +110,9 @@ const categorySamples = await Promise.all(
           {categorySamples.map(({ category, postCount, leadPost, recentPosts, topTags }) => (
             <section
               aria-labelledby={`cat-card-${category.slug}`}
-              class="surface-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-5"
+              class="surface-card min-w-0 overflow-hidden rounded-3xl p-4 sm:p-6 flex flex-col justify-between gap-5"
             >
-              <div class="space-y-4">
+              <div class="space-y-4 min-w-0">
                 <div class="flex items-start justify-between gap-3">
                   <a
                     href={routes.category(category.slug)}
@@ -151,8 +158,8 @@ const categorySamples = await Promise.all(
                 <p class="text-sm text-muted leading-relaxed">{category.description}</p>
 
                 {leadPost && (
-                  <article class="group overflow-hidden rounded-2xl border border-border/80 bg-surface-subtle/50 transition-colors hover:border-primary/40">
-                    <a href={routes.post(leadPost.slug)} class="grid sm:grid-cols-12 items-stretch">
+                  <article class="group min-w-0 overflow-hidden rounded-2xl border border-border/80 bg-surface-subtle/50 transition-colors hover:border-primary/40">
+                    <a href={routes.post(leadPost.slug)} class="grid sm:grid-cols-12 items-stretch min-w-0">
                       <div class="sm:col-span-5 overflow-hidden bg-surface-subtle aspect-[16/10] sm:aspect-auto">
                         {leadPost.cover ? (
                           <img
@@ -168,7 +175,7 @@ const categorySamples = await Promise.all(
                           <EditorialArtwork category={leadPost.category} slug={leadPost.slug} size="card" />
                         )}
                       </div>
-                      <div class="sm:col-span-7 p-4 flex flex-col justify-between gap-2">
+                      <div class="sm:col-span-7 min-w-0 p-4 flex flex-col justify-between gap-2">
                         <div class="space-y-1.5">
                           <h3 class="font-heading text-base font-bold leading-snug tracking-tight text-foreground group-hover:text-primary transition-colors line-clamp-2">
                             {leadPost.title}
@@ -199,7 +206,7 @@ const categorySamples = await Promise.all(
                           href={routes.post(post.slug)}
                           class="group flex items-center justify-between gap-3 text-sm"
                         >
-                          <span class="font-medium text-foreground group-hover:text-primary transition-colors line-clamp-1">
+                          <span class="min-w-0 font-medium text-foreground group-hover:text-primary transition-colors line-clamp-1">
                             {post.title}
                           </span>
                           <span class="shrink-0 text-xs text-muted">{post.readingMetrics.minutes} min</span>

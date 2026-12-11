@@ -1,6 +1,8 @@
 ---
+import { routes } from "@domain/urls";
 import { editorialService } from "@infrastructure/composition";
 import BaseLayout from "@presentation/layouts/BaseLayout.astro";
+import { buildBreadcrumbJsonLd } from "@presentation/seo/json-ld";
 import PostsCatalogView from "@presentation/features/posts/PostsCatalogView.astro";
 
 export async function getStaticPaths() {
@@ -22,11 +24,17 @@ const [allPosts, categories, tags] = await Promise.all([
 ]);
 
 const page = editorialService.paginate(allPosts, pageNum);
+const breadcrumbJsonLd = buildBreadcrumbJsonLd(site, [
+  { name: "Inicio", href: routes.home() },
+  { name: "Artículos", href: routes.posts() },
+  { name: `Página ${page.currentPage}`, href: routes.posts(page.currentPage) },
+]);
 ---
 
 <BaseLayout
   title={`Artículos — Página ${page.currentPage}`}
   description={`Página ${page.currentPage} del catálogo editorial de ${site.name}.`}
+  jsonLd={breadcrumbJsonLd}
 >
   <PostsCatalogView
     site={site}

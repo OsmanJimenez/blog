@@ -90,13 +90,23 @@ test.describe("Editorial Portal E2E & Accessibility", () => {
 
   test("mobile viewport has compact header, working drawer, and zero horizontal overflow", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
+    const mobileRoutes = [
+      "/",
+      "/categories/",
+      "/about/",
+      "/posts/",
+      "/posts/arquitectura-hexagonal-sitios-estaticos-astro/",
+    ];
+
+    for (const route of mobileRoutes) {
+      await page.goto(route);
+      const hasOverflow = await page.evaluate(
+        () => document.documentElement.scrollWidth > document.documentElement.clientWidth
+      );
+      expect(hasOverflow, `Horizontal overflow on mobile route ${route}`).toBe(false);
+    }
+
     await page.goto("/");
-
-    const hasHomeOverflow = await page.evaluate(
-      () => document.documentElement.scrollWidth > document.documentElement.clientWidth
-    );
-    expect(hasHomeOverflow).toBe(false);
-
     const menuBtn = page.locator("[data-mobile-menu-toggle]");
     await menuBtn.click();
     await expect(page.locator("#mobile-nav-panel")).toBeVisible();
@@ -143,9 +153,34 @@ test.describe("Editorial Portal E2E & Accessibility", () => {
 
     const jsonLdScripts = await page.locator('script[type="application/ld+json"]').allTextContents();
     expect(jsonLdScripts.length).toBeGreaterThanOrEqual(2);
-    const parsedLd = jsonLdScripts.map((txt) => JSON.parse(txt) as { "@type": string });
-    expect(parsedLd.some((item) => item["@type"] === "BlogPosting")).toBe(true);
+    const parsedLd = jsonLdScripts.map((txt) => JSON.parse(txt) as Record<string, unknown>);
+    const articleLd = parsedLd.find((item) => item["@type"] === "BlogPosting");
+    expect(articleLd).toBeTruthy();
+    const imageLd = articleLd?.image as Record<string, unknown> | undefined;
+    expect(imageLd?.contentUrl).toBeTruthy();
+    expect(imageLd?.creditText).toBeTruthy();
+    expect(imageLd?.license).toBeTruthy();
+    expect(imageLd?.acquireLicensePage).toBeTruthy();
     expect(parsedLd.some((item) => item["@type"] === "BreadcrumbList")).toBe(true);
+
+    // Verify ProfilePage + BreadcrumbList on author profile
+    await page.goto("/authors/osman-jimenez/");
+    const authorLd = (await page.locator('script[type="application/ld+json"]').allTextContents()).map(
+      (txt) => JSON.parse(txt) as Record<string, unknown>
+    );
+    const profileLd = authorLd.find((item) => item["@type"] === "ProfilePage");
+    expect(profileLd).toBeTruthy();
+    expect((profileLd?.mainEntity as Record<string, unknown> | undefined)?.identifier).toBe("osman-jimenez");
+    expect(authorLd.some((item) => item["@type"] === "BreadcrumbList")).toBe(true);
+
+    // Verify BreadcrumbList on /categories/, /about/, and /posts/
+    for (const route of ["/categories/", "/about/", "/posts/"]) {
+      await page.goto(route);
+      const routeLd = (await page.locator('script[type="application/ld+json"]').allTextContents()).map(
+        (txt) => JSON.parse(txt) as Record<string, unknown>
+      );
+      expect(routeLd.some((item) => item["@type"] === "BreadcrumbList"), `Missing BreadcrumbList on ${route}`).toBe(true);
+    }
 
     await page.goto("/ruta-inexistente-404/");
     await expect(page.locator("h1")).toContainText("Esta página no existe");

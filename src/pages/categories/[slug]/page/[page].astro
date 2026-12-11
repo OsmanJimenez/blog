@@ -2,6 +2,7 @@
 import { routes } from "@domain/urls";
 import { editorialService } from "@infrastructure/composition";
 import BaseLayout from "@presentation/layouts/BaseLayout.astro";
+import { buildBreadcrumbJsonLd } from "@presentation/seo/json-ld";
 import Container from "@ui/components/Container.astro";
 import Breadcrumbs from "@ui/components/Breadcrumbs.astro";
 import SectionHeader from "@ui/components/SectionHeader.astro";
@@ -33,11 +34,18 @@ if (!category) {
 
 const posts = await editorialService.getPostsByCategory(category.slug);
 const page = editorialService.paginate(posts, Number(pageParam ?? 2));
+const breadcrumbJsonLd = buildBreadcrumbJsonLd(site, [
+  { name: "Inicio", href: routes.home() },
+  { name: "Categorías", href: routes.categories() },
+  { name: category.name, href: routes.category(category.slug) },
+  { name: `Página ${page.currentPage}`, href: routes.category(category.slug, page.currentPage) },
+]);
 ---
 
 <BaseLayout
   title={`${category.name} — Página ${page.currentPage}`}
   description={category.description}
+  jsonLd={breadcrumbJsonLd}
 >
   <Container class="py-8 sm:py-12 space-y-8">
     <Breadcrumbs

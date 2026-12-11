@@ -60,12 +60,25 @@ export function buildArticleJsonLd(
       : buildCanonicalUrl(site.url, post.cover.src)
     : buildCanonicalUrl(site.url, routes.ogImage(post.slug));
 
+  const policyUrl = buildCanonicalUrl(site.url, "/editorial-policy/");
+  const copyrightYear = post.publishedAt ? new Date(post.publishedAt).getUTCFullYear() : new Date().getUTCFullYear();
+
   const imageObject: ImageObject = {
     "@type": "ImageObject",
     url: imageUrl,
+    contentUrl: imageUrl,
     width: String(post.cover?.width ?? 1200),
     height: String(post.cover?.height ?? 630),
-    ...(post.cover?.alt ? { caption: post.cover.alt } : { caption: post.title }),
+    caption: post.cover?.alt ?? post.title,
+    creditText: post.cover?.credit ?? site.name,
+    creator: {
+      "@type": "Organization",
+      name: site.name,
+      url: site.url,
+    },
+    copyrightNotice: `© ${copyrightYear} ${site.name}`,
+    license: policyUrl,
+    acquireLicensePage: policyUrl,
   };
 
   const authorEntity: Person = {
@@ -102,7 +115,11 @@ export function buildArticleJsonLd(
   return base as WithContext<BlogPosting | Article | NewsArticle>;
 }
 
-export function buildAuthorJsonLd(site: SiteConfig, author: Author): WithContext<ProfilePage> {
+export function buildAuthorJsonLd(
+  site: SiteConfig,
+  author: Author,
+  options?: { postCount?: number; lastModified?: string | null }
+): WithContext<ProfilePage> {
   const sameAs = [
     author.website,
     author.social.github,
@@ -112,14 +129,31 @@ export function buildAuthorJsonLd(site: SiteConfig, author: Author): WithContext
   ].filter((v): v is string => Boolean(v));
 
   const authorUrl = buildCanonicalUrl(site.url, routes.author(author.slug));
+  const avatarUrl = author.avatar
+    ? author.avatar.startsWith("http")
+      ? author.avatar
+      : buildCanonicalUrl(site.url, author.avatar)
+    : undefined;
 
   const person: Person = {
     "@type": "Person",
+    identifier: author.id,
     name: author.name,
+    alternateName: author.slug,
     jobTitle: author.role,
     description: author.bio,
     url: authorUrl,
+    ...(avatarUrl ? { image: avatarUrl } : {}),
     ...(sameAs.length > 0 ? { sameAs } : {}),
+    ...(typeof options?.postCount === "number" && options.postCount > 0
+      ? {
+          interactionStatistic: {
+            "@type": "InteractionCounter",
+            interactionType: { "@type": "WriteAction" },
+            userInteractionCount: options.postCount,
+          },
+        }
+      : {}),
   };
 
   return {
@@ -128,6 +162,7 @@ export function buildAuthorJsonLd(site: SiteConfig, author: Author): WithContext
     name: `${author.name} · ${site.name}`,
     url: authorUrl,
     inLanguage: site.language,
+    ...(options?.lastModified ? { dateModified: options.lastModified } : {}),
     mainEntity: person,
   };
 }

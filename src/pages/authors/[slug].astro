@@ -31,8 +31,12 @@ const breadcrumbItems = [
   { label: author.name },
 ];
 
+const latestPostDate = posts[0]?.updatedAt ?? posts[0]?.publishedAt ?? null;
 const jsonLd = [
-  buildAuthorJsonLd(site, author),
+  buildAuthorJsonLd(site, author, {
+    postCount: posts.length,
+    lastModified: latestPostDate,
+  }),
   buildBreadcrumbJsonLd(
     site,
     breadcrumbItems.map((b) => ({ name: b.label, href: b.href }))
