@@ -1,6 +1,7 @@
 ---
 import { ArrowRight, LayoutGrid, List, Search, Shuffle } from "@lucide/astro";
-import { selectFeaturedRotations } from "@domain/publication-rules";
+import { POST_TYPE_LABELS, type PostSummary } from "@domain/entities";
+import { formatPostDate, selectFeaturedRotations } from "@domain/publication-rules";
 import { routes } from "@domain/urls";
 import { editorialService } from "@infrastructure/composition";
 import BaseLayout from "@presentation/layouts/BaseLayout.astro";
@@ -30,6 +31,8 @@ const featuredSlides = selectFeaturedRotations(allPublicPosts, new Date(), {
   perSlide: 3,
 });
 const initialSlide = featuredSlides[0] ?? [];
+const initialLead = initialSlide[0] ?? null;
+const initialSecondary = initialSlide.slice(1, 3);
 const usedInHero = new Set<string>(initialSlide.map((p) => p.id));
 
 const recentPosts = await editorialService.getRecentPosts(
@@ -54,11 +57,52 @@ const categoryBlocks: CategoryBlock[] = categories
   })
   .filter((block) => block.posts.length >= 2);
 
+const serializeCard = (post: PostSummary) => ({
+  slug: post.slug,
+  href: routes.post(post.slug),
+  title: post.title,
+  description: post.description,
+  categorySlug: post.category.slug,
+  categoryName: post.category.name,
+  categoryHref: routes.category(post.category.slug),
+  typeLabel: POST_TYPE_LABELS[post.type],
+  authorName: post.author.name,
+  publishedAt: post.publishedAt,
+  formattedDate: post.publishedAt
+    ? formatPostDate(post.publishedAt, site.locale, site.timezone)
+    : "",
+  readingMinutes: post.readingMetrics.minutes,
+  coverSrc: post.cover?.src ?? null,
+  coverAlt: post.cover?.alt ?? post.title,
+});
+
+// Keep client-side filter JSON compact and bounded even at 1,000+ posts
+const categoryFilterCatalog = Object.fromEntries(
+  categories.map(({ category, postCount }) => {
+    const items = allPublicPosts
+      .filter((p) => p.category.slug === category.slug)
+      .slice(0, 12)
+      .map(serializeCard);
+    return [
+      category.slug,
+      {
+        name: category.name,
+        href: routes.category(category.slug),
+        total: postCount,
+        items,
+      },
+    ];
+  })
+);
+
+const featuredSlidesPayload = featuredSlides.map((slide) => slide.map(serializeCard));
 const validSlugs = allPublicPosts.map((p) => p.slug);
 ---
 
 <BaseLayout jsonLd={buildWebsiteJsonLd(site)}>
-  <h1 class="sr-only">{site.name}</h1>
+  <h1 class="sr-only">
+    Blog de ingeniería de software, inteligencia artificial e infraestructura — {site.name}
+  </h1>
 
   <Container class="py-5 sm:py-7 space-y-7">
     <!-- Top Discovery Bar -->
@@ -148,38 +192,28 @@ const validSlugs = allPublicPosts.map((p) => p.slug);
       </div>
     </section>
 
-    <!-- Rotating Asymmetric Featured Bento (5 daily-seeded slides, auto-rotates every 4h + manual shuffle) -->
+    <!-- Rotating Asymmetric Featured Bento (single clean HTML slide + JSON pool for 4h/manual rotation) -->
     {
-      featuredSlides.length > 0 ? (
+      initialLead ? (
         <section
           aria-label="Destacados"
           data-home-featured
           data-featured-rotator
           class="space-y-3 animate-soft-enter stagger-1"
         >
-          {featuredSlides.map((slide, slideIdx) => {
-            const slideLead = slide[0]!;
-            const slideSecondary = slide.slice(1, 3);
-            return (
-              <div
-                data-featured-slide={String(slideIdx)}
-                hidden={slideIdx !== 0}
-                class="grid gap-5 xl:grid-cols-12 items-stretch"
-              >
-                <div class={slideSecondary.length > 0 ? "xl:col-span-8" : "xl:col-span-12"}>
-                  <PostCard post={slideLead} site={site} variant="featured" priority={slideIdx === 0} />
-                </div>
+          <div data-featured-stage class="grid gap-5 xl:grid-cols-12 items-stretch">
+            <div data-featured-lead-slot class={initialSecondary.length > 0 ? "xl:col-span-8" : "xl:col-span-12"}>
+              <PostCard post={initialLead} site={site} variant="featured" priority />
+            </div>
 
-                {slideSecondary.length > 0 && (
-                  <div class="xl:col-span-4 grid gap-4 content-stretch">
-                    {slideSecondary.map((post) => (
-                      <PostCard post={post} site={site} variant="compact" />
-                    ))}
-                  </div>
-                )}
+            {initialSecondary.length > 0 && (
+              <div data-featured-secondary-slot class="xl:col-span-4 grid gap-4 content-stretch">
+                {initialSecondary.map((post) => (
+                  <PostCard post={post} site={site} variant="compact" />
+                ))}
               </div>
-            );
-          })}
+            )}
+          </div>
 
           {featuredSlides.length > 1 && (
             <div class="flex items-center justify-between gap-3 px-1">
@@ -216,6 +250,12 @@ const validSlugs = allPublicPosts.map((p) => p.slug);
               </button>
             </div>
           )}
+
+          <script
+            type="application/json"
+            id="home-featured-data"
+            set:html={JSON.stringify(featuredSlidesPayload)}
+          />
         </section>
       ) : (
         <EmptyState
@@ -238,6 +278,7 @@ const validSlugs = allPublicPosts.map((p) => p.slug);
           </h2>
           <a
             href={routes.posts()}
+            data-home-feed-link
             class="group inline-flex items-center gap-1 text-sm font-semibold text-primary hover:opacity-85 transition-opacity shrink-0"
           >
             <span>Todos</span>
@@ -259,9 +300,14 @@ const validSlugs = allPublicPosts.map((p) => p.slug);
           {recentPosts.map((post) => <PostCard post={post} site={site} variant="standard" />)}
         </div>
 
-        <div hidden data-home-filtered-grid class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {allPublicPosts.map((post) => <PostCard post={post} site={site} variant="standard" />)}
-        </div>
+        <div hidden data-home-filtered-grid class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
+        <div hidden data-home-filtered-more class="pt-1 flex justify-end"></div>
+
+        <script
+          type="application/json"
+          id="home-catalog-data"
+          set:html={JSON.stringify(categoryFilterCatalog)}
+        />
       </section>
 
       <aside aria-label="Descubrimiento interactivo" class="xl:col-span-4 space-y-5">
@@ -328,6 +374,137 @@ const validSlugs = allPublicPosts.map((p) => p.slug);
 </BaseLayout>
 
 <script>
+  interface SerializedCard {
+    slug: string;
+    href: string;
+    title: string;
+    description: string;
+    categorySlug: string;
+    categoryName: string;
+    categoryHref: string;
+    typeLabel: string;
+    authorName: string;
+    publishedAt: string | null;
+    formattedDate: string;
+    readingMinutes: number;
+    coverSrc: string | null;
+    coverAlt: string;
+  }
+
+  interface CategoryFilterBucket {
+    name: string;
+    href: string;
+    total: number;
+    items: SerializedCard[];
+  }
+
+  function escapeHtml(text: string): string {
+    return text
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function renderStandardCardHtml(post: SerializedCard): string {
+    const coverHtml = post.coverSrc
+      ? `<img src="${escapeHtml(post.coverSrc)}" alt="${escapeHtml(post.coverAlt)}" width="640" height="400" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]" />`
+      : `<div class="h-full w-full bg-gradient-to-br from-primary/20 to-primary/5"></div>`;
+
+    return `
+      <article class="group surface-card overflow-hidden rounded-2xl flex flex-col justify-between hover:-translate-y-0.5" data-post-card data-category="${escapeHtml(post.categorySlug)}">
+        <div>
+          <a href="${escapeHtml(post.href)}" aria-label="${escapeHtml(post.title)}" class="block overflow-hidden aspect-[16/10] bg-surface-subtle">
+            ${coverHtml}
+          </a>
+          <div class="p-5 space-y-2.5">
+            <a href="${escapeHtml(post.categoryHref)}" class="inline-block text-[11px] font-bold uppercase tracking-wider text-primary hover:underline">
+              ${escapeHtml(post.categoryName)}
+            </a>
+            <h3 class="font-heading text-lg font-bold leading-snug tracking-tight text-foreground group-hover:text-primary transition-colors line-clamp-2">
+              <a href="${escapeHtml(post.href)}">${escapeHtml(post.title)}</a>
+            </h3>
+            <p class="text-sm text-muted leading-relaxed line-clamp-2">${escapeHtml(post.description)}</p>
+          </div>
+        </div>
+        <div class="px-5 pb-5 pt-1 text-xs text-muted flex flex-wrap items-center gap-x-2 gap-y-1">
+          <span class="font-medium text-foreground/85">${escapeHtml(post.authorName)}</span>
+          ${post.formattedDate ? `<span aria-hidden="true" class="opacity-50">·</span><time datetime="${escapeHtml(post.publishedAt ?? "")}">${escapeHtml(post.formattedDate)}</time>` : ""}
+          <span aria-hidden="true" class="opacity-50">·</span>
+          <span>${post.readingMinutes} min de lectura</span>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderLeadCardHtml(post: SerializedCard): string {
+    const coverHtml = post.coverSrc
+      ? `<div class="aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[310px] overflow-hidden bg-surface-subtle">
+           <img src="${escapeHtml(post.coverSrc)}" alt="${escapeHtml(post.coverAlt)}" width="1200" height="750" loading="eager" decoding="async" class="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]" />
+         </div>`
+      : `<div class="aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[310px] bg-gradient-to-br from-primary/25 to-primary/5"></div>`;
+
+    return `
+      <article class="group surface-card overflow-hidden rounded-3xl hover:-translate-y-0.5 h-full" data-post-card data-category="${escapeHtml(post.categorySlug)}">
+        <div class="grid lg:grid-cols-12 items-stretch h-full">
+          <a href="${escapeHtml(post.href)}" aria-label="${escapeHtml(post.title)}" class="block overflow-hidden lg:col-span-6">
+            ${coverHtml}
+          </a>
+          <div class="lg:col-span-6 p-6 sm:p-7 flex flex-col justify-between gap-5">
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <a href="${escapeHtml(post.categoryHref)}" class="inline-flex items-center rounded-full bg-primary/10 px-2.5 py-1 font-semibold text-primary hover:bg-primary/15 transition-colors">
+                  ${escapeHtml(post.categoryName)}
+                </a>
+                <span class="text-muted font-medium">${escapeHtml(post.typeLabel)}</span>
+              </div>
+              <h2 class="font-heading text-2xl sm:text-[1.75rem] font-extrabold leading-tight tracking-tight text-foreground group-hover:text-primary transition-colors">
+                <a href="${escapeHtml(post.href)}">${escapeHtml(post.title)}</a>
+              </h2>
+              <p class="text-sm sm:text-base text-muted leading-relaxed line-clamp-3">${escapeHtml(post.description)}</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted border-t border-border/70 pt-4">
+              <span class="font-medium text-foreground/85">${escapeHtml(post.authorName)}</span>
+              ${post.formattedDate ? `<span aria-hidden="true" class="opacity-50">·</span><time datetime="${escapeHtml(post.publishedAt ?? "")}">${escapeHtml(post.formattedDate)}</time>` : ""}
+              <span aria-hidden="true" class="opacity-50">·</span>
+              <span>${post.readingMinutes} min de lectura</span>
+            </div>
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderCompactCardHtml(post: SerializedCard): string {
+    const thumbHtml = post.coverSrc
+      ? `<img src="${escapeHtml(post.coverSrc)}" alt="${escapeHtml(post.coverAlt)}" width="192" height="192" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]" />`
+      : `<div class="h-full w-full bg-gradient-to-br from-primary/20 to-primary/5"></div>`;
+
+    return `
+      <article class="group surface-card rounded-2xl p-4 flex items-stretch gap-4 hover:-translate-y-0.5" data-post-card data-category="${escapeHtml(post.categorySlug)}">
+        <a href="${escapeHtml(post.href)}" aria-label="${escapeHtml(post.title)}" class="block h-20 w-20 sm:h-24 sm:w-24 shrink-0 overflow-hidden rounded-xl bg-surface-subtle">
+          ${thumbHtml}
+        </a>
+        <div class="min-w-0 flex-1 flex flex-col justify-between gap-1.5">
+          <div class="space-y-1">
+            <div class="flex items-center justify-between gap-2 text-[11px]">
+              <a href="${escapeHtml(post.categoryHref)}" class="font-bold uppercase tracking-wider text-primary hover:underline truncate">
+                ${escapeHtml(post.categoryName)}
+              </a>
+              <span class="shrink-0 text-muted">${post.readingMinutes} min</span>
+            </div>
+            <h3 class="font-heading text-sm sm:text-base font-bold leading-snug text-foreground group-hover:text-primary transition-colors line-clamp-2">
+              <a href="${escapeHtml(post.href)}">${escapeHtml(post.title)}</a>
+            </h3>
+            <p class="text-xs text-muted leading-relaxed line-clamp-2">${escapeHtml(post.description)}</p>
+          </div>
+          ${post.formattedDate ? `<time datetime="${escapeHtml(post.publishedAt ?? "")}" class="text-[11px] text-muted">${escapeHtml(post.formattedDate)}</time>` : ""}
+        </div>
+      </article>
+    `;
+  }
+
   function animateVisibleCards(container: HTMLElement | null) {
     if (!container) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -356,10 +533,20 @@ const validSlugs = allPublicPosts.map((p) => p.slug);
     const editorialSections = document.querySelectorAll<HTMLElement>("[data-home-editorial-section]");
     const recentGrid = document.querySelector<HTMLElement>("[data-home-recent-grid]");
     const filteredGrid = document.querySelector<HTMLElement>("[data-home-filtered-grid]");
+    const filteredMore = document.querySelector<HTMLElement>("[data-home-filtered-more]");
     const feedTitle = document.querySelector<HTMLElement>("[data-home-feed-title]");
+    const feedLink = document.querySelector<HTMLAnchorElement>("[data-home-feed-link]");
     const viewButtons = document.querySelectorAll<HTMLButtonElement>("[data-home-view]");
+    const catalogDataEl = document.getElementById("home-catalog-data");
 
     if (filterButtons.length === 0) return;
+
+    let catalogMap: Record<string, CategoryFilterBucket> = {};
+    try {
+      catalogMap = catalogDataEl?.textContent ? JSON.parse(catalogDataEl.textContent) : {};
+    } catch {
+      catalogMap = {};
+    }
 
     const setActiveFilter = (slug: string, label: string) => {
       filterButtons.forEach((btn) => {
@@ -380,14 +567,35 @@ const validSlugs = allPublicPosts.map((p) => p.slug);
         section.hidden = !isAll;
       });
       if (recentGrid) recentGrid.hidden = !isAll;
+
       if (filteredGrid) {
         filteredGrid.hidden = isAll;
         if (!isAll) {
-          filteredGrid.querySelectorAll<HTMLElement>("[data-post-card]").forEach((card) => {
-            card.hidden = card.dataset.category !== slug;
-          });
+          const bucket = catalogMap[slug];
+          const items = bucket?.items ?? [];
+          filteredGrid.innerHTML = items.map(renderStandardCardHtml).join("");
           animateVisibleCards(filteredGrid);
+
+          if (filteredMore) {
+            if (bucket && bucket.total > items.length) {
+              filteredMore.hidden = false;
+              filteredMore.innerHTML = `<a href="${escapeHtml(bucket.href)}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline">Ver los ${bucket.total} artículos en ${escapeHtml(bucket.name)} →</a>`;
+            } else {
+              filteredMore.hidden = true;
+              filteredMore.innerHTML = "";
+            }
+          }
+          if (feedLink && bucket) {
+            feedLink.href = bucket.href;
+          }
         } else {
+          if (filteredMore) {
+            filteredMore.hidden = true;
+            filteredMore.innerHTML = "";
+          }
+          if (feedLink) {
+            feedLink.href = "/posts/";
+          }
           animateVisibleCards(recentGrid);
         }
       }
@@ -431,23 +639,40 @@ const validSlugs = allPublicPosts.map((p) => p.slug);
 
   function initFeaturedRotation() {
     const rotator = document.querySelector<HTMLElement>("[data-featured-rotator]");
-    if (!rotator) return;
+    const dataEl = document.getElementById("home-featured-data");
+    if (!rotator || !dataEl?.textContent) return;
 
-    const slides = Array.from(rotator.querySelectorAll<HTMLElement>("[data-featured-slide]"));
+    let slides: SerializedCard[][] = [];
+    try {
+      slides = JSON.parse(dataEl.textContent);
+    } catch {
+      return;
+    }
+    if (slides.length <= 1) return;
+
+    const stage = rotator.querySelector<HTMLElement>("[data-featured-stage]");
+    const leadSlot = rotator.querySelector<HTMLElement>("[data-featured-lead-slot]");
+    const secondarySlot = rotator.querySelector<HTMLElement>("[data-featured-secondary-slot]");
     const dots = Array.from(rotator.querySelectorAll<HTMLButtonElement>("[data-featured-dot]"));
     const nextBtn = rotator.querySelector<HTMLButtonElement>("[data-featured-next]");
-    if (slides.length <= 1) return;
 
     const FOUR_HOURS_MS = 4 * 60 * 60 * 1000;
     let activeIdx = Math.floor(Date.now() / FOUR_HOURS_MS) % slides.length;
 
     const showSlide = (idx: number, animate = false) => {
       activeIdx = ((idx % slides.length) + slides.length) % slides.length;
-      slides.forEach((slide, i) => {
-        const isCurrent = i === activeIdx;
-        slide.hidden = !isCurrent;
-        if (isCurrent && animate && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          slide.animate(
+      const slide = slides[activeIdx];
+      if (!slide || slide.length === 0) return;
+
+      if (idx !== 0 || animate) {
+        if (leadSlot && slide[0]) {
+          leadSlot.innerHTML = renderLeadCardHtml(slide[0]);
+        }
+        if (secondarySlot) {
+          secondarySlot.innerHTML = slide.slice(1, 3).map(renderCompactCardHtml).join("");
+        }
+        if (stage && animate && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          stage.animate(
             [
               { opacity: 0, transform: "translateY(6px)" },
               { opacity: 1, transform: "translateY(0)" },
@@ -455,7 +680,7 @@ const validSlugs = allPublicPosts.map((p) => p.slug);
             { duration: 240, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
           );
         }
-      });
+      }
 
       dots.forEach((dot, i) => {
         const isCurrent = i === activeIdx;
@@ -470,7 +695,9 @@ const validSlugs = allPublicPosts.map((p) => p.slug);
       });
     };
 
-    showSlide(activeIdx, false);
+    if (activeIdx !== 0) {
+      showSlide(activeIdx, false);
+    }
 
     if (nextBtn && nextBtn.dataset.bound !== "true") {
       nextBtn.dataset.bound = "true";

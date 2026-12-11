@@ -2,7 +2,7 @@
   "$schema": "../schemas/site.schema.json",
   "name": "Osman Jimenez Blog",
   "shortName": "OJ Blog",
-  "tagline": "Ingeniería de software, inteligencia artificial y sistemas en producción.",
+  "tagline": "Software, IA e Infraestructura",
   "description": "Portal editorial sobre arquitectura de software, ingeniería web, inteligencia artificial, infraestructura y herramientas digitales.",
   "url": "https://blog.osmanjimenez.dev",
   "language": "es",
@@ -14,21 +14,51 @@
     "socialImage": "/identity/social.svg"
   },
   "navigation": [
-    { "label": "Inicio", "href": "/" },
-    { "label": "Artículos", "href": "/posts/" },
-    { "label": "Categorías", "href": "/categories/" },
-    { "label": "Acerca de", "href": "/about/" }
+    {
+      "label": "Inicio",
+      "href": "/"
+    },
+    {
+      "label": "Artículos",
+      "href": "/posts/"
+    },
+    {
+      "label": "Categorías",
+      "href": "/categories/"
+    },
+    {
+      "label": "Acerca de",
+      "href": "/about/"
+    }
   ],
   "footer": {
     "secondaryLinks": [
-      { "label": "Acerca de", "href": "/about/" },
-      { "label": "Política editorial", "href": "/editorial-policy/" },
-      { "label": "Privacidad", "href": "/privacy/" },
-      { "label": "RSS", "href": "/rss.xml" }
+      {
+        "label": "Acerca de",
+        "href": "/about/"
+      },
+      {
+        "label": "Política editorial",
+        "href": "/editorial-policy/"
+      },
+      {
+        "label": "Privacidad",
+        "href": "/privacy/"
+      },
+      {
+        "label": "RSS",
+        "href": "/rss.xml"
+      }
     ],
     "externalLinks": [
-      { "label": "Portafolio", "href": "https://osmanjimenez.dev" },
-      { "label": "GitHub", "href": "https://github.com/OsmanJimenez" }
+      {
+        "label": "Portafolio",
+        "href": "https://osmanjimenez.dev"
+      },
+      {
+        "label": "GitHub",
+        "href": "https://github.com/OsmanJimenez"
+      }
     ]
   },
   "posts": {
@@ -61,10 +91,22 @@
       "clientId": null,
       "adsTxt": null,
       "slots": {
-        "inFeed": { "enabled": false, "slotId": null },
-        "articleInline": { "enabled": false, "slotId": null },
-        "articleEnd": { "enabled": false, "slotId": null },
-        "sidebar": { "enabled": false, "slotId": null }
+        "inFeed": {
+          "enabled": false,
+          "slotId": null
+        },
+        "articleInline": {
+          "enabled": false,
+          "slotId": null
+        },
+        "articleEnd": {
+          "enabled": false,
+          "slotId": null
+        },
+        "sidebar": {
+          "enabled": false,
+          "slotId": null
+        }
       }
     }
   }
