@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../../../schemas/post.schema.json",
+  "id": "idempotencia-http-post-spring-postgresql",
+  "slug": "idempotencia-http-post-spring-postgresql",
+  "title": "Idempotencia HTTP en Spring: reintenta un POST sin duplicar reservas",
+  "description": "Diseña un POST idempotente en Spring y PostgreSQL: una clave por operación, control de concurrencia y reintentos seguros cuando se pierde la respuesta.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/api-design.json",
+    "tags/architecture.json"
+  ],
+  "content": "./content.md",
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Flujo de un POST idempotente: identificar alcance, clave y huella; confirmar la reserva y su resultado en la misma transacción; reproducir el resultado solo cuando coincide la huella.",
+    "caption": "La garantía del diagrama solo cubre el efecto que se confirma dentro de esa transacción.",
+    "credit": "Diagrama editorial original"
+  },
+  "type": "guide",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-12-11T07:04:22-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "RFC 9110: idempotencia de métodos HTTP",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2"
+    },
+    {
+      "title": "IETF Internet-Draft: Idempotency-Key, revisión 09",
+      "url": "https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/09/"
+    },
+    {
+      "title": "PostgreSQL 16: INSERT y ON CONFLICT",
+      "url": "https://www.postgresql.org/docs/16/sql-insert.html"
+    },
+    {
+      "title": "PostgreSQL 16: aislamiento de transacciones",
+      "url": "https://www.postgresql.org/docs/16/transaction-iso.html"
+    },
+    {
+      "title": "PostgreSQL 16: configuración de lock_timeout",
+      "url": "https://www.postgresql.org/docs/16/runtime-config-client.html#GUC-LOCK-TIMEOUT"
+    },
+    {
+      "title": "Spring Framework: uso de @Transactional",
+      "url": "https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html"
+    },
+    {
+      "title": "Stripe API: solicitudes idempotentes",
+      "url": "https://docs.stripe.com/api/idempotent_requests"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "../../../../../../schemas/post.schema.json",
+  "id": "safari-27-3-beta-modo-oscuro-adaptativo",
+  "slug": "safari-27-3-beta-modo-oscuro-adaptativo",
+  "title": "Safari 27.3 beta: cómo probar el modo oscuro adaptativo en tu sitio",
+  "description": "Cómo funciona el modo oscuro adaptativo de Safari 27.3 beta, cuándo declarar light dark o light only y qué probar en gráficos, formularios y vistas previas.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/frontend.json",
+    "tags/design-systems.json",
+    "tags/developer-tools.json"
+  ],
+  "content": "./content.md",
+  "cover": null,
+  "type": "article",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-12-11T07:04:22-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "Apple Developer: Safari Release Notes",
+      "url": "https://developer.apple.com/documentation/safari-release-notes"
+    },
+    {
+      "title": "WebKit: Introducing Adaptive Dark Mode",
+      "url": "https://webkit.org/blog/18541/"
+    },
+    {
+      "title": "W3C: CSS Color Adjustment, color-scheme",
+      "url": "https://www.w3.org/TR/css-color-adjust-1/#color-scheme-prop"
+    }
+  ]
+}

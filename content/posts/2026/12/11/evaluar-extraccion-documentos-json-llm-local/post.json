@@ -1,0 +1,37 @@
+{
+  "$schema": "../../../../../../schemas/post.schema.json",
+  "id": "evaluar-extraccion-documentos-json-llm-local",
+  "slug": "evaluar-extraccion-documentos-json-llm-local",
+  "title": "Cómo evaluar la extracción de documentos a JSON con un LLM local",
+  "description": "Evalúa salidas JSON de un LLM local con un esquema, citas verificables y abstención explícita. Incluye casos sintéticos y un verificador ejecutable.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/artificial-intelligence.json",
+  "tags": [
+    "tags/local-ai.json",
+    "tags/llm.json",
+    "tags/privacy.json",
+    "tags/pdf.json",
+    "tags/developer-tools.json"
+  ],
+  "content": "./content.md",
+  "cover": null,
+  "type": "tutorial",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-12-11T07:04:22-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "Ollama — Structured Outputs",
+      "url": "https://docs.ollama.com/capabilities/structured-outputs"
+    },
+    {
+      "title": "Understanding JSON Schema — Objects",
+      "url": "https://json-schema.org/understanding-json-schema/reference/object"
+    },
+    {
+      "title": "JSON Schema Draft 2020-12",
+      "url": "https://json-schema.org/draft/2020-12"
+    }
+  ]
+}

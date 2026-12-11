@@ -1,0 +1,47 @@
+{
+  "$schema": "../../../../../../schemas/post.schema.json",
+  "id": "angular-pruebas-contratos-http-validar-json",
+  "slug": "angular-pruebas-contratos-http-validar-json",
+  "title": "Pruebas de contratos HTTP en Angular: errores, vacíos y JSON inválido",
+  "description": "Prueba un contrato HTTP en Angular con HttpTestingController: valida JSON al recibirlo y distingue resultados vacíos, fallos de red y errores del servidor.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/frontend.json",
+    "tags/typescript.json",
+    "tags/api-design.json"
+  ],
+  "content": "./content.md",
+  "cover": null,
+  "type": "guide",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-12-11T07:04:22-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "Angular — Making HTTP requests",
+      "url": "https://angular.dev/guide/http/making-requests"
+    },
+    {
+      "title": "Angular — Test requests",
+      "url": "https://angular.dev/guide/http/testing"
+    },
+    {
+      "title": "Angular — TestRequest",
+      "url": "https://angular.dev/api/common/http/testing/TestRequest"
+    },
+    {
+      "title": "TypeScript Handbook — Type Assertions",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#type-assertions"
+    },
+    {
+      "title": "RFC 9110 — 204 No Content",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html#name-204-no-content"
+    },
+    {
+      "title": "Pact — Introduction",
+      "url": "https://docs.pact.io/"
+    }
+  ]
+}

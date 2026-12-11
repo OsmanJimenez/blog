@@ -1,0 +1,49 @@
+{
+  "$schema": "../../../../../../schemas/post.schema.json",
+  "id": "exportar-csv-grandes-javascript-blob-streaming",
+  "slug": "exportar-csv-grandes-javascript-blob-streaming",
+  "title": "Exportar CSV grandes en JavaScript: de Blob a escritura por bloques",
+  "description": "Laboratorio para exportar CSV en el navegador con UTF-8, escape correcto y dos destinos: descarga mediante Blob o escritura de archivos por bloques.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/frontend.json",
+    "tags/web-performance.json",
+    "tags/developer-tools.json",
+    "tags/architecture.json"
+  ],
+  "content": "./content.md",
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Flujo de exportación incremental: serializar filas con escape, codificarlas en bloques de bytes y esperar la escritura del destino antes de cerrar.",
+    "caption": "Con una descarga mediante Blob, el destino sigue reteniendo todos los bloques hasta crear el archivo.",
+    "credit": "Diagrama editorial original"
+  },
+  "type": "guide",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-12-11T07:04:22-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "RFC 4180: formato CSV",
+      "url": "https://www.rfc-editor.org/rfc/rfc4180.html#section-2"
+    },
+    {
+      "title": "WHATWG Encoding: TextEncoder",
+      "url": "https://encoding.spec.whatwg.org/#interface-textencoder"
+    },
+    {
+      "title": "W3C File API: Blob constructor",
+      "url": "https://www.w3.org/TR/FileAPI/#constructorBlob"
+    },
+    {
+      "title": "Chrome Developers: File System Access",
+      "url": "https://developer.chrome.com/docs/capabilities/web-apis/file-system-access"
+    },
+    {
+      "title": "WHATWG Streams: Pipes and backpressure",
+      "url": "https://streams.spec.whatwg.org/#pipe-chains"
+    }
+  ]
+}
