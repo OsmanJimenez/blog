@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../../../schemas/post.schema.json",
+  "id": "web-mercator-distorsion-area-proyecciones-equivalentes",
+  "slug": "web-mercator-distorsion-area-proyecciones-equivalentes",
+  "title": "Por qué Web Mercator distorsiona el área y qué proyección usar para comparar superficies",
+  "description": "Comprueba la distorsión de EPSG:3857 y aprende a separar navegación, medición y comparación con Equal Earth o una proyección equivalente regional.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/frontend.json",
+    "tags/architecture.json"
+  ],
+  "content": "./content.md",
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Un globo de papel se despliega en un mapa plano, con su retícula deformada.",
+    "caption": "Ilustración conceptual; no representa una proyección cartográfica exacta.",
+    "credit": "Ilustración editorial original"
+  },
+  "type": "guide",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-12-11T08:27:33-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "PROJ: Web Mercator",
+      "url": "https://proj.org/en/stable/operations/projections/webmerc.html"
+    },
+    {
+      "title": "PROJ: Equal Earth",
+      "url": "https://proj.org/en/stable/operations/projections/eqearth.html"
+    },
+    {
+      "title": "PROJ: áreas y geodésicas",
+      "url": "https://proj.org/en/stable/geodesic.html"
+    },
+    {
+      "title": "OGC: matrices de teselas, incluido WebMercatorQuad",
+      "url": "https://docs.ogc.org/is/17-083r4/17-083r4.html"
+    },
+    {
+      "title": "IETF: RFC 7946, GeoJSON",
+      "url": "https://www.rfc-editor.org/rfc/rfc7946"
+    },
+    {
+      "title": "OpenLayers: reproyección raster",
+      "url": "https://openlayers.org/doc/tutorials/raster-reprojection.html"
+    },
+    {
+      "title": "Wikimedia Commons — Mercator with Tissot’s Indicatrices of Distortion",
+      "url": "https://commons.wikimedia.org/wiki/File:Mercator_with_Tissot%27s_Indicatrices_of_Distortion.svg"
+    }
+  ]
+}

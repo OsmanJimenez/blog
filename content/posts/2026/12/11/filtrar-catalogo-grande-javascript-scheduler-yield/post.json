@@ -1,0 +1,52 @@
+{
+  "$schema": "../../../../../../schemas/post.schema.json",
+  "id": "filtrar-catalogo-grande-javascript-scheduler-yield",
+  "slug": "filtrar-catalogo-grande-javascript-scheduler-yield",
+  "title": "Cómo filtrar un catálogo grande sin bloquear el navegador",
+  "description": "Compara microtareas y cesión cooperativa para filtrar un catálogo local en JavaScript, y mide cuándo la interfaz vuelve a responder sin confundirlo con INP.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/frontend.json",
+    "tags/web-performance.json",
+    "tags/architecture.json"
+  ],
+  "content": "./content.md",
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Un tranvía azul muy largo hace esperar a un ciclista junto a las vías.",
+    "caption": "Un trabajo largo puede hacer esperar a tareas pequeñas que llegaron después.",
+    "credit": "Ilustración editorial original"
+  },
+  "type": "guide",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-12-11T08:27:33-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "HTML Standard — Event loops",
+      "url": "https://html.spec.whatwg.org/multipage/webappapis.html#event-loops"
+    },
+    {
+      "title": "Chrome Developers — Divide las tareas largas",
+      "url": "https://developer.chrome.com/docs/modern-web-guidance/guides/performance/break-up-long-tasks?hl=es"
+    },
+    {
+      "title": "web.dev — Interaction to Next Paint",
+      "url": "https://web.dev/articles/inp"
+    },
+    {
+      "title": "W3C — Long Tasks API",
+      "url": "https://www.w3.org/TR/longtasks-1/"
+    },
+    {
+      "title": "web.dev — Optimize long tasks",
+      "url": "https://web.dev/articles/optimize-long-tasks"
+    },
+    {
+      "title": "HTML Standard — Timers",
+      "url": "https://html.spec.whatwg.org/multipage/timers-and-user-prompts.html#timers"
+    }
+  ]
+}
