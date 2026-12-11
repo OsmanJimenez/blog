@@ -14,7 +14,11 @@
     "tags/developer-tools.json"
   ],
   "content": "./content.md",
-  "cover": null,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Una lupa ilumina un fragmento rojo junto a un hueco en una pila de papeles.",
+    "credit": "Ilustración editorial original"
+  },
   "type": "tutorial",
   "status": "published",
   "featured": false,

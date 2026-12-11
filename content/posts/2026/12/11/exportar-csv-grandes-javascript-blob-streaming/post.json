@@ -15,9 +15,8 @@
   "content": "./content.md",
   "cover": {
     "src": "./cover.webp",
-    "alt": "Flujo de exportación incremental: serializar filas con escape, codificarlas en bloques de bytes y esperar la escritura del destino antes de cerrar.",
-    "caption": "Con una descarga mediante Blob, el destino sigue reteniendo todos los bloques hasta crear el archivo.",
-    "credit": "Diagrama editorial original"
+    "alt": "Un rodillo de papel continuo atraviesa una prensa de latón y deposita las hojas en una bandeja.",
+    "credit": "Ilustración editorial original"
   },
   "type": "guide",
   "status": "published",
