@@ -1,0 +1,173 @@
+---
+import { ArrowRight, BookOpen, Compass, FlaskConical, Scale, Wrench } from "@lucide/astro";
+import { POST_TYPE_LABELS, type PostSummary, type PostType, type SiteConfig } from "@domain/entities";
+import { routes } from "@domain/urls";
+import PostCard from "@presentation/features/posts/PostCard.astro";
+
+export interface Props {
+  posts: readonly PostSummary[];
+  site: SiteConfig;
+  excludeIds?: ReadonlySet<string>;
+}
+
+const { posts, site, excludeIds = new Set<string>() } = Astro.props;
+
+const FORMAT_ORDER: readonly PostType[] = [
+  "tutorial",
+  "comparison",
+  "troubleshooting",
+  "guide",
+  "research",
+];
+
+const formatGroups = FORMAT_ORDER.map((type) => {
+  const allOfType = posts.filter((p) => p.type === type);
+  const fresh = allOfType.filter((p) => !excludeIds.has(p.id));
+  const picked = (fresh.length >= 4 ? fresh : [...fresh, ...allOfType.filter((p) => excludeIds.has(p.id))]).slice(0, 4);
+  return {
+    type,
+    label: POST_TYPE_LABELS[type],
+    total: allOfType.length,
+    items: picked,
+  };
+}).filter((group) => group.total >= 2);
+---
+
+{
+  formatGroups.length > 0 && (
+    <section
+      aria-labelledby="format-explorer-heading"
+      data-home-editorial-section
+      data-format-explorer
+      class="surface-card rounded-3xl p-5 sm:p-6 space-y-5 animate-soft-enter"
+    >
+      <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-primary/10 text-primary">
+            <Compass class="h-4 w-4" aria-hidden="true" />
+          </span>
+          <div>
+            <h2
+              id="format-explorer-heading"
+              class="font-heading text-lg sm:text-xl font-extrabold tracking-tight text-foreground"
+            >
+              Explorar por formato
+            </h2>
+          </div>
+        </div>
+
+        <div
+          role="tablist"
+          aria-label="Filtrar por formato editorial"
+          class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5"
+        >
+          {formatGroups.map((group, index) => (
+            <button
+              type="button"
+              role="tab"
+              id={`format-tab-${group.type}`}
+              aria-controls={`format-panel-${group.type}`}
+              aria-selected={index === 0 ? "true" : "false"}
+              data-format-tab={group.type}
+              class:list={[
+                "inline-flex h-9 shrink-0 items-center gap-2 rounded-xl px-3.5 text-xs sm:text-sm transition-all duration-200 cursor-pointer",
+                index === 0
+                  ? "bg-primary text-primary-foreground font-semibold shadow-xs"
+                  : "border border-border bg-surface-subtle text-foreground font-medium hover:border-primary/40 hover:text-primary",
+              ]}
+            >
+              {group.type === "tutorial" && <BookOpen class="h-3.5 w-3.5" aria-hidden="true" />}
+              {group.type === "comparison" && <Scale class="h-3.5 w-3.5" aria-hidden="true" />}
+              {group.type === "troubleshooting" && <Wrench class="h-3.5 w-3.5" aria-hidden="true" />}
+              {group.type === "guide" && <Compass class="h-3.5 w-3.5" aria-hidden="true" />}
+              {group.type === "research" && <FlaskConical class="h-3.5 w-3.5" aria-hidden="true" />}
+              <span>{group.label}</span>
+              <span
+                data-format-count
+                class:list={[
+                  "rounded-full px-1.5 py-0.5 text-[11px] font-semibold leading-none",
+                  index === 0
+                    ? "bg-black/20 dark:bg-white/25 text-primary-foreground"
+                    : "bg-surface text-muted",
+                ]}
+              >
+                {group.total}
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {formatGroups.map((group, index) => (
+        <div
+          id={`format-panel-${group.type}`}
+          role="tabpanel"
+          aria-labelledby={`format-tab-${group.type}`}
+          data-format-panel={group.type}
+          hidden={index !== 0}
+          class="grid gap-4 md:grid-cols-2"
+        >
+          {group.items.map((post) => (
+            <PostCard post={post} site={site} variant="compact" />
+          ))}
+        </div>
+      ))}
+
+      <div class="flex justify-end pt-1">
+        <a
+          href={routes.posts()}
+          class="group inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-primary hover:opacity-85 transition-opacity"
+        >
+          <span>Explorar catálogo completo</span>
+          <ArrowRight class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+        </a>
+      </div>
+    </section>
+  )
+}
+
+<script>
+  function initFormatExplorer() {
+    const root = document.querySelector<HTMLElement>("[data-format-explorer]");
+    if (!root) return;
+
+    const tabs = root.querySelectorAll<HTMLButtonElement>("[data-format-tab]");
+    const panels = root.querySelectorAll<HTMLElement>("[data-format-panel]");
+
+    tabs.forEach((tab) => {
+      if (tab.dataset.bound === "true") return;
+      tab.dataset.bound = "true";
+      tab.addEventListener("click", () => {
+        const target = tab.dataset.formatTab;
+        tabs.forEach((btn) => {
+          const active = btn.dataset.formatTab === target;
+          btn.setAttribute("aria-selected", String(active));
+          btn.classList.toggle("bg-primary", active);
+          btn.classList.toggle("text-primary-foreground", active);
+          btn.classList.toggle("font-semibold", active);
+          btn.classList.toggle("shadow-xs", active);
+          btn.classList.toggle("border", !active);
+          btn.classList.toggle("border-border", !active);
+          btn.classList.toggle("bg-surface-subtle", !active);
+          btn.classList.toggle("text-foreground", !active);
+          btn.classList.toggle("font-medium", !active);
+
+          const badge = btn.querySelector<HTMLElement>("[data-format-count]");
+          if (badge) {
+            badge.classList.toggle("bg-black/20", active);
+            badge.classList.toggle("dark:bg-white/25", active);
+            badge.classList.toggle("text-primary-foreground", active);
+            badge.classList.toggle("bg-surface", !active);
+            badge.classList.toggle("text-muted", !active);
+          }
+        });
+
+        panels.forEach((panel) => {
+          panel.hidden = panel.dataset.formatPanel !== target;
+        });
+      });
+    });
+  }
+
+  document.addEventListener("astro:page-load", initFormatExplorer);
+</script>

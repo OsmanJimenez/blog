@@ -14,6 +14,8 @@ import SurpriseMeWidget from "@presentation/features/home/widgets/SurpriseMeWidg
 import QuickReadsWidget from "@presentation/features/home/widgets/QuickReadsWidget.astro";
 import DiscoverTagsWidget from "@presentation/features/home/widgets/DiscoverTagsWidget.astro";
 import ResourcesWidget from "@presentation/features/home/widgets/ResourcesWidget.astro";
+import EditorialFormatTabs from "@presentation/features/home/EditorialFormatTabs.astro";
+import CategoryShowcase, { type CategoryBlock } from "@presentation/features/home/CategoryShowcase.astro";
 
 const site = editorialService.getSiteConfig();
 const [featuredPosts, allPublicPosts, categories, tags] = await Promise.all([
@@ -34,6 +36,24 @@ const recentPosts = await editorialService.getRecentPosts(
   site.posts.homeRecentLimit,
   usedInHero
 );
+const usedInTop = new Set<string>([
+  ...usedInHero,
+  ...recentPosts.map((p) => p.id),
+]);
+
+const categoryBlocks: CategoryBlock[] = categories
+  .map(({ category, postCount }) => {
+    const inCategory = allPublicPosts.filter((p) => p.category.id === category.id);
+    const fresh = inCategory.filter((p) => !usedInTop.has(p.id));
+    const picked = fresh.length >= 2 ? fresh.slice(0, 4) : inCategory.slice(0, 4);
+    return {
+      category,
+      postCount,
+      posts: picked,
+    };
+  })
+  .filter((block) => block.posts.length >= 2);
+
 const validSlugs = allPublicPosts.map((p) => p.slug);
 ---
 
@@ -201,8 +221,14 @@ const validSlugs = allPublicPosts.map((p) => p.slug);
       </aside>
     </div>
 
+    <!-- Editorial Discovery by Format (Tutorials, Comparisons, Troubleshooting, Guides, Research) -->
+    <EditorialFormatTabs posts={allPublicPosts} site={site} excludeIds={usedInTop} />
+
+    <!-- Category Editorial Showcases (Varied Rhythms: Asymmetric Spotlight, Dual Columns, 4-Col Strip) -->
+    <CategoryShowcase blocks={categoryBlocks} site={site} />
+
     <!-- Full-Width Lower Discovery Strip (eliminates dead empty space under left column!) -->
-    <div class="grid gap-5 lg:grid-cols-12 items-stretch animate-soft-enter stagger-3">
+    <div data-home-editorial-section class="grid gap-5 lg:grid-cols-12 items-stretch animate-soft-enter stagger-3">
       <div class="lg:col-span-7">
         <DiscoverTagsWidget tags={tags} />
       </div>
@@ -210,6 +236,43 @@ const validSlugs = allPublicPosts.map((p) => p.slug);
         <ResourcesWidget site={site} />
       </div>
     </div>
+
+    {
+      allPublicPosts.length > 12 && (
+        <section
+          aria-label="Archivo editorial completo"
+          data-home-editorial-section
+          class="surface-card rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 animate-soft-enter"
+        >
+          <div class="space-y-1">
+            <h2 class="font-heading text-lg sm:text-xl font-extrabold tracking-tight text-foreground">
+              Explora los {allPublicPosts.length} artículos publicados
+            </h2>
+            <p class="text-sm text-muted">
+              Filtra por categoría, etiqueta, formato o busca al instante en todo el catálogo.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <a
+              href={routes.posts()}
+              class="inline-flex h-10 items-center gap-2 rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-xs hover:opacity-90 transition-opacity"
+            >
+              <span>Ver archivo completo</span>
+              <ArrowRight class="h-4 w-4" aria-hidden="true" />
+            </a>
+            {site.features.search && (
+              <a
+                href={routes.search()}
+                class="inline-flex h-10 items-center gap-2 rounded-xl border border-border bg-surface-subtle px-4 text-sm font-semibold text-foreground hover:border-primary/40 hover:text-primary transition-colors"
+              >
+                <Search class="h-4 w-4" aria-hidden="true" />
+                <span>Buscador</span>
+              </a>
+            )}
+          </div>
+        </section>
+      )
+    }
   </Container>
 </BaseLayout>
 
@@ -239,6 +302,7 @@ const validSlugs = allPublicPosts.map((p) => p.slug);
   function initHomeDiscovery() {
     const filterButtons = document.querySelectorAll<HTMLButtonElement>("[data-home-filter]");
     const featuredSection = document.querySelector<HTMLElement>("[data-home-featured]");
+    const editorialSections = document.querySelectorAll<HTMLElement>("[data-home-editorial-section]");
     const recentGrid = document.querySelector<HTMLElement>("[data-home-recent-grid]");
     const filteredGrid = document.querySelector<HTMLElement>("[data-home-filtered-grid]");
     const feedTitle = document.querySelector<HTMLElement>("[data-home-feed-title]");
@@ -261,6 +325,9 @@ const validSlugs = allPublicPosts.map((p) => p.slug);
 
       const isAll = slug === "all";
       if (featuredSection) featuredSection.hidden = !isAll;
+      editorialSections.forEach((section) => {
+        section.hidden = !isAll;
+      });
       if (recentGrid) recentGrid.hidden = !isAll;
       if (filteredGrid) {
         filteredGrid.hidden = isAll;

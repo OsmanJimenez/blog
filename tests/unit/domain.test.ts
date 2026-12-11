@@ -3,6 +3,7 @@ import {
   buildCanonicalUrl,
   calculateReadingMetrics,
   findRelatedPosts,
+  formatPostDate,
   isActiveRoute,
   isPostPublic,
   routes,
@@ -124,5 +125,11 @@ describe("Domain publication rules", () => {
     expect(isActiveRoute("/posts/mi-post/", "/posts/")).toBe(true);
     expect(isActiveRoute("/categories/", "/")).toBe(false);
     expect(isActiveRoute("/", "/")).toBe(true);
+  });
+
+  it("formats publication dates with 24-hour time in configured timezone", () => {
+    const formatted = formatPostDate("2026-01-14T09:00:00-05:00", "es-ES", "America/Bogota");
+    expect(formatted).toContain("14 de enero de 2026");
+    expect(formatted).toContain("09:00");
   });
 });

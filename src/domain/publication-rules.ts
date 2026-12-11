@@ -102,6 +102,9 @@ export function formatPostDate(isoDate: string, locale: string, timezone: string
     year: "numeric",
     month: "long",
     day: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
     timeZone: timezone,
   }).format(date);
 }
