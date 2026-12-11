@@ -1,0 +1,44 @@
+{
+  "$schema": "../../../../../../schemas/post.schema.json",
+  "id": "indexeddb-iframe-particion-almacenamiento",
+  "slug": "indexeddb-iframe-particion-almacenamiento",
+  "title": "IndexedDB en un iframe: por qué no ves tus datos al embeber una app",
+  "description": "Diagnostica por qué IndexedDB parece vacío al abrir una app local-first en un iframe y decide cuándo abrirla directamente o transferir los datos.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/frontend.json",
+    "tags/offline-first.json",
+    "tags/privacy.json",
+    "tags/architecture.json"
+  ],
+  "content": "./content.md",
+  "cover": null,
+  "type": "troubleshooting",
+  "status": "draft",
+  "featured": false,
+  "publishedAt": null,
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "Chrome — Storage Partitioning",
+      "url": "https://privacysandbox.google.com/cookies/storage-partitioning"
+    },
+    {
+      "title": "W3C — Indexed Database API 3.0",
+      "url": "https://w3c.github.io/IndexedDB/"
+    },
+    {
+      "title": "WHATWG — Storage Standard",
+      "url": "https://storage.spec.whatwg.org/"
+    },
+    {
+      "title": "WHATWG HTML — Cross-document messaging",
+      "url": "https://html.spec.whatwg.org/multipage/web-messaging.html#crossDocumentMessages"
+    },
+    {
+      "title": "Orbit — Configuración de Trazena",
+      "url": "https://github.com/OsmanJimenez/Orbit/blob/main/public/registry/products/trazena.json"
+    }
+  ]
+}
