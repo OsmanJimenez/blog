@@ -1,0 +1,7 @@
+{
+  "$schema": "../../schemas/tag.schema.json",
+  "id": "security",
+  "slug": "seguridad",
+  "name": "Seguridad Web",
+  "description": "Certificados TLS, CORS, verificación criptográfica y diagnóstico seguro en la web."
+}

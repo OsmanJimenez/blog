@@ -1,0 +1,44 @@
+{
+  "$schema": "../../../../../../schemas/post.schema.json",
+  "id": "ejecutar-ia-local-ollama-lm-studio-windows",
+  "slug": "ejecutar-ia-local-ollama-lm-studio-windows",
+  "title": "Cómo ejecutar inteligencia artificial localmente con Ollama y LM Studio",
+  "description": "Guía práctica para ejecutar IA en local en Windows con Ollama y LM Studio: requisitos de RAM y VRAM, cuantización GGUF, CPU vs GPU y comandos clave.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/artificial-intelligence.json",
+  "tags": [
+    "tags/local-ai.json",
+    "tags/llm.json",
+    "tags/privacy.json",
+    "tags/open-source.json"
+  ],
+  "content": "./content.md",
+  "cover": null,
+  "type": "guide",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-06-18T11:00:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "Ollama — Official Windows Documentation & CLI",
+      "url": "https://ollama.com/download/windows"
+    },
+    {
+      "title": "Ollama — GitHub Repository & Environment Variables",
+      "url": "https://github.com/ollama/ollama"
+    },
+    {
+      "title": "LM Studio — Official Documentation",
+      "url": "https://lmstudio.ai/docs"
+    },
+    {
+      "title": "LM Studio — lms CLI Reference",
+      "url": "https://lmstudio.ai/docs/cli"
+    },
+    {
+      "title": "llama.cpp — GGUF Quantization & Inference Engine",
+      "url": "https://github.com/ggml-org/llama.cpp"
+    }
+  ]
+}

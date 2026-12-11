@@ -1,0 +1,7 @@
+{
+  "$schema": "../../schemas/tag.schema.json",
+  "id": "privacy",
+  "slug": "privacidad",
+  "name": "Privacidad",
+  "description": "Herramientas locales y prácticas técnicas para reducir la exposición de datos personales."
+}

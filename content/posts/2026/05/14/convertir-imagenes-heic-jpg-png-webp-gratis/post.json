@@ -1,0 +1,43 @@
+{
+  "$schema": "../../../../../../schemas/post.schema.json",
+  "id": "convertir-imagenes-heic-jpg-png-webp-gratis",
+  "slug": "convertir-imagenes-heic-jpg-png-webp-gratis",
+  "title": "Cómo convertir imágenes HEIC a JPG, PNG o WebP gratuitamente",
+  "description": "Guía práctica para convertir fotos HEIC a JPG, PNG o WebP gratis y sin subir tus archivos: métodos locales en Windows, Android, navegador y lotes con EXIF.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/digital-tools.json",
+  "tags": [
+    "tags/multimedia.json",
+    "tags/privacy.json",
+    "tags/android.json"
+  ],
+  "content": "./content.md",
+  "cover": null,
+  "type": "guide",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-05-14T08:45:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "ImageMagick — Official Documentation & Downloads",
+      "url": "https://imagemagick.org/"
+    },
+    {
+      "title": "XnView — XnConvert Free Batch Image Converter",
+      "url": "https://www.xnview.com/"
+    },
+    {
+      "title": "Image Toolbox (Android) — Official GitHub Repository",
+      "url": "https://github.com/T8RIN/ImageToolbox"
+    },
+    {
+      "title": "Image Toolbox — F-Droid Package Page",
+      "url": "https://f-droid.org/packages/ru.tech.imageresizershrinker/"
+    },
+    {
+      "title": "Squoosh — Client-Side Image Compressor & Converter",
+      "url": "https://squoosh.app/"
+    }
+  ]
+}

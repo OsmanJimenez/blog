@@ -1,0 +1,7 @@
+{
+  "$schema": "../../schemas/tag.schema.json",
+  "id": "diagrams",
+  "slug": "diagramas",
+  "name": "Diagramas",
+  "description": "Herramientas de diagramación técnica y documentación visual de arquitectura de software."
+}

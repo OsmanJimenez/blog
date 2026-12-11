@@ -1,0 +1,7 @@
+{
+  "$schema": "../../schemas/tag.schema.json",
+  "id": "dns",
+  "slug": "dns",
+  "name": "DNS y Dominios",
+  "description": "Configuración de registros DNS, dominios personalizados, HTTPS y resolución de errores de red."
+}

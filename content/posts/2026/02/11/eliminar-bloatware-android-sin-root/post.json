@@ -1,0 +1,43 @@
+{
+  "$schema": "../../../../../../schemas/post.schema.json",
+  "id": "eliminar-bloatware-android-sin-root",
+  "slug": "eliminar-bloatware-android-sin-root",
+  "title": "Cómo eliminar aplicaciones preinstaladas de Android sin root",
+  "description": "Elimina apps preinstaladas y bloatware en Android sin root usando ADB, Universal Android Debloater Next Generation o Canta con Shizuku de forma reversible.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/digital-tools.json",
+  "tags": [
+    "tags/android.json",
+    "tags/open-source.json",
+    "tags/privacy.json"
+  ],
+  "content": "./content.md",
+  "cover": null,
+  "type": "tutorial",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-02-11T08:30:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "Android Developers — Android Debug Bridge (adb)",
+      "url": "https://developer.android.com/tools/adb"
+    },
+    {
+      "title": "Universal Android Debloater Next Generation (GitHub)",
+      "url": "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation"
+    },
+    {
+      "title": "Canta — Uninstall system apps without root (GitHub)",
+      "url": "https://github.com/samolego/Canta"
+    },
+    {
+      "title": "Shizuku — Use system APIs directly with ADB privileges (GitHub)",
+      "url": "https://github.com/RikkaApps/Shizuku"
+    },
+    {
+      "title": "Android Open Source Project — Multi-User Package Management",
+      "url": "https://source.android.com/docs/devices/admin/multi-user"
+    }
+  ]
+}

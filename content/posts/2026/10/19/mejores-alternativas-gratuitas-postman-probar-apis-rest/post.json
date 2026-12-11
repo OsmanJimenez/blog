@@ -1,0 +1,48 @@
+{
+  "$schema": "../../../../../../schemas/post.schema.json",
+  "id": "mejores-alternativas-gratuitas-postman-probar-apis-rest",
+  "slug": "mejores-alternativas-gratuitas-postman-probar-apis-rest",
+  "title": "Las mejores alternativas gratuitas a Postman para probar APIs REST",
+  "description": "Comparativa técnica de alternativas gratuitas a Postman: Bruno, Hoppscotch, Insomnia, Yaak, Hurl y REST Client de VS Code, con enfoque en Git y privacidad.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/developer-tools.json",
+    "tags/api-design.json",
+    "tags/open-source.json",
+    "tags/privacy.json"
+  ],
+  "content": "./content.md",
+  "cover": null,
+  "type": "comparison",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-10-19T09:15:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "Bruno — Fast and Git-Friendly Open Source API Client",
+      "url": "https://www.usebruno.com/"
+    },
+    {
+      "title": "Hoppscotch — Open Source API Development Ecosystem",
+      "url": "https://hoppscotch.com/"
+    },
+    {
+      "title": "Insomnia — Collaborative API Design and Testing Client (Scratch Pad)",
+      "url": "https://docs.insomnia.rest/insomnia/scratch-pad"
+    },
+    {
+      "title": "Yaak — The most intuitive API client (GitHub & Docs)",
+      "url": "https://yaak.app/"
+    },
+    {
+      "title": "Hurl — Run and Test HTTP Requests with plain text",
+      "url": "https://hurl.dev/"
+    },
+    {
+      "title": "VS Code REST Client Extension (Huachao Mao)",
+      "url": "https://marketplace.visualstudio.com/items?itemName=humao.rest-client"
+    }
+  ]
+}

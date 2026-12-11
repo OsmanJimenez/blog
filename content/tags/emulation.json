@@ -1,0 +1,7 @@
+{
+  "$schema": "../../schemas/tag.schema.json",
+  "id": "emulation",
+  "slug": "emulacion",
+  "name": "Emulación",
+  "description": "Emuladores de consolas, compatibilidad de mandos y rendimiento en hardware móvil."
+}

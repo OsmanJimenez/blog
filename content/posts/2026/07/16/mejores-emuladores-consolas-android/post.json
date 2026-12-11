@@ -1,0 +1,51 @@
+{
+  "$schema": "../../../../../../schemas/post.schema.json",
+  "id": "mejores-emuladores-consolas-android",
+  "slug": "mejores-emuladores-consolas-android",
+  "title": "Los mejores emuladores de consolas para Android",
+  "description": "Guía actualizada de emuladores de consolas para Android: RetroArch, PPSSPP, Dolphin, DuckStation, NetherSX2, Azahar, melonDS, requisitos, mandos y frontends.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/digital-tools.json",
+  "tags": [
+    "tags/android.json",
+    "tags/emulation.json",
+    "tags/open-source.json"
+  ],
+  "content": "./content.md",
+  "cover": null,
+  "type": "guide",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-07-16T14:00:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "RetroArch — Official Libretro Frontend",
+      "url": "https://www.retroarch.com/"
+    },
+    {
+      "title": "PPSSPP — Official PSP Emulator",
+      "url": "https://www.ppsspp.org/"
+    },
+    {
+      "title": "Dolphin Emulator — GameCube and Wii Emulator",
+      "url": "https://dolphin-emu.org/"
+    },
+    {
+      "title": "DuckStation — PlayStation 1 Emulator",
+      "url": "https://www.duckstation.org/"
+    },
+    {
+      "title": "Azahar Emulator — Open-Source Nintendo 3DS Emulator",
+      "url": "https://azahar-emu.org/"
+    },
+    {
+      "title": "melonDS — Nintendo DS and DSi Emulator",
+      "url": "https://melonds.kuribo64.net/"
+    },
+    {
+      "title": "ES-DE — EmulationStation Desktop Edition",
+      "url": "https://es-de.org/"
+    }
+  ]
+}

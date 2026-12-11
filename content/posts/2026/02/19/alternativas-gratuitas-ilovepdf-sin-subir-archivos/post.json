@@ -1,0 +1,48 @@
+{
+  "$schema": "../../../../../../schemas/post.schema.json",
+  "id": "alternativas-gratuitas-ilovepdf-sin-subir-archivos",
+  "slug": "alternativas-gratuitas-ilovepdf-sin-subir-archivos",
+  "title": "Alternativas gratuitas a iLovePDF que funcionan sin subir documentos a Internet",
+  "description": "Comparativa técnica de alternativas gratuitas a iLovePDF que procesan documentos localmente: Stirling-PDF, PDF24, PDF Arranger, BentoPDF, PDFgear y QPDF.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/digital-tools.json",
+  "tags": [
+    "tags/pdf.json",
+    "tags/privacy.json",
+    "tags/open-source.json",
+    "tags/webassembly.json"
+  ],
+  "content": "./content.md",
+  "cover": null,
+  "type": "comparison",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-02-19T09:30:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "Stirling-PDF — Official GitHub Repository",
+      "url": "https://github.com/Stirling-Tools/Stirling-PDF"
+    },
+    {
+      "title": "PDF24 Tools & Creator — Official Website",
+      "url": "https://tools.pdf24.org/"
+    },
+    {
+      "title": "PDF Arranger — Official GitHub Repository",
+      "url": "https://github.com/pdfarranger/pdfarranger"
+    },
+    {
+      "title": "BentoPDF — Client-Side Privacy-First PDF Toolkit",
+      "url": "https://www.bentopdf.com/"
+    },
+    {
+      "title": "PDFgear — Free Offline PDF Software",
+      "url": "https://www.pdfgear.com/"
+    },
+    {
+      "title": "QPDF — Official Documentation",
+      "url": "https://qpdf.readthedocs.io/"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "$schema": "../../schemas/tag.schema.json",
+  "id": "pdf",
+  "slug": "pdf",
+  "name": "PDF",
+  "description": "Edición, compresión y procesamiento de documentos PDF de forma segura."
+}

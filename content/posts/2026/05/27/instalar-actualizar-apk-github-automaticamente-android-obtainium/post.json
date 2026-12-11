@@ -1,0 +1,43 @@
+{
+  "$schema": "../../../../../../schemas/post.schema.json",
+  "id": "instalar-actualizar-apk-github-automaticamente-android-obtainium",
+  "slug": "instalar-actualizar-apk-github-automaticamente-android-obtainium",
+  "title": "Cómo instalar y actualizar aplicaciones de GitHub automáticamente en Android",
+  "description": "Aprende a instalar y actualizar aplicaciones open source desde GitHub en Android con Obtainium, filtros de arquitectura ARM y actualizaciones en segundo plano.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/digital-tools.json",
+  "tags": [
+    "tags/android.json",
+    "tags/open-source.json",
+    "tags/privacy.json"
+  ],
+  "content": "./content.md",
+  "cover": null,
+  "type": "tutorial",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-05-27T09:20:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "Obtainium — Get Android App Updates Straight From the Source (GitHub)",
+      "url": "https://github.com/ImranR98/Obtainium"
+    },
+    {
+      "title": "Seal — Video/Audio Downloader for Android based on yt-dlp (GitHub)",
+      "url": "https://github.com/JunkFood02/Seal"
+    },
+    {
+      "title": "NewPipe — Lightweight YouTube frontend for Android (GitHub)",
+      "url": "https://github.com/TeamNewPipe/NewPipe"
+    },
+    {
+      "title": "Breezy Weather — Material Design Weather App (GitHub)",
+      "url": "https://github.com/breezy-weather/breezy-weather"
+    },
+    {
+      "title": "Kiwix for Android — Offline Wikipedia and Educational Content (GitHub)",
+      "url": "https://github.com/kiwix/kiwix-android"
+    }
+  ]
+}

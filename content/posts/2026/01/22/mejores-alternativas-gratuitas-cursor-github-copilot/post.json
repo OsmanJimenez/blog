@@ -1,0 +1,52 @@
+{
+  "$schema": "../../../../../../schemas/post.schema.json",
+  "id": "mejores-alternativas-gratuitas-cursor-github-copilot",
+  "slug": "mejores-alternativas-gratuitas-cursor-github-copilot",
+  "title": "Las mejores alternativas gratuitas a Cursor y GitHub Copilot",
+  "description": "Comparativa técnica de alternativas gratuitas a Cursor y GitHub Copilot: planes freemium, extensiones open source BYOK y agentes locales sin suscripción.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/artificial-intelligence.json",
+  "tags": [
+    "tags/ai-workflows.json",
+    "tags/developer-tools.json",
+    "tags/open-source.json",
+    "tags/llm.json"
+  ],
+  "content": "./content.md",
+  "cover": null,
+  "type": "comparison",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-01-22T09:15:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "GitHub Docs — About GitHub Copilot Free",
+      "url": "https://docs.github.com/en/copilot/managing-copilot/managing-copilot-as-an-individual-subscriber/about-github-copilot-free"
+    },
+    {
+      "title": "Cline — Official GitHub Repository",
+      "url": "https://github.com/cline/cline"
+    },
+    {
+      "title": "Continue — Official Documentation",
+      "url": "https://docs.continue.dev"
+    },
+    {
+      "title": "Aider — AI Pair Programming in Your Terminal",
+      "url": "https://aider.chat"
+    },
+    {
+      "title": "Zed — Official Editor Documentation",
+      "url": "https://zed.dev/docs"
+    },
+    {
+      "title": "Google Cloud — Gemini Code Assist Overview",
+      "url": "https://cloud.google.com/gemini/docs/codeassist/overview"
+    },
+    {
+      "title": "OpenCode — Official Documentation",
+      "url": "https://opencode.ai/docs"
+    }
+  ]
+}

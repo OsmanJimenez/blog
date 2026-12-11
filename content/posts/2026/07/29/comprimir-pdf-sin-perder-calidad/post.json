@@ -1,0 +1,43 @@
+{
+  "$schema": "../../../../../../schemas/post.schema.json",
+  "id": "comprimir-pdf-sin-perder-calidad",
+  "slug": "comprimir-pdf-sin-perder-calidad",
+  "title": "Cómo comprimir un PDF sin perder demasiada calidad",
+  "description": "Aprende cómo comprimir un PDF sin arruinar su legibilidad: qué ocupa espacio dentro del archivo, Ghostscript, QPDF, PDF24, Stirling-PDF y límites físicos.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/digital-tools.json",
+  "tags": [
+    "tags/pdf.json",
+    "tags/privacy.json",
+    "tags/open-source.json"
+  ],
+  "content": "./content.md",
+  "cover": null,
+  "type": "guide",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-07-29T11:15:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "Ghostscript — Official Documentation (pdfwrite & PDFSETTINGS)",
+      "url": "https://ghostscript.readthedocs.io/"
+    },
+    {
+      "title": "QPDF — Official Manual (Stream Compression & Object Streams)",
+      "url": "https://qpdf.readthedocs.io/"
+    },
+    {
+      "title": "OCRmyPDF — Official Documentation (PDF Optimization & JBIG2)",
+      "url": "https://ocrmypdf.readthedocs.io/"
+    },
+    {
+      "title": "PDF24 Creator — Official Offline PDF Toolkit",
+      "url": "https://tools.pdf24.org/"
+    },
+    {
+      "title": "Stirling-PDF — Official GitHub Repository",
+      "url": "https://github.com/Stirling-Tools/Stirling-PDF"
+    }
+  ]
+}

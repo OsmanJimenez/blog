@@ -1,0 +1,48 @@
+{
+  "$schema": "../../../../../../schemas/post.schema.json",
+  "id": "crear-diagramas-arquitectura-software-gratis",
+  "slug": "crear-diagramas-arquitectura-software-gratis",
+  "title": "Cómo crear diagramas de arquitectura de software gratis",
+  "description": "Guía práctica de herramientas gratuitas para diagramas de arquitectura: diagrams.net, Mermaid, Excalidraw, PlantUML, Structurizr y D2 con ejemplos reales.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/architecture.json",
+    "tags/diagrams.json",
+    "tags/developer-tools.json",
+    "tags/open-source.json"
+  ],
+  "content": "./content.md",
+  "cover": null,
+  "type": "guide",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-11-11T10:00:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "diagrams.net (draw.io) — Free Online Diagram Software",
+      "url": "https://www.diagrams.net/"
+    },
+    {
+      "title": "Mermaid — JavaScript based diagramming and charting tool",
+      "url": "https://mermaid.js.org/"
+    },
+    {
+      "title": "Excalidraw — Virtual whiteboard for sketching hand-drawn like diagrams",
+      "url": "https://excalidraw.com/"
+    },
+    {
+      "title": "PlantUML — Open-source tool to draw UML diagrams from plain text",
+      "url": "https://plantuml.com/"
+    },
+    {
+      "title": "Structurizr DSL — Diagrams as code for the C4 model",
+      "url": "https://docs.structurizr.com/dsl"
+    },
+    {
+      "title": "D2 — Modern Diagram Scripting Language",
+      "url": "https://d2lang.com/"
+    }
+  ]
+}

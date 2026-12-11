@@ -1,0 +1,43 @@
+{
+  "$schema": "../../../../../../schemas/post.schema.json",
+  "id": "solucionar-err-cert-authority-invalid-certificados-ssl",
+  "slug": "solucionar-err-cert-authority-invalid-certificados-ssl",
+  "title": "Cómo solucionar ERR_CERT_AUTHORITY_INVALID y errores de certificados SSL",
+  "description": "Diagnóstico práctico de ERR_CERT_AUTHORITY_INVALID: cadenas intermedias incompletas, certificados autofirmados, mkcert local, proxies corporativos y OpenSSL.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/infrastructure.json",
+  "tags": [
+    "tags/security.json",
+    "tags/dns.json",
+    "tags/developer-tools.json"
+  ],
+  "content": "./content.md",
+  "cover": null,
+  "type": "troubleshooting",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-03-24T09:10:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "Let's Encrypt — Chains of Trust",
+      "url": "https://letsencrypt.org/certificates/"
+    },
+    {
+      "title": "OpenSSL Documentation — openssl-s_client",
+      "url": "https://docs.openssl.org/master/man1/openssl-s_client/"
+    },
+    {
+      "title": "mkcert — A simple zero-config tool to make locally trusted development certificates",
+      "url": "https://github.com/FiloSottile/mkcert"
+    },
+    {
+      "title": "Mozilla — Server Side TLS Guidelines",
+      "url": "https://wiki.mozilla.org/Security/Server_Side_TLS"
+    },
+    {
+      "title": "Chrome Root Program Policy",
+      "url": "https://www.chromium.org/Home/chromium-security/root-ca-policy/"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "$schema": "../../../../../../schemas/post.schema.json",
+  "id": "configurar-dominio-personalizado-cloudflare-github-pages",
+  "slug": "configurar-dominio-personalizado-cloudflare-github-pages",
+  "title": "Cómo configurar un dominio personalizado de Cloudflare con GitHub Pages",
+  "description": "Tutorial paso a paso para conectar un dominio de Cloudflare a GitHub Pages con registros A, AAAA y CNAME, verificación TXT, archivo CNAME y HTTPS Full Strict.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/infrastructure.json",
+  "tags": [
+    "tags/cloudflare.json",
+    "tags/github-pages.json",
+    "tags/dns.json",
+    "tags/security.json"
+  ],
+  "content": "./content.md",
+  "cover": null,
+  "type": "tutorial",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-06-03T09:30:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "GitHub Docs — Managing a custom domain for your GitHub Pages site",
+      "url": "https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site"
+    },
+    {
+      "title": "GitHub Docs — Verifying your custom domain for GitHub Pages",
+      "url": "https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-your-github-pages-site"
+    },
+    {
+      "title": "GitHub Docs — Troubleshooting custom domains and GitHub Pages",
+      "url": "https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/troubleshooting-custom-domains-and-github-pages"
+    },
+    {
+      "title": "Cloudflare Docs — Encryption modes (Flexible, Full, Full Strict)",
+      "url": "https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/"
+    },
+    {
+      "title": "Cloudflare Docs — Manage DNS records",
+      "url": "https://developers.cloudflare.com/dns/manage-dns-records/how-to/create-dns-records/"
+    }
+  ]
+}

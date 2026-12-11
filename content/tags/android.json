@@ -1,0 +1,7 @@
+{
+  "$schema": "../../schemas/tag.schema.json",
+  "id": "android",
+  "slug": "android",
+  "name": "Android",
+  "description": "Guías técnicas, optimización, tiendas alternativas y utilidades para dispositivos Android."
+}

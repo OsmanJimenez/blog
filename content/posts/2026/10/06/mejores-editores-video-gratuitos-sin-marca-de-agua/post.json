@@ -1,0 +1,47 @@
+{
+  "$schema": "../../../../../../schemas/post.schema.json",
+  "id": "mejores-editores-video-gratuitos-sin-marca-de-agua",
+  "slug": "mejores-editores-video-gratuitos-sin-marca-de-agua",
+  "title": "Los mejores editores de video gratuitos sin marcas de agua",
+  "description": "Comparativa actualizada de editores de video gratuitos sin marca de agua para PC, web y Android: DaVinci Resolve, Kdenlive, Shotcut, Clipchamp, CapCut y VN.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/digital-tools.json",
+  "tags": [
+    "tags/multimedia.json",
+    "tags/open-source.json",
+    "tags/android.json"
+  ],
+  "content": "./content.md",
+  "cover": null,
+  "type": "comparison",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-10-06T09:00:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "Blackmagic Design — DaVinci Resolve Official Page",
+      "url": "https://www.blackmagicdesign.com/products/davinciresolve"
+    },
+    {
+      "title": "Kdenlive — Free and Open Source Video Editor",
+      "url": "https://kdenlive.org/"
+    },
+    {
+      "title": "Shotcut — Free, Open Source, Cross-Platform Video Editor",
+      "url": "https://www.shotcut.org/"
+    },
+    {
+      "title": "OpenShot Video Editor — Official Website",
+      "url": "https://www.openshot.org/"
+    },
+    {
+      "title": "Microsoft Clipchamp — Official Video Editor",
+      "url": "https://www.microsoft.com/en-us/microsoft-365/clipchamp"
+    },
+    {
+      "title": "VN Video Editor (VlogNow) — Official Website",
+      "url": "https://vlognow.me/"
+    }
+  ]
+}

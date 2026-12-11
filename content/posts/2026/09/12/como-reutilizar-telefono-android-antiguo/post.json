@@ -1,0 +1,47 @@
+{
+  "$schema": "../../../../../../schemas/post.schema.json",
+  "id": "como-reutilizar-telefono-android-antiguo",
+  "slug": "como-reutilizar-telefono-android-antiguo",
+  "title": "Cómo reutilizar un teléfono Android antiguo con proyectos prácticos",
+  "description": "Proyectos prácticos para reutilizar un teléfono Android antiguo: panel domótico, cámara IP, reproductor multimedia, servidor Termux, emulación y pruebas web.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/digital-tools.json",
+  "tags": [
+    "tags/android.json",
+    "tags/open-source.json",
+    "tags/privacy.json"
+  ],
+  "content": "./content.md",
+  "cover": null,
+  "type": "guide",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-09-12T10:00:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "Home Assistant — Companion App & Mobile App Integration",
+      "url": "https://www.home-assistant.io/integrations/mobile_app/"
+    },
+    {
+      "title": "Fully Kiosk Browser & App Lockdown",
+      "url": "https://www.fully-kiosk.com/"
+    },
+    {
+      "title": "Termux — Terminal Emulator and Linux Environment for Android (GitHub)",
+      "url": "https://github.com/termux/termux-app"
+    },
+    {
+      "title": "KDE Connect — Cross-Device Integration",
+      "url": "https://kdeconnect.kde.org/"
+    },
+    {
+      "title": "Jellyfin — Free Software Media System",
+      "url": "https://jellyfin.org/"
+    },
+    {
+      "title": "Chrome DevTools — Remote Debug Android Devices",
+      "url": "https://developer.chrome.com/docs/devtools/remote-debugging/"
+    }
+  ]
+}

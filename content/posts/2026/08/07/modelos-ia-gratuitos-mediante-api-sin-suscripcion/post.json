@@ -1,0 +1,48 @@
+{
+  "$schema": "../../../../../../schemas/post.schema.json",
+  "id": "modelos-ia-gratuitos-mediante-api-sin-suscripcion",
+  "slug": "modelos-ia-gratuitos-mediante-api-sin-suscripcion",
+  "title": "Cómo utilizar modelos de IA gratuitos mediante API sin pagar una suscripción",
+  "description": "Directorio comparativo de APIs gratuitas de IA sin tarjeta: Google AI Studio, Groq, Cerebras, OpenRouter, GitHub Models y Mistral con ejemplos TypeScript.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/artificial-intelligence.json",
+  "tags": [
+    "tags/llm.json",
+    "tags/api-design.json",
+    "tags/typescript.json",
+    "tags/ai-workflows.json"
+  ],
+  "content": "./content.md",
+  "cover": null,
+  "type": "comparison",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-08-07T09:45:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "Google AI for Developers — Gemini API OpenAI Compatibility",
+      "url": "https://ai.google.dev/gemini-api/docs/openai"
+    },
+    {
+      "title": "GroqCloud — Official Rate Limits & API Documentation",
+      "url": "https://console.groq.com/docs/rate-limits"
+    },
+    {
+      "title": "Cerebras Inference — Official Developer Documentation",
+      "url": "https://inference-docs.cerebras.ai/"
+    },
+    {
+      "title": "OpenRouter — Official API Documentation & Free Models",
+      "url": "https://openrouter.ai/docs"
+    },
+    {
+      "title": "GitHub Docs — Prototyping with AI Models (GitHub Models)",
+      "url": "https://docs.github.com/en/github-models"
+    },
+    {
+      "title": "Mistral AI — La Plateforme API Documentation",
+      "url": "https://docs.mistral.ai/"
+    }
+  ]
+}

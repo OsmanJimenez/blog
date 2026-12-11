@@ -1,0 +1,7 @@
+{
+  "$schema": "../../schemas/tag.schema.json",
+  "id": "llm",
+  "slug": "llm",
+  "name": "Modelos LLM",
+  "description": "Modelos grandes de lenguaje para programación, razonamiento y asistentes técnicos."
+}

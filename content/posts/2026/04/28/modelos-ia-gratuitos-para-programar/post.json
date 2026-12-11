@@ -1,0 +1,52 @@
+{
+  "$schema": "../../../../../../schemas/post.schema.json",
+  "id": "modelos-ia-gratuitos-para-programar",
+  "slug": "modelos-ia-gratuitos-para-programar",
+  "title": "Modelos de inteligencia artificial gratuitos para programar: cuáles merece la pena utilizar",
+  "description": "Análisis técnico de modelos de IA gratuitos para programar: Qwen, DeepSeek, Devstral, Codestral, Gemini y Llama según benchmarks, contexto y uso local o API.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/artificial-intelligence.json",
+  "tags": [
+    "tags/llm.json",
+    "tags/ai-workflows.json",
+    "tags/open-source.json",
+    "tags/local-ai.json"
+  ],
+  "content": "./content.md",
+  "cover": null,
+  "type": "research",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-04-28T09:00:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "SWE-bench — Official Leaderboards (Verified, Lite & Full)",
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "title": "LiveCodeBench — Contamination-Free Code Evaluation",
+      "url": "https://livecodebench.github.io/"
+    },
+    {
+      "title": "Aider — Polyglot LLM Coding Leaderboards",
+      "url": "https://aider.chat/docs/leaderboards/"
+    },
+    {
+      "title": "Qwen2.5-Coder Technical Report — arXiv",
+      "url": "https://arxiv.org/abs/2409.12186"
+    },
+    {
+      "title": "Mistral AI — Devstral Announcement & Evaluation",
+      "url": "https://mistral.ai/news/devstral"
+    },
+    {
+      "title": "DeepSeek — Official GitHub Organization",
+      "url": "https://github.com/deepseek-ai"
+    },
+    {
+      "title": "Google AI for Developers — Gemini API Models",
+      "url": "https://ai.google.dev/gemini-api/docs/models"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "$schema": "../../../../../../schemas/post.schema.json",
+  "id": "instalar-configurar-opencode-programar-ia",
+  "slug": "instalar-configurar-opencode-programar-ia",
+  "title": "Cómo instalar y configurar OpenCode para programar con inteligencia artificial",
+  "description": "Tutorial práctico para instalar OpenCode en Linux, macOS y Windows, configurar opencode.json, conectar modelos gratuitos, definir permisos y usar AGENTS.md.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/artificial-intelligence.json",
+  "tags": [
+    "tags/ai-workflows.json",
+    "tags/developer-tools.json",
+    "tags/open-source.json",
+    "tags/llm.json"
+  ],
+  "content": "./content.md",
+  "cover": null,
+  "type": "tutorial",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-03-05T10:30:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "OpenCode — Official Documentation",
+      "url": "https://opencode.ai/docs"
+    },
+    {
+      "title": "Anomaly — OpenCode GitHub Repository",
+      "url": "https://github.com/anomalyco/opencode"
+    },
+    {
+      "title": "OpenCode — Official Downloads",
+      "url": "https://opencode.ai/download"
+    },
+    {
+      "title": "OpenCode — JSON Configuration Schema",
+      "url": "https://opencode.ai/config.json"
+    },
+    {
+      "title": "Ollama — Official Documentation",
+      "url": "https://ollama.com"
+    }
+  ]
+}

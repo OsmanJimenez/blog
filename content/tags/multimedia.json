@@ -1,0 +1,7 @@
+{
+  "$schema": "../../schemas/tag.schema.json",
+  "id": "multimedia",
+  "slug": "multimedia",
+  "name": "Multimedia",
+  "description": "Conversión de imágenes, edición de video y procesamiento audiovisual con herramientas gratuitas."
+}

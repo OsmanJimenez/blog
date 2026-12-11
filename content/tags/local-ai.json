@@ -1,0 +1,7 @@
+{
+  "$schema": "../../schemas/tag.schema.json",
+  "id": "local-ai",
+  "slug": "ia-local",
+  "name": "IA Local",
+  "description": "Ejecución privada de modelos de inteligencia artificial en hardware propio."
+}

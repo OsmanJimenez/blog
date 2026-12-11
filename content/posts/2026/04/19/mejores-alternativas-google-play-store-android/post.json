@@ -1,0 +1,48 @@
+{
+  "$schema": "../../../../../../schemas/post.schema.json",
+  "id": "mejores-alternativas-google-play-store-android",
+  "slug": "mejores-alternativas-google-play-store-android",
+  "title": "Las mejores alternativas a Google Play Store para Android",
+  "description": "Comparativa técnica de alternativas a Google Play Store: F-Droid, Aurora Store, Obtainium, Droid-ify y Accrescent, analizando firmas, origen y seguridad.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/digital-tools.json",
+  "tags": [
+    "tags/android.json",
+    "tags/open-source.json",
+    "tags/privacy.json",
+    "tags/security.json"
+  ],
+  "content": "./content.md",
+  "cover": null,
+  "type": "comparison",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-04-19T10:15:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "F-Droid — Free and Open Source Android App Repository",
+      "url": "https://f-droid.org/"
+    },
+    {
+      "title": "Aurora OSS — Aurora Store",
+      "url": "https://auroraoss.com/"
+    },
+    {
+      "title": "Accrescent — Security-focused Android App Store",
+      "url": "https://accrescent.app/"
+    },
+    {
+      "title": "Obtainium — Get Android App Updates Straight From the Source (GitHub)",
+      "url": "https://github.com/ImranR98/Obtainium"
+    },
+    {
+      "title": "Droid-ify — F-Droid client with Material UI (GitHub)",
+      "url": "https://github.com/Iamlooker/Droid-ify"
+    },
+    {
+      "title": "Neo Store — Modern F-Droid Client (GitHub)",
+      "url": "https://github.com/NeoApplications/Neo-Store"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "$schema": "../../schemas/tag.schema.json",
+  "id": "developer-tools",
+  "slug": "herramientas-dev",
+  "name": "Herramientas Dev",
+  "description": "Editores, clientes HTTP, utilidades CLI y software de productividad para desarrolladores."
+}

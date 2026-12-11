@@ -1,0 +1,7 @@
+{
+  "$schema": "../../schemas/tag.schema.json",
+  "id": "open-source",
+  "slug": "open-source",
+  "name": "Open Source",
+  "description": "Software libre y de código abierto verificable para desarrollo y productividad."
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "../../../../../../schemas/post.schema.json",
+  "id": "solucionar-error-522-errores-frecuentes-cloudflare",
+  "slug": "solucionar-error-522-errores-frecuentes-cloudflare",
+  "title": "Cómo solucionar el error 522 y otros errores frecuentes de Cloudflare",
+  "description": "Guía de diagnóstico para el error 522 y los códigos 520, 521, 523, 524, 525 y 526 de Cloudflare: timeouts, firewalls, SSL en origen y comandos de prueba.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/infrastructure.json",
+  "tags": [
+    "tags/cloudflare.json",
+    "tags/dns.json",
+    "tags/security.json"
+  ],
+  "content": "./content.md",
+  "cover": null,
+  "type": "troubleshooting",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-08-26T10:45:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "Cloudflare Docs — Troubleshooting Cloudflare 5XX errors",
+      "url": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/"
+    },
+    {
+      "title": "Cloudflare Docs — Error 522: Connection timed out",
+      "url": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-522/"
+    },
+    {
+      "title": "Cloudflare Docs — Error 524: A timeout occurred",
+      "url": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-524/"
+    },
+    {
+      "title": "Cloudflare Docs — Error 520: Web server returns an unknown error",
+      "url": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-520/"
+    },
+    {
+      "title": "Cloudflare — Official IP Ranges",
+      "url": "https://www.cloudflare.com/ips/"
+    },
+    {
+      "title": "Cloudflare Docs — Origin CA certificates",
+      "url": "https://developers.cloudflare.com/ssl/origin-configuration/origin-ca/"
+    }
+  ]
+}

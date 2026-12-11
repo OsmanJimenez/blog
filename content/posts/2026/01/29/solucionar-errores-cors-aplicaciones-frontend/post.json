@@ -1,0 +1,47 @@
+{
+  "$schema": "../../../../../../schemas/post.schema.json",
+  "id": "solucionar-errores-cors-aplicaciones-frontend",
+  "slug": "solucionar-errores-cors-aplicaciones-frontend",
+  "title": "Cómo solucionar errores de CORS en aplicaciones frontend",
+  "description": "Guía de diagnóstico para resolver errores de CORS en frontend: solicitudes preflight OPTIONS, credenciales, proxies en Vite y cabeceras en backend.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/frontend.json",
+    "tags/security.json",
+    "tags/api-design.json"
+  ],
+  "content": "./content.md",
+  "cover": null,
+  "type": "troubleshooting",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-01-29T10:00:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "MDN Web Docs — Cross-Origin Resource Sharing (CORS)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS"
+    },
+    {
+      "title": "MDN Web Docs — CORS errors",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS/Errors"
+    },
+    {
+      "title": "MDN Web Docs — Access-Control-Allow-Credentials",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Access-Control-Allow-Credentials"
+    },
+    {
+      "title": "WHATWG Fetch Standard — CORS protocol",
+      "url": "https://fetch.spec.whatwg.org/#http-cors-protocol"
+    },
+    {
+      "title": "Vite — Server Options (server.proxy)",
+      "url": "https://vite.dev/config/server-options.html#server-proxy"
+    },
+    {
+      "title": "Hono — CORS Middleware",
+      "url": "https://hono.dev/docs/middleware/builtin/cors"
+    }
+  ]
+}
