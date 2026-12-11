@@ -13,7 +13,11 @@
     "tags/llm.json"
   ],
   "content": "./content.md",
-  "cover": null,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Varios instrumentos alternativos de escritura rodean un cuaderno en blanco.",
+    "credit": "Ilustración editorial original"
+  },
   "type": "comparison",
   "status": "published",
   "featured": false,
