@@ -12,7 +12,11 @@
     "tags/architecture.json"
   ],
   "content": "./content.md",
-  "cover": null,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "La estructura central de una maqueta de edificio se sostiene mientras se separan sus fachadas.",
+    "credit": "Ilustración editorial original"
+  },
   "type": "guide",
   "status": "published",
   "featured": true,
