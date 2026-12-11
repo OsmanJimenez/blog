@@ -12,7 +12,11 @@
     "tags/open-source.json"
   ],
   "content": "./content.md",
-  "cover": null,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Un teléfono muestra un paisaje de juego pixelado junto a controles de distintas formas.",
+    "credit": "Ilustración editorial original"
+  },
   "type": "guide",
   "status": "published",
   "featured": false,

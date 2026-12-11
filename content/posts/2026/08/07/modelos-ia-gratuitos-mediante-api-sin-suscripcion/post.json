@@ -13,7 +13,11 @@
     "tags/ai-workflows.json"
   ],
   "content": "./content.md",
-  "cover": null,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Varias máquinas de autoservicio tienen accesos distintos a una misma clase de ficha.",
+    "credit": "Ilustración editorial original"
+  },
   "type": "comparison",
   "status": "published",
   "featured": false,

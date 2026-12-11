@@ -12,7 +12,11 @@
     "tags/open-source.json"
   ],
   "content": "./content.md",
-  "cover": null,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Una prensa compacta sujeta páginas de papel, con detalles que se conservan nítidos.",
+    "credit": "Ilustración editorial original"
+  },
   "type": "guide",
   "status": "published",
   "featured": false,
