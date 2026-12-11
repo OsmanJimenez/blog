@@ -13,7 +13,11 @@
     "tags/webassembly.json"
   ],
   "content": "./content.md",
-  "cover": null,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Una caja de herramientas se abre y se convierte en un pequeño taller autónomo.",
+    "credit": "Ilustración editorial original"
+  },
   "type": "guide",
   "status": "published",
   "featured": false,
