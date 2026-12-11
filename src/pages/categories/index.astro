@@ -163,7 +163,7 @@ const breadcrumbJsonLd = buildBreadcrumbJsonLd(site, [
                       <div class="sm:col-span-5 overflow-hidden bg-surface-subtle aspect-[16/10] sm:aspect-auto">
                         {leadPost.cover ? (
                           <img
-                            src={leadPost.cover.src}
+                            src={leadPost.cover.cardSrc ?? leadPost.cover.src}
                             alt={leadPost.cover.alt}
                             width={leadPost.cover.width ?? 640}
                             height={leadPost.cover.height ?? 400}

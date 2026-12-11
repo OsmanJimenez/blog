@@ -72,7 +72,7 @@ const serializeCard = (post: PostSummary) => ({
     ? formatPostDate(post.publishedAt, site.locale, site.timezone)
     : "",
   readingMinutes: post.readingMetrics.minutes,
-  coverSrc: post.cover?.src ?? null,
+  coverSrc: post.cover?.cardSrc ?? post.cover?.src ?? null,
   coverAlt: post.cover?.alt ?? post.title,
 });
 

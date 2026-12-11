@@ -70,6 +70,7 @@ export interface PostSource {
 
 export interface PostCover {
   readonly src: string;
+  readonly cardSrc?: string;
   readonly alt: string;
   readonly caption?: string;
   readonly credit?: string;

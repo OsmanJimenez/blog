@@ -123,7 +123,7 @@ const stripBlocks = blocks.slice(3);
                     <div class="sm:col-span-5 overflow-hidden bg-surface-subtle aspect-[16/10] sm:aspect-auto">
                       {lead.cover ? (
                         <img
-                          src={lead.cover.src}
+                          src={lead.cover.cardSrc ?? lead.cover.src}
                           alt={lead.cover.alt}
                           width={lead.cover.width ?? 640}
                           height={lead.cover.height ?? 400}

@@ -175,6 +175,7 @@ export class FileContentRepository implements ContentRepository {
           cover = {
             ...parsed.cover,
             src: optimized.publicUrl,
+            cardSrc: optimized.cardUrl,
             width: optimized.width,
             height: optimized.height,
           };

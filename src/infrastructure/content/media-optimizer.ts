@@ -7,6 +7,7 @@ const ALLOWED_IMAGE_EXTENSIONS = new Set([".webp", ".png", ".jpg", ".jpeg", ".av
 
 export interface OptimizedAsset {
   readonly publicUrl: string;
+  readonly cardUrl: string;
   readonly width: number;
   readonly height: number;
 }
@@ -38,29 +39,49 @@ export async function optimizePostImage(
   const targetPath = resolve(targetDir, targetFileName);
   const publicUrl = `/media/posts/${encodeURIComponent(postSlug)}/${encodeURIComponent(targetFileName)}`;
 
-  // Reuse cached optimized asset if source has not changed
-  if (existsSync(targetPath)) {
-    const srcStat = statSync(safeSourcePath);
+  const cardFileName = `${baseName}-card.webp`;
+  const cardPath = resolve(targetDir, cardFileName);
+  const cardUrl = `/media/posts/${encodeURIComponent(postSlug)}/${encodeURIComponent(cardFileName)}`;
+
+  const srcStat = statSync(safeSourcePath);
+
+  // Reuse cached optimized assets if source has not changed
+  if (existsSync(targetPath) && existsSync(cardPath)) {
     const dstStat = statSync(targetPath);
-    if (dstStat.mtimeMs >= srcStat.mtimeMs) {
+    const cardStat = statSync(cardPath);
+    if (dstStat.mtimeMs >= srcStat.mtimeMs && cardStat.mtimeMs >= srcStat.mtimeMs) {
       const meta = await sharp(targetPath).metadata();
       return {
         publicUrl,
+        cardUrl,
         width: meta.width ?? 1200,
         height: meta.height ?? 630,
       };
     }
   }
 
-  const pipeline = sharp(safeSourcePath).rotate().resize({
-    width: 1600,
-    withoutEnlargement: true,
-  });
-
-  const info = await pipeline.webp({ quality: 82 }).toFile(targetPath);
+  const [info] = await Promise.all([
+    sharp(safeSourcePath)
+      .rotate()
+      .resize({
+        width: 1600,
+        withoutEnlargement: true,
+      })
+      .webp({ quality: 82 })
+      .toFile(targetPath),
+    sharp(safeSourcePath)
+      .rotate()
+      .resize({
+        width: 640,
+        withoutEnlargement: true,
+      })
+      .webp({ quality: 74 })
+      .toFile(cardPath),
+  ]);
 
   return {
     publicUrl,
+    cardUrl,
     width: info.width,
     height: info.height,
   };

@@ -11,7 +11,7 @@
   "identity": {
     "logo": "/identity/logo.svg",
     "favicon": "/identity/favicon.svg",
-    "socialImage": "/identity/social.svg"
+    "socialImage": "/og/home.png"
   },
   "navigation": [
     {
