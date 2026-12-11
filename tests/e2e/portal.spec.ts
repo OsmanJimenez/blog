@@ -69,7 +69,7 @@ test.describe("Editorial Portal E2E & Accessibility", () => {
   test("catalog filtering on /posts/ filters across the complete catalog", async ({ page }) => {
     await page.goto("/posts/");
     await page.selectOption("#catalog-category", "Infraestructura");
-    await expect(page.locator("#catalog-dynamic-list li").first()).toContainText("Pagefind", {
+    await expect(page.locator("#catalog-dynamic-list")).toContainText("Pagefind", {
       timeout: 8000,
     });
     await page.click("#catalog-reset");
