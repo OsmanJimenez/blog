@@ -12,7 +12,11 @@
     "tags/typescript.json"
   ],
   "content": "./content.md",
-  "cover": null,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Varias manos preparan y revisan un cuaderno en una misma mesa de edición.",
+    "credit": "Ilustración editorial original"
+  },
   "type": "research",
   "status": "published",
   "featured": false,

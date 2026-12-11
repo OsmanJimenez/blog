@@ -12,7 +12,11 @@
     "tags/cloudflare.json"
   ],
   "content": "./content.md",
-  "cover": null,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Una lupa ilumina una sola ficha en un gran archivo de tarjetas.",
+    "credit": "Ilustración editorial original"
+  },
   "type": "tutorial",
   "status": "published",
   "featured": true,
