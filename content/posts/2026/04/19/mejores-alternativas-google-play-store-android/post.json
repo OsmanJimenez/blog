@@ -13,7 +13,11 @@
     "tags/security.json"
   ],
   "content": "./content.md",
-  "cover": null,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Un teléfono descansa en el cruce de varios puestos de un mercado.",
+    "credit": "Ilustración editorial original"
+  },
   "type": "comparison",
   "status": "published",
   "featured": false,

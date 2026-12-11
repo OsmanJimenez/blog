@@ -12,7 +12,11 @@
     "tags/typescript.json"
   ],
   "content": "./content.md",
-  "cover": null,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Un brazo mecánico coloca ladrillos mientras una viga del edificio empieza a inclinarse.",
+    "credit": "Ilustración editorial original"
+  },
   "type": "opinion",
   "status": "published",
   "featured": false,
