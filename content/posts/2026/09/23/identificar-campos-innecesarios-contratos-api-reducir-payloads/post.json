@@ -13,7 +13,11 @@
     "tags/web-performance.json"
   ],
   "content": "./content.md",
-  "cover": null,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "En una mesa de embalaje se retiran piezas sobrantes para enviar una caja más pequeña.",
+    "credit": "Ilustración editorial original"
+  },
   "type": "guide",
   "status": "published",
   "featured": false,

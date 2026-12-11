@@ -13,7 +13,11 @@
     "tags/open-source.json"
   ],
   "content": "./content.md",
-  "cover": null,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Una mano traza una revisión sobre un plano rodeado de bocetos de edificios.",
+    "credit": "Ilustración editorial original"
+  },
   "type": "guide",
   "status": "published",
   "featured": false,
