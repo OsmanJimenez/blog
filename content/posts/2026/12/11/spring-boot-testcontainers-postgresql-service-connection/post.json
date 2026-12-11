@@ -1,0 +1,49 @@
+{
+  "$schema": "../../../../../../schemas/post.schema.json",
+  "id": "spring-boot-testcontainers-postgresql-service-connection",
+  "slug": "spring-boot-testcontainers-postgresql-service-connection",
+  "title": "Testcontainers con Spring Boot y PostgreSQL: pruebas de integración reales",
+  "description": "Configura PostgreSQL con Testcontainers y @ServiceConnection en Spring Boot. Comprueba un índice único parcial que los mocks no pueden validar.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/developer-tools.json"
+  ],
+  "content": "./content.md",
+  "cover": null,
+  "type": "guide",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-12-11T05:00:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "Spring Boot 3.5: Testcontainers y conexiones de servicio",
+      "url": "https://docs.spring.io/spring-boot/3.5/reference/testing/testcontainers.html"
+    },
+    {
+      "title": "Spring Boot 3.5: dependencias administradas",
+      "url": "https://docs.spring.io/spring-boot/3.5/appendix/dependency-versions/coordinates.html"
+    },
+    {
+      "title": "PostgreSQL 16: índices parciales",
+      "url": "https://www.postgresql.org/docs/16/indexes-partial.html"
+    },
+    {
+      "title": "PostgreSQL 16: índices únicos",
+      "url": "https://www.postgresql.org/docs/16/indexes-unique.html"
+    },
+    {
+      "title": "H2: gramática de CREATE INDEX",
+      "url": "https://h2database.com/html/commands.html#create_index"
+    },
+    {
+      "title": "Testcontainers: requisitos del runtime",
+      "url": "https://java.testcontainers.org/supported_docker_environment/"
+    },
+    {
+      "title": "Imagen oficial de PostgreSQL",
+      "url": "https://hub.docker.com/_/postgres"
+    }
+  ]
+}

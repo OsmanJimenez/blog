@@ -1,0 +1,40 @@
+{
+  "$schema": "../../../../../../schemas/post.schema.json",
+  "id": "pdfjs-renderizar-pdf-grandes-canvas-virtualizacion",
+  "slug": "pdfjs-renderizar-pdf-grandes-canvas-virtualizacion",
+  "title": "Cómo renderizar archivos PDF grandes con PDF.js sin llenar la memoria de canvas",
+  "description": "Construye un visor local con PDF.js: renderiza páginas visibles, cancela tareas obsoletas y limita la memoria de canvas con un presupuesto de píxeles.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/frontend.json",
+    "tags/developer-tools.json",
+    "tags/web-performance.json",
+    "tags/pdf.json"
+  ],
+  "content": "./content.md",
+  "cover": null,
+  "type": "guide",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-12-11T05:00:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "PDF.js FAQ: renderizar cien páginas y solicitudes HTTP Range",
+      "url": "https://github.com/mozilla/pdf.js/wiki/Frequently-Asked-Questions#i-want-to-render-all-100-pages-in-a-document-at-a-high-resolution-is-it-a-good-idea"
+    },
+    {
+      "title": "PDF.js: ejemplos de uso",
+      "url": "https://mozilla.github.io/pdf.js/examples/"
+    },
+    {
+      "title": "PDF.js API: RenderTask",
+      "url": "https://mozilla.github.io/pdf.js/api/draft/module-pdfjsLib-RenderTask.html"
+    },
+    {
+      "title": "PDF.js API: PDFDocumentLoadingTask",
+      "url": "https://mozilla.github.io/pdf.js/api/draft/module-pdfjsLib-PDFDocumentLoadingTask.html"
+    }
+  ]
+}

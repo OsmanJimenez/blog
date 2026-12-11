@@ -1,0 +1,47 @@
+{
+  "$schema": "../../../../../../schemas/post.schema.json",
+  "id": "nodejs-26-lts-parche-diciembre-2026-ci",
+  "slug": "nodejs-26-lts-parche-diciembre-2026-ci",
+  "title": "Node.js 26 LTS: cómo aplicar el parche de diciembre sin saltar de rama",
+  "description": "Node.js publicó 26.15.0, 24.24.0 y 22.24.0 el 9 de diciembre. Cuándo mantener tu rama, cuándo migrar a 26 y cómo verificar la imagen en CI.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/developer-tools.json",
+    "tags/architecture.json",
+    "tags/open-source.json"
+  ],
+  "content": "./content.md",
+  "cover": null,
+  "type": "article",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-12-11T05:00:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "Node.js 26.13.0: promoción de Lithium a LTS",
+      "url": "https://nodejs.org/en/blog/release/v26.13.0"
+    },
+    {
+      "title": "Node.js 26.15.0",
+      "url": "https://nodejs.org/en/blog/release/v26.15.0/"
+    },
+    {
+      "title": "Node.js 24.24.0",
+      "url": "https://nodejs.org/en/blog/release/v24.24.0"
+    },
+    {
+      "title": "Node.js 22.24.0",
+      "url": "https://nodejs.org/en/blog/release/v22.24.0"
+    },
+    {
+      "title": "Calendario del grupo de lanzamientos de Node.js",
+      "url": "https://github.com/nodejs/Release#release-schedule"
+    },
+    {
+      "title": "Docker: buenas prácticas para fijar imágenes base",
+      "url": "https://docs.docker.com/build/building/best-practices/#pin-base-image-versions"
+    }
+  ]
+}

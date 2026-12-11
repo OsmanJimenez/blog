@@ -1,0 +1,44 @@
+{
+  "$schema": "../../../../../../schemas/post.schema.json",
+  "id": "comparar-agentes-codigo-bug-frontend-playwright",
+  "slug": "comparar-agentes-codigo-bug-frontend-playwright",
+  "title": "Cómo comparar dos agentes de código con el mismo bug de frontend",
+  "description": "Diseña una comparación reproducible entre dos agentes de código: un bug de frontend, pruebas Playwright independientes y métricas de tiempo, costo y calidad.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/artificial-intelligence.json",
+  "tags": [
+    "tags/ai-workflows.json",
+    "tags/developer-tools.json",
+    "tags/frontend.json",
+    "tags/typescript.json"
+  ],
+  "content": "./content.md",
+  "cover": null,
+  "type": "tutorial",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-12-11T05:00:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "Git — git-worktree",
+      "url": "https://git-scm.com/docs/git-worktree"
+    },
+    {
+      "title": "Playwright — Browser contexts",
+      "url": "https://playwright.dev/docs/browser-contexts"
+    },
+    {
+      "title": "Playwright — Assertions",
+      "url": "https://playwright.dev/docs/test-assertions"
+    },
+    {
+      "title": "AWS Samples — Agent Cost Bench",
+      "url": "https://github.com/aws-samples/sample-agent-cost-bench"
+    },
+    {
+      "title": "WHATWG — El elemento dialog y gestión del foco",
+      "url": "https://html.spec.whatwg.org/multipage/interactive-elements.html#the-dialog-element"
+    }
+  ]
+}
