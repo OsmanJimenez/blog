@@ -1,0 +1,43 @@
+{
+  "$schema": "../../../../../../schemas/post.schema.json",
+  "id": "video-mp4-se-traba-al-importar",
+  "slug": "video-mp4-se-traba-al-importar",
+  "title": "Por qué un video MP4 se traba al importarlo y cómo comprobarlo",
+  "description": "Si tu video MP4 se traba al importarlo en CapCut u otro editor, usa FFprobe y FFmpeg para comprobar el códec, los fotogramas y la pista de audio.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/digital-tools.json",
+  "tags": ["tags/multimedia.json", "tags/developer-tools.json", "tags/android.json"],
+  "content": "./content.md",
+  "cover": null,
+  "type": "troubleshooting",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-12-10T21:22:17-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "CapCut: problemas al importar MP4",
+      "url": "https://www.capcut.com/es-es/help/can-not-import-mp4-and-jpg-files"
+    },
+    {
+      "title": "FFprobe: documentación",
+      "url": "https://ffmpeg.org/ffprobe.html"
+    },
+    {
+      "title": "FFmpeg: selección de pistas y frecuencia",
+      "url": "https://ffmpeg.org/ffmpeg.html"
+    },
+    {
+      "title": "FFmpeg: formatos y faststart",
+      "url": "https://ffmpeg.org/ffmpeg-formats.html"
+    },
+    {
+      "title": "FFmpeg: filtro vfrdet",
+      "url": "https://ffmpeg.org/ffmpeg-filters.html#vfrdet"
+    },
+    {
+      "title": "Android: formatos compatibles",
+      "url": "https://developer.android.com/media/platform/supported-formats"
+    }
+  ]
+}

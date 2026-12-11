@@ -1,0 +1,39 @@
+{
+  "$schema": "../../../../../../schemas/post.schema.json",
+  "id": "kafka-vs-rest-spring-boot-cuando-usar",
+  "slug": "kafka-vs-rest-spring-boot-cuando-usar",
+  "title": "Kafka vs. REST con Spring Boot: cuándo combinarlos",
+  "description": "Aprende cuándo usar REST, Kafka o ambos con Java 21 y Spring Boot. Diseña un HTTP 202 honesto, reintentos seguros y consumidores idempotentes.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": ["tags/architecture.json", "tags/api-design.json", "tags/developer-tools.json"],
+  "content": "./content.md",
+  "cover": null,
+  "type": "guide",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-12-10T21:22:17-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "Semántica de HTTP 202 (RFC 9110)",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html#name-202-accepted"
+    },
+    {
+      "title": "Apache Kafka: documentación",
+      "url": "https://kafka.apache.org/documentation/"
+    },
+    {
+      "title": "Soporte de Kafka en Spring Boot",
+      "url": "https://docs.spring.io/spring-boot/reference/messaging/kafka.html"
+    },
+    {
+      "title": "Spring Kafka: enviar mensajes",
+      "url": "https://docs.spring.io/spring-kafka/reference/kafka/sending-messages.html"
+    },
+    {
+      "title": "Debezium Outbox Event Router",
+      "url": "https://debezium.io/documentation/reference/stable/transformations/outbox-event-router.html"
+    }
+  ]
+}

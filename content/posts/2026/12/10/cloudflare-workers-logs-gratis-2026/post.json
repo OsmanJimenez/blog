@@ -1,0 +1,39 @@
+{
+  "$schema": "../../../../../../schemas/post.schema.json",
+  "id": "cloudflare-workers-logs-gratis-2026",
+  "slug": "cloudflare-workers-logs-gratis-2026",
+  "title": "Cloudflare Workers Logs gratis: qué cambió y cómo medir el consumo",
+  "description": "Entiende la nueva cuota gratuita de Cloudflare Workers Logs: 0,5 GB diarios por cuenta, siete días de retención y opciones para diagnosticar fallos.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/infrastructure.json",
+  "tags": ["tags/cloudflare.json", "tags/architecture.json", "tags/developer-tools.json"],
+  "content": "./content.md",
+  "cover": null,
+  "type": "guide",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-12-10T21:22:17-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "Cloudflare Observability: precios y límites",
+      "url": "https://developers.cloudflare.com/observability/pricing/"
+    },
+    {
+      "title": "Cloudflare Workers Logs",
+      "url": "https://developers.cloudflare.com/workers/observability/logs/workers-logs/"
+    },
+    {
+      "title": "Métricas de Workers",
+      "url": "https://developers.cloudflare.com/workers/observability/metrics-and-analytics/"
+    },
+    {
+      "title": "Logs de Workers en tiempo real",
+      "url": "https://developers.cloudflare.com/workers/observability/logs/real-time-logs/"
+    },
+    {
+      "title": "Métricas de Workers mediante GraphQL",
+      "url": "https://developers.cloudflare.com/analytics/graphql-api/tutorials/querying-workers-metrics/"
+    }
+  ]
+}

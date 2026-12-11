@@ -15,9 +15,9 @@
   "content": "./content.md",
   "cover": null,
   "type": "troubleshooting",
-  "status": "draft",
+  "status": "published",
   "featured": false,
-  "publishedAt": null,
+  "publishedAt": "2026-12-10T21:22:17-05:00",
   "updatedAt": null,
   "sources": [
     {
