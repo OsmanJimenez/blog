@@ -1,0 +1,43 @@
+{
+  "$schema": "../../../../../../schemas/post.schema.json",
+  "id": "fluxxen-unir-pdf-sin-subir-archivos",
+  "slug": "fluxxen-unir-pdf-sin-subir-archivos",
+  "title": "Unir PDF sin subir archivos: cómo lo hace Fluxxen en el navegador",
+  "description": "Fluxxen une PDF sin subirlos. Descubre cómo copia y reordena páginas sin rasterizarlas y qué límites de memoria tiene en el navegador.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/digital-tools.json",
+  "tags": [
+    "tags/pdf.json",
+    "tags/privacy.json",
+    "tags/frontend.json"
+  ],
+  "content": "./content.md",
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Una mano reordena las páginas ilustradas de un cuaderno abierto sobre una mesa.",
+    "credit": "Ilustración editorial original"
+  },
+  "type": "guide",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-12-11T11:44:28-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "Fluxxen: herramienta pública Unir PDF",
+      "url": "https://osmanjimenez.github.io/Fluxen/#/tool/pdf-merge"
+    },
+    {
+      "title": "Fluxxen: código de la herramienta",
+      "url": "https://github.com/OsmanJimenez/Fluxen/blob/c4f6b53b5afe457509a9a31e4788a172fb13916c/src/app/features/pdf/pdf-merge/pdf-merge.logic.ts"
+    },
+    {
+      "title": "PDF-LIB: método copyPages",
+      "url": "https://pdf-lib.js.org/docs/api/classes/pdfdocument#copypages"
+    },
+    {
+      "title": "Mozilla: ejemplos de PDF.js",
+      "url": "https://mozilla.github.io/pdf.js/examples/"
+    }
+  ]
+}
