@@ -13,7 +13,11 @@
     "tags/typescript.json"
   ],
   "content": "./content.md",
-  "cover": null,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Dos carriles de un circuito de pruebas convergen en una misma barrera de meta.",
+    "credit": "Ilustración editorial original"
+  },
   "type": "tutorial",
   "status": "published",
   "featured": false,
