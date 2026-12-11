@@ -13,7 +13,11 @@
     "tags/llm.json"
   ],
   "content": "./content.md",
-  "cover": null,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Un técnico conecta a su mesa de trabajo uno de varios módulos intercambiables.",
+    "credit": "Ilustración editorial original"
+  },
   "type": "tutorial",
   "status": "published",
   "featured": false,
