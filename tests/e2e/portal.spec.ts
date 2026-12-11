@@ -158,6 +158,7 @@ test.describe("Editorial Portal E2E & Accessibility", () => {
       "/posts/",
       "/posts/arquitectura-hexagonal-sitios-estaticos-astro/",
       "/categories/",
+      "/about/",
       "/search/",
     ];
 

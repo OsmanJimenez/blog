@@ -1,14 +1,280 @@
 ---
+import { ArrowRight, ArrowUpRight, BookOpen, FolderKanban, Hash, Rss, ShieldCheck, Users } from "@lucide/astro";
+import { routes } from "@domain/urls";
 import { editorialService } from "@infrastructure/composition";
 import BaseLayout from "@presentation/layouts/BaseLayout.astro";
-import StaticPageView from "@presentation/components/StaticPageView.astro";
+import Container from "@ui/components/Container.astro";
+import Breadcrumbs from "@ui/components/Breadcrumbs.astro";
+import CategoryIcon from "@presentation/components/CategoryIcon.astro";
 
-const page = await editorialService.getStaticPage("about");
+const site = editorialService.getSiteConfig();
+const [page, allPosts, categories, tags, authors] = await Promise.all([
+  editorialService.getStaticPage("about"),
+  editorialService.getPublicPosts(),
+  editorialService.getCategoriesWithCounts(false),
+  editorialService.getTagsWithCounts(false),
+  editorialService.getAuthorsWithCounts(),
+]);
+
 if (!page) {
   throw new Error("Missing static page content/pages/about.json");
 }
+
+function formatIsoDay(iso: string): string {
+  const normalized = iso.includes("T") ? iso : `${iso}T12:00:00-05:00`;
+  const parsed = new Date(normalized);
+  if (Number.isNaN(parsed.getTime())) return iso;
+  return new Intl.DateTimeFormat(site.locale, {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    timeZone: site.timezone,
+  }).format(parsed);
+}
+
+const formattedUpdatedAt = page.updatedAt ? formatIsoDay(page.updatedAt) : null;
 ---
 
 <BaseLayout title={page.title} description={page.description}>
-  <StaticPageView page={page} />
+  <Container class="py-7 sm:py-10 space-y-8">
+    <Breadcrumbs
+      items={[
+        { label: "Inicio", href: routes.home() },
+        { label: page.title },
+      ]}
+    />
+
+    <header class="space-y-3 max-w-3xl">
+      <h1 class="font-heading text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
+        {page.title}
+      </h1>
+      <p class="text-base sm:text-lg text-muted leading-relaxed">{page.description}</p>
+      {
+        formattedUpdatedAt && page.updatedAt && (
+          <p class="text-xs font-medium text-muted">
+            Última actualización:{" "}
+            <time datetime={page.updatedAt} class="text-foreground/85">
+              {formattedUpdatedAt}
+            </time>
+          </p>
+        )
+      }
+    </header>
+
+    <div class="grid gap-6 lg:grid-cols-12 items-start">
+      <!-- Primary Editorial Narrative + Real Authors -->
+      <div class="lg:col-span-8 space-y-6">
+        <article class="surface-card rounded-3xl p-6 sm:p-8">
+          <div class="editorial-prose" set:html={page.html} />
+        </article>
+
+        {
+          authors.length > 0 && (
+            <section
+              aria-labelledby="about-authors-heading"
+              class="surface-card rounded-3xl p-6 sm:p-7 space-y-5"
+            >
+              <div class="flex items-center gap-2.5">
+                <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                  <Users class="h-4 w-4" aria-hidden="true" />
+                </span>
+                <h2
+                  id="about-authors-heading"
+                  class="font-heading text-lg sm:text-xl font-extrabold tracking-tight text-foreground"
+                >
+                  Autoría y equipo editorial
+                </h2>
+              </div>
+
+              <div class="grid gap-4 sm:grid-cols-2">
+                {authors.map(({ author, postCount }) => {
+                  const initials = author.name
+                    .split(/\s+/)
+                    .map((part) => part[0] ?? "")
+                    .join("")
+                    .slice(0, 2)
+                    .toUpperCase();
+
+                  return (
+                    <article class="rounded-2xl border border-border/80 bg-surface-subtle/50 p-4 flex flex-col justify-between gap-4">
+                      <div class="space-y-3">
+                        <div class="flex items-center gap-3">
+                          {author.avatar ? (
+                            <img
+                              src={author.avatar}
+                              alt={author.name}
+                              width="44"
+                              height="44"
+                              class="h-11 w-11 rounded-xl object-cover border border-border"
+                            />
+                          ) : (
+                            <span
+                              aria-hidden="true"
+                              class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 font-heading text-sm font-extrabold text-primary"
+                            >
+                              {initials}
+                            </span>
+                          )}
+                          <div class="min-w-0">
+                            <h3 class="font-heading text-base font-bold text-foreground truncate">
+                              <a href={routes.author(author.slug)} class="hover:text-primary transition-colors">
+                                {author.name}
+                              </a>
+                            </h3>
+                            <p class="text-xs text-muted truncate">{author.role}</p>
+                          </div>
+                        </div>
+
+                        <p class="text-xs sm:text-sm text-muted leading-relaxed">{author.bio}</p>
+                      </div>
+
+                      <div class="flex items-center justify-between gap-2 border-t border-border/70 pt-3 text-xs">
+                        <span class="font-medium text-muted">
+                          {postCount} {postCount === 1 ? "publicación" : "publicaciones"}
+                        </span>
+                        <a
+                          href={routes.author(author.slug)}
+                          class="group inline-flex items-center gap-1 font-semibold text-primary hover:opacity-85 transition-opacity"
+                        >
+                          <span>Ver perfil</span>
+                          <ArrowRight class="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+                        </a>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            </section>
+          )
+        }
+      </div>
+
+      <!-- Sticky Editorial Sidebar: Real Metrics, Topics & Transparency -->
+      <aside aria-label="Resumen del portal" class="lg:col-span-4 space-y-5 lg:sticky lg:top-24">
+        <section aria-labelledby="portal-stats-heading" class="surface-card rounded-3xl p-5 sm:p-6 space-y-4">
+          <h2 id="portal-stats-heading" class="font-heading text-base font-extrabold tracking-tight text-foreground">
+            El portal en cifras
+          </h2>
+
+          <dl class="grid grid-cols-3 gap-2.5 text-center">
+            <div class="rounded-2xl border border-border/80 bg-surface-subtle/60 p-3">
+              <dt class="flex flex-col items-center gap-1 text-[11px] font-medium text-muted">
+                <BookOpen class="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+                <span>Artículos</span>
+              </dt>
+              <dd class="mt-1 font-heading text-xl font-extrabold text-foreground">{allPosts.length}</dd>
+            </div>
+
+            <div class="rounded-2xl border border-border/80 bg-surface-subtle/60 p-3">
+              <dt class="flex flex-col items-center gap-1 text-[11px] font-medium text-muted">
+                <FolderKanban class="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+                <span>Temáticas</span>
+              </dt>
+              <dd class="mt-1 font-heading text-xl font-extrabold text-foreground">{categories.length}</dd>
+            </div>
+
+            <div class="rounded-2xl border border-border/80 bg-surface-subtle/60 p-3">
+              <dt class="flex flex-col items-center gap-1 text-[11px] font-medium text-muted">
+                <Hash class="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+                <span>Etiquetas</span>
+              </dt>
+              <dd class="mt-1 font-heading text-xl font-extrabold text-foreground">{tags.length}</dd>
+            </div>
+          </dl>
+
+          <div class="flex flex-col gap-2 pt-1">
+            <a
+              href={routes.posts()}
+              class="inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-xs hover:opacity-90 transition-opacity"
+            >
+              <span>Explorar publicaciones</span>
+              <ArrowRight class="h-4 w-4" aria-hidden="true" />
+            </a>
+            {
+              site.features.rss && (
+                <a
+                  href="/rss.xml"
+                  class="inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl border border-border bg-surface-subtle px-4 text-sm font-semibold text-foreground hover:border-primary/40 hover:text-primary transition-colors"
+                >
+                  <Rss class="h-4 w-4 text-primary" aria-hidden="true" />
+                  <span>Suscribirse vía RSS</span>
+                </a>
+              )
+            }
+          </div>
+        </section>
+
+        {
+          categories.length > 0 && (
+            <section aria-labelledby="about-topics-heading" class="surface-card rounded-3xl p-5 sm:p-6 space-y-3">
+              <h2 id="about-topics-heading" class="font-heading text-base font-extrabold tracking-tight text-foreground">
+                Cobertura temática
+              </h2>
+              <ul class="space-y-2">
+                {categories.map(({ category, postCount }) => (
+                  <li>
+                    <a
+                      href={routes.category(category.slug)}
+                      class="group flex items-center justify-between gap-3 rounded-xl border border-border/80 bg-surface-subtle/50 px-3 py-2.5 text-sm hover:border-primary/40 transition-colors"
+                    >
+                      <span class="inline-flex items-center gap-2.5 min-w-0 font-medium text-foreground group-hover:text-primary transition-colors">
+                        <CategoryIcon name={category.icon} class="h-4 w-4 shrink-0 text-primary" />
+                        <span class="truncate">{category.name}</span>
+                      </span>
+                      <span class="text-xs font-semibold text-muted shrink-0">{postCount}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+
+        <section aria-labelledby="about-links-heading" class="surface-card rounded-3xl p-5 sm:p-6 space-y-3">
+          <div class="flex items-center gap-2">
+            <ShieldCheck class="h-4 w-4 text-primary" aria-hidden="true" />
+            <h2 id="about-links-heading" class="font-heading text-base font-extrabold tracking-tight text-foreground">
+              Transparencia y enlaces
+            </h2>
+          </div>
+
+          <ul class="divide-y divide-border/70 text-sm">
+            <li class="py-2 first:pt-0">
+              <a
+                href="/editorial-policy/"
+                class="flex items-center justify-between text-foreground hover:text-primary transition-colors"
+              >
+                <span>Política editorial</span>
+                <ArrowRight class="h-3.5 w-3.5 text-muted" aria-hidden="true" />
+              </a>
+            </li>
+            <li class="py-2">
+              <a
+                href="/privacy/"
+                class="flex items-center justify-between text-foreground hover:text-primary transition-colors"
+              >
+                <span>Privacidad</span>
+                <ArrowRight class="h-3.5 w-3.5 text-muted" aria-hidden="true" />
+              </a>
+            </li>
+            {
+              site.footer.externalLinks.map((link) => (
+                <li class="py-2 last:pb-0">
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="flex items-center justify-between text-foreground hover:text-primary transition-colors"
+                  >
+                    <span>{link.label}</span>
+                    <ArrowUpRight class="h-3.5 w-3.5 text-muted" aria-hidden="true" />
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+      </aside>
+    </div>
+  </Container>
 </BaseLayout>

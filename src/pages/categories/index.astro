@@ -1,5 +1,6 @@
 ---
-import { ArrowUpRight } from "@lucide/astro";
+import { ArrowRight, ArrowUpRight, Hash, Rss, Search } from "@lucide/astro";
+import { formatPostDate } from "@domain/publication-rules";
 import { routes } from "@domain/urls";
 import { editorialService } from "@infrastructure/composition";
 import BaseLayout from "@presentation/layouts/BaseLayout.astro";
@@ -7,21 +8,48 @@ import Container from "@ui/components/Container.astro";
 import Breadcrumbs from "@ui/components/Breadcrumbs.astro";
 import EmptyState from "@ui/components/EmptyState.astro";
 import CategoryIcon from "@presentation/components/CategoryIcon.astro";
+import EditorialArtwork from "@presentation/features/posts/EditorialArtwork.astro";
 
-const categories = await editorialService.getCategoriesWithCounts(false);
+const site = editorialService.getSiteConfig();
+const [categories, allPosts, allTags] = await Promise.all([
+  editorialService.getCategoriesWithCounts(false),
+  editorialService.getPublicPosts(),
+  editorialService.getTagsWithCounts(false),
+]);
+
 const categorySamples = await Promise.all(
-  categories.map(async (entry) => ({
-    ...entry,
-    posts: (await editorialService.getPostsByCategory(entry.category.slug)).slice(0, 3),
-  }))
+  categories.map(async (entry) => {
+    const categoryPosts = await editorialService.getPostsByCategory(entry.category.slug);
+    const tagMap = new Map<string, { slug: string; name: string; count: number }>();
+    for (const post of categoryPosts) {
+      for (const tag of post.tags) {
+        const current = tagMap.get(tag.id);
+        if (current) {
+          current.count += 1;
+        } else {
+          tagMap.set(tag.id, { slug: tag.slug, name: tag.name, count: 1 });
+        }
+      }
+    }
+    const topTags = Array.from(tagMap.values())
+      .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, "es"))
+      .slice(0, 4);
+
+    return {
+      ...entry,
+      leadPost: categoryPosts[0] ?? null,
+      recentPosts: categoryPosts.slice(1, 4),
+      topTags,
+    };
+  })
 );
 ---
 
 <BaseLayout
   title="Categorías"
-  description="Explora todas las temáticas disponibles con sus publicaciones destacadas."
+  description="Explora todas las temáticas y etiquetas del portal con sus publicaciones más recientes."
 >
-  <Container class="py-7 sm:py-10 space-y-7">
+  <Container class="py-7 sm:py-10 space-y-8">
     <Breadcrumbs
       items={[
         { label: "Inicio", href: routes.home() },
@@ -29,62 +57,181 @@ const categorySamples = await Promise.all(
       ]}
     />
 
-    <h1 class="font-heading text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
-      Categorías
-    </h1>
+    <header class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      <div class="space-y-2">
+        <h1 class="font-heading text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
+          Categorías
+        </h1>
+        <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-muted">
+          <span class="inline-flex items-center rounded-full border border-border bg-surface px-3 py-1 font-medium text-foreground">
+            {categories.length} temáticas
+          </span>
+          <span class="inline-flex items-center rounded-full border border-border bg-surface px-3 py-1 font-medium text-foreground">
+            {allPosts.length} artículos
+          </span>
+          <span class="inline-flex items-center rounded-full border border-border bg-surface px-3 py-1 font-medium text-foreground">
+            {allTags.length} etiquetas
+          </span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+        <a
+          href={routes.posts()}
+          class="inline-flex h-10 items-center gap-2 rounded-xl border border-border bg-surface px-4 text-sm font-semibold text-foreground hover:border-primary/40 hover:text-primary transition-colors"
+        >
+          <span>Ver todos los artículos</span>
+          <ArrowRight class="h-4 w-4" aria-hidden="true" />
+        </a>
+        {
+          site.features.search && (
+            <a
+              href={routes.search()}
+              class="inline-flex h-10 items-center gap-2 rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-xs hover:opacity-90 transition-opacity"
+            >
+              <Search class="h-4 w-4" aria-hidden="true" />
+              <span>Buscar</span>
+            </a>
+          )
+        }
+      </div>
+    </header>
 
     {
       categorySamples.length > 0 ? (
-        <div class="grid gap-6 md:grid-cols-2">
-          {categorySamples.map(({ category, postCount, posts }) => (
-            <section class="surface-card rounded-2xl p-6 flex flex-col justify-between gap-5">
-              <div class="space-y-3">
-                <div class="flex items-center justify-between gap-3">
+        <div class="grid gap-6 xl:grid-cols-2">
+          {categorySamples.map(({ category, postCount, leadPost, recentPosts, topTags }) => (
+            <section
+              aria-labelledby={`cat-card-${category.slug}`}
+              class="surface-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-5"
+            >
+              <div class="space-y-4">
+                <div class="flex items-start justify-between gap-3">
                   <a
                     href={routes.category(category.slug)}
                     class="group inline-flex items-center gap-3 min-w-0"
                   >
-                    <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                    <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
                       <CategoryIcon name={category.icon} class="h-5 w-5" />
                     </span>
                     <div class="min-w-0">
-                      <h2 class="font-heading text-xl font-bold text-foreground group-hover:text-primary transition-colors truncate">
+                      <h2
+                        id={`cat-card-${category.slug}`}
+                        class="font-heading text-xl font-extrabold tracking-tight text-foreground group-hover:text-primary transition-colors truncate"
+                      >
                         {category.name}
                       </h2>
-                      <p class="text-xs text-muted">
+                      <p class="text-xs font-medium text-muted">
                         {postCount} {postCount === 1 ? "publicación" : "publicaciones"}
                       </p>
                     </div>
                   </a>
 
-                  <a
-                    href={routes.category(category.slug)}
-                    aria-label={`Ver todas las publicaciones en ${category.name}`}
-                    class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-border bg-background text-muted hover:text-primary hover:border-primary/40 transition-colors"
-                  >
-                    <ArrowUpRight class="h-4 w-4" aria-hidden="true" />
-                  </a>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    {site.features.rss && (
+                      <a
+                        href={`/categories/${category.slug}/rss.xml`}
+                        aria-label={`Feed RSS de ${category.name}`}
+                        title={`RSS de ${category.name}`}
+                        class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-surface-subtle text-muted hover:text-primary hover:border-primary/40 transition-colors"
+                      >
+                        <Rss class="h-4 w-4" aria-hidden="true" />
+                      </a>
+                    )}
+                    <a
+                      href={routes.category(category.slug)}
+                      aria-label={`Explorar todas las publicaciones en ${category.name}`}
+                      class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-surface-subtle text-muted hover:text-primary hover:border-primary/40 transition-colors"
+                    >
+                      <ArrowUpRight class="h-4 w-4" aria-hidden="true" />
+                    </a>
+                  </div>
                 </div>
 
                 <p class="text-sm text-muted leading-relaxed">{category.description}</p>
+
+                {leadPost && (
+                  <article class="group overflow-hidden rounded-2xl border border-border/80 bg-surface-subtle/50 transition-colors hover:border-primary/40">
+                    <a href={routes.post(leadPost.slug)} class="grid sm:grid-cols-12 items-stretch">
+                      <div class="sm:col-span-5 overflow-hidden bg-surface-subtle aspect-[16/10] sm:aspect-auto">
+                        {leadPost.cover ? (
+                          <img
+                            src={leadPost.cover.src}
+                            alt={leadPost.cover.alt}
+                            width={leadPost.cover.width ?? 640}
+                            height={leadPost.cover.height ?? 400}
+                            loading="lazy"
+                            decoding="async"
+                            class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                          />
+                        ) : (
+                          <EditorialArtwork category={leadPost.category} slug={leadPost.slug} size="card" />
+                        )}
+                      </div>
+                      <div class="sm:col-span-7 p-4 flex flex-col justify-between gap-2">
+                        <div class="space-y-1.5">
+                          <h3 class="font-heading text-base font-bold leading-snug tracking-tight text-foreground group-hover:text-primary transition-colors line-clamp-2">
+                            {leadPost.title}
+                          </h3>
+                          <p class="text-xs leading-relaxed text-muted line-clamp-2">
+                            {leadPost.description}
+                          </p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-x-2 text-[11px] text-muted">
+                          {leadPost.publishedAt && (
+                            <time datetime={leadPost.publishedAt}>
+                              {formatPostDate(leadPost.publishedAt, site.locale, site.timezone)}
+                            </time>
+                          )}
+                          <span aria-hidden="true" class="opacity-50">·</span>
+                          <span>{leadPost.readingMetrics.minutes} min</span>
+                        </div>
+                      </div>
+                    </a>
+                  </article>
+                )}
+
+                {recentPosts.length > 0 && (
+                  <ul class="divide-y divide-border/70 border-t border-border/70 pt-1">
+                    {recentPosts.map((post) => (
+                      <li class="py-2.5 last:pb-0">
+                        <a
+                          href={routes.post(post.slug)}
+                          class="group flex items-center justify-between gap-3 text-sm"
+                        >
+                          <span class="font-medium text-foreground group-hover:text-primary transition-colors line-clamp-1">
+                            {post.title}
+                          </span>
+                          <span class="shrink-0 text-xs text-muted">{post.readingMetrics.minutes} min</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
 
-              {posts.length > 0 && (
-                <ul class="divide-y divide-border/70 border-t border-border/70 pt-2">
-                  {posts.map((post) => (
-                    <li class="py-2.5 last:pb-0">
+              {topTags.length > 0 && (
+                <div class="flex flex-wrap items-center justify-between gap-3 border-t border-border/70 pt-4">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    {topTags.map((tag) => (
                       <a
-                        href={routes.post(post.slug)}
-                        class="group flex items-center justify-between gap-3 text-sm"
+                        href={routes.tag(tag.slug)}
+                        class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface-subtle px-2.5 py-1 text-xs font-medium text-foreground hover:border-primary/40 hover:text-primary transition-colors"
                       >
-                        <span class="font-medium text-foreground group-hover:text-primary transition-colors line-clamp-1">
-                          {post.title}
-                        </span>
-                        <span class="shrink-0 text-xs text-muted">{post.readingMetrics.minutes} min</span>
+                        <span>#{tag.name}</span>
+                        <span class="text-[11px] text-muted">{tag.count}</span>
                       </a>
-                    </li>
-                  ))}
-                </ul>
+                    ))}
+                  </div>
+
+                  <a
+                    href={routes.category(category.slug)}
+                    class="group inline-flex items-center gap-1 text-xs font-semibold text-primary hover:opacity-85 transition-opacity shrink-0"
+                  >
+                    <span>Ver las {postCount}</span>
+                    <ArrowRight class="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+                  </a>
+                </div>
               )}
             </section>
           ))}
@@ -94,6 +241,44 @@ const categorySamples = await Promise.all(
           title="No hay categorías con contenido"
           description="Las categorías aparecerán aquí automáticamente al publicar artículos."
         />
+      )
+    }
+
+    {
+      allTags.length > 0 && (
+        <section
+          aria-labelledby="all-tags-heading"
+          class="surface-card rounded-3xl p-5 sm:p-6 space-y-4"
+        >
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                <Hash class="h-4 w-4" aria-hidden="true" />
+              </span>
+              <h2
+                id="all-tags-heading"
+                class="font-heading text-lg sm:text-xl font-extrabold tracking-tight text-foreground"
+              >
+                Todas las etiquetas
+              </h2>
+            </div>
+            <span class="text-xs font-semibold text-muted">{allTags.length} temas</span>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            {allTags.map(({ tag, postCount }) => (
+              <a
+                href={routes.tag(tag.slug)}
+                class="inline-flex items-center gap-1.5 rounded-xl border border-border bg-surface-subtle px-3 py-1.5 text-xs sm:text-sm font-medium text-foreground hover:border-primary/40 hover:text-primary transition-colors"
+              >
+                <span>#{tag.name}</span>
+                <span class="rounded-full bg-surface px-1.5 py-0.5 text-[11px] font-semibold text-muted">
+                  {postCount}
+                </span>
+              </a>
+            ))}
+          </div>
+        </section>
       )
     }
   </Container>
