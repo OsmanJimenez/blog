@@ -1,0 +1,42 @@
+{
+  "id": "fusatour-catalogo-turistico-json-angular",
+  "slug": "fusatour-catalogo-turistico-json-angular",
+  "title": "Catálogo turístico con JSON y Angular: cómo funciona FusaTour 2.0",
+  "description": "Descubre cómo FusaTour genera fichas, categorías y actividades desde datos JSON con Angular, y cómo detectar enlaces que faltan en un despliegue estático.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/frontend.json",
+    "tags/architecture.json",
+    "tags/github-pages.json"
+  ],
+  "content": "./content.md",
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Tarjetas con paisajes junto a un mapa con marcadores, sobre una ilustración de montañas verdes.",
+    "credit": "Ilustración editorial original"
+  },
+  "type": "article",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-12-12T05:00:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "FusaTour 2.0: sitio público",
+      "url": "https://fusatour.osmanjimenez.dev/"
+    },
+    {
+      "title": "FusaTour: rutas de prerender",
+      "url": "https://github.com/OsmanJimenez/FusaTour_2.0/blob/9d45f84aa0cc3965b48e9b74290642e9ad098038/src/app/app.routes.server.ts"
+    },
+    {
+      "title": "FusaTour: servicio del catálogo",
+      "url": "https://github.com/OsmanJimenez/FusaTour_2.0/blob/9d45f84aa0cc3965b48e9b74290642e9ad098038/src/app/core/services/tour-data.service.ts"
+    },
+    {
+      "title": "Angular: render híbrido y prerender",
+      "url": "https://angular.dev/guide/ssr"
+    }
+  ]
+}

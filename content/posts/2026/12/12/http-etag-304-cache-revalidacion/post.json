@@ -1,0 +1,37 @@
+{
+  "id": "http-etag-304-cache-revalidacion",
+  "slug": "http-etag-304-cache-revalidacion",
+  "title": "HTTP 304 y ETag: cómo comprobar la revalidación de caché",
+  "description": "Reproduce un 304 sin cuerpo y un 200 tras un cambio. Distingue ETag, frescura y variantes del caché antes de ajustar tu API o CDN.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/infrastructure.json",
+  "tags": [
+    "tags/api-design.json",
+    "tags/web-performance.json"
+  ],
+  "content": "./content.md",
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Un sello imprime una marca en un papel junto a un paquete con la misma marca.",
+    "credit": "Ilustración editorial original"
+  },
+  "type": "guide",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-12-12T05:00:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "IETF: HTTP Semantics, RFC 9110",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html"
+    },
+    {
+      "title": "IETF: HTTP Caching, RFC 9111",
+      "url": "https://www.rfc-editor.org/rfc/rfc9111.html"
+    },
+    {
+      "title": "MDN: ETag",
+      "url": "https://developer.mozilla.org/es/docs/Web/HTTP/Reference/Headers/ETag"
+    }
+  ]
+}

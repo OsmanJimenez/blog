@@ -1,0 +1,38 @@
+{
+  "id": "censurar-pdf-eliminar-texto-oculto",
+  "slug": "censurar-pdf-eliminar-texto-oculto",
+  "title": "Cómo censurar un PDF y comprobar que el texto se eliminó",
+  "description": "Comprueba por qué un rectángulo negro no elimina texto de un PDF. Reproduce una redacción real y revisa la salida con herramientas locales.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/digital-tools.json",
+  "tags": [
+    "tags/pdf.json",
+    "tags/privacy.json",
+    "tags/developer-tools.json"
+  ],
+  "content": "./content.md",
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Una hoja tiene una franja recortada y una tira de papel negro reposa a su lado.",
+    "credit": "Ilustración editorial original"
+  },
+  "type": "guide",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-12-12T05:00:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "PyMuPDF: redacción de páginas",
+      "url": "https://pymupdf.readthedocs.io/en/latest/classes/page/redaction.html"
+    },
+    {
+      "title": "Adobe: cómo censurar un PDF",
+      "url": "https://www.adobe.com/es/acrobat/resources/how-to-redact-a-pdf.html"
+    },
+    {
+      "title": "Proyecto Poppler",
+      "url": "https://poppler.freedesktop.org/"
+    }
+  ]
+}

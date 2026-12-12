@@ -1,0 +1,37 @@
+{
+  "id": "java-21-virtual-threads-pinning-jfr",
+  "slug": "java-21-virtual-threads-pinning-jfr",
+  "title": "Java 21: cómo detectar pinning de hilos virtuales con JFR",
+  "description": "Reproduce el pinning en Java 21, compara dos grabaciones de JFR y distingue cuándo cambiar un bloqueo y qué comportamiento corrigió JDK 24.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/infrastructure.json",
+  "tags": [
+    "tags/architecture.json",
+    "tags/developer-tools.json"
+  ],
+  "content": "./content.md",
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Una hebra de cobre queda bajo una mordaza metálica mientras otras recorren el telar.",
+    "credit": "Ilustración editorial original"
+  },
+  "type": "guide",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-12-12T05:00:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "Oracle: virtual threads en Java 21",
+      "url": "https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html"
+    },
+    {
+      "title": "OpenJDK: JEP 444",
+      "url": "https://openjdk.org/jeps/444"
+    },
+    {
+      "title": "OpenJDK: JEP 491",
+      "url": "https://openjdk.org/jeps/491"
+    }
+  ]
+}

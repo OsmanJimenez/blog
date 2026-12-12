@@ -1,0 +1,33 @@
+{
+  "id": "css-container-queries-tarjeta-reutilizable",
+  "slug": "css-container-queries-tarjeta-reutilizable",
+  "title": "CSS Container Queries: una tarjeta que se adapta a su propio espacio",
+  "description": "Haz que una tarjeta se apile en una barra lateral y use dos columnas en el catálogo sin depender del ancho de pantalla, con una prueba verificable.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/frontend.json",
+    "tags/design-systems.json"
+  ],
+  "content": "./content.md",
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Dos marcos: uno coloca un paisaje sobre una tarjeta blanca; el otro los coloca lado a lado.",
+    "credit": "Ilustración editorial original"
+  },
+  "type": "tutorial",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-12-12T05:00:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "W3C: CSS Containment Level 3",
+      "url": "https://www.w3.org/TR/css-contain-3/"
+    },
+    {
+      "title": "MDN: container queries en español",
+      "url": "https://developer.mozilla.org/es/docs/Web/CSS/Guides/Containment/Container_queries"
+    }
+  ]
+}
