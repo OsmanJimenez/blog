@@ -1,0 +1,38 @@
+{
+  "id": "view-transitions-css-entre-paginas",
+  "slug": "view-transitions-css-entre-paginas",
+  "title": "View Transitions entre páginas con CSS, sin convertir el sitio en SPA",
+  "description": "Activa transiciones entre documentos del mismo origen con CSS. Conserva enlaces nativos, respeta el movimiento reducido y comprueba la mejora progresiva.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/frontend.json",
+    "tags/astro.json",
+    "tags/design-systems.json"
+  ],
+  "content": "./content.md",
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Una ilustración botánica se repite en dos láminas superpuestas de tonos violeta y verde.",
+    "credit": "Ilustración editorial original"
+  },
+  "type": "tutorial",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-12-12T02:00:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "MDN: @view-transition",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/%40view-transition"
+    },
+    {
+      "title": "MDN: uso de View Transition API",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API/Using"
+    },
+    {
+      "title": "Chrome for Developers: transiciones direccionales",
+      "url": "https://developer.chrome.com/docs/modern-web-guidance/guides/ui-behaviors/directional-navigation-transitions?hl=es"
+    }
+  ]
+}

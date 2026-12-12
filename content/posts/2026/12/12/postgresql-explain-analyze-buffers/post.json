@@ -1,0 +1,37 @@
+{
+  "id": "postgresql-explain-analyze-buffers",
+  "slug": "postgresql-explain-analyze-buffers",
+  "title": "EXPLAIN ANALYZE en PostgreSQL: cómo leer filas y BUFFERS",
+  "description": "Aprende a leer filas, loops y buffers en un plan real de PostgreSQL y a comprobar si un índice compuesto evita trabajo en una consulta con LIMIT.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/infrastructure.json",
+  "tags": [
+    "tags/architecture.json",
+    "tags/api-design.json"
+  ],
+  "content": "./content.md",
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Una mano enguantada toma una ficha de una bandeja abierta frente a un archivo de estantes.",
+    "credit": "Ilustración editorial original"
+  },
+  "type": "guide",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-12-12T02:00:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "PostgreSQL 18: tutorial de EXPLAIN",
+      "url": "https://www.postgresql.org/docs/18/using-explain.html"
+    },
+    {
+      "title": "PostgreSQL 18: referencia de EXPLAIN",
+      "url": "https://www.postgresql.org/docs/18/sql-explain.html"
+    },
+    {
+      "title": "PostgreSQL 18: índices multicolumna",
+      "url": "https://www.postgresql.org/docs/18/indexes-multicolumn.html"
+    }
+  ]
+}
