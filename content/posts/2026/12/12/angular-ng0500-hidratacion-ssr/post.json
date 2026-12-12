@@ -1,0 +1,38 @@
+{
+  "id": "angular-ng0500-hidratacion-ssr",
+  "slug": "angular-ng0500-hidratacion-ssr",
+  "title": "Angular NG0500: diagnosticar un desajuste de hidratación en SSR",
+  "description": "Compara el HTML servido con el DOM inicial, reproduce un desajuste NG0500 en Angular y decide cuándo corregir la plantilla o aislar un componente.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/frontend.json",
+    "tags/typescript.json",
+    "tags/web-performance.json"
+  ],
+  "content": "./content.md",
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Dos marcos de color marfil casi idénticos; una pieza naranja en uno impide que encajen.",
+    "credit": "Ilustración editorial original"
+  },
+  "type": "troubleshooting",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-12-12T02:00:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "Angular: NG0500",
+      "url": "https://angular.dev/errors/NG0500"
+    },
+    {
+      "title": "Angular: guía de hidratación",
+      "url": "https://angular.dev/guide/hydration"
+    },
+    {
+      "title": "WHATWG: análisis sintáctico de HTML",
+      "url": "https://html.spec.whatwg.org/multipage/parsing.html"
+    }
+  ]
+}

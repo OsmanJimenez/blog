@@ -1,0 +1,42 @@
+{
+  "id": "android-app-links-abren-navegador",
+  "slug": "android-app-links-abren-navegador",
+  "title": "Android App Links: por qué un enlace abre el navegador y no tu app",
+  "description": "Diagnostica App Links en Android separando el dominio verificado, la firma del APK, el filtro de ruta y las preferencias del dispositivo de prueba.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/android.json",
+    "tags/developer-tools.json",
+    "tags/frontend.json"
+  ],
+  "content": "./content.md",
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Un eslabón azul encaja en la silueta de un teléfono junto a una brújula.",
+    "credit": "Ilustración editorial original"
+  },
+  "type": "troubleshooting",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-12-12T02:00:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "Android Developers: diagnóstico de App Links",
+      "url": "https://developer.android.com/training/app-links/troubleshoot?hl=es-419"
+    },
+    {
+      "title": "Android Developers: asociaciones del sitio",
+      "url": "https://developer.android.com/training/app-links/configure-assetlinks"
+    },
+    {
+      "title": "Android Developers: verificar App Links",
+      "url": "https://developer.android.com/training/app-links/verify-applinks"
+    },
+    {
+      "title": "Android Developers: codelab en español",
+      "url": "https://developer.android.com/codelabs/android-app-links-introduction?hl=es-419"
+    }
+  ]
+}

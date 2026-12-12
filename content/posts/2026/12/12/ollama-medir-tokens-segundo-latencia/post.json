@@ -1,0 +1,38 @@
+{
+  "id": "ollama-medir-tokens-segundo-latencia",
+  "slug": "ollama-medir-tokens-segundo-latencia",
+  "title": "Cómo medir tokens por segundo y latencia en Ollama",
+  "description": "Separa carga del modelo, lectura del prompt, primer texto y velocidad de generación en Ollama. Un protocolo para comparar dos modelos locales sin engañarte.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/artificial-intelligence.json",
+  "tags": [
+    "tags/local-ai.json",
+    "tags/llm.json",
+    "tags/developer-tools.json"
+  ],
+  "content": "./content.md",
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Una fila de fichas avanza sobre una cinta junto a un contador mecánico.",
+    "credit": "Ilustración editorial original"
+  },
+  "type": "guide",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-12-12T02:00:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "Ollama: API de generación",
+      "url": "https://docs.ollama.com/api/generate"
+    },
+    {
+      "title": "Ollama: modelos en ejecución",
+      "url": "https://docs.ollama.com/api/ps"
+    },
+    {
+      "title": "Ollama: streaming",
+      "url": "https://docs.ollama.com/api/streaming"
+    }
+  ]
+}
