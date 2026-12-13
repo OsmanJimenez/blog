@@ -1,0 +1,37 @@
+{
+  "id": "webvtt-subtitulos-video-html",
+  "slug": "webvtt-subtitulos-video-html",
+  "title": "WebVTT: añade subtítulos a un vídeo HTML sin recodificarlo",
+  "description": "Añade subtítulos activables con WebVTT y track. Comprueba que cargan y se sincronizan, y distingue esta entrega de texto incrustado en un vídeo.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/digital-tools.json",
+  "tags": [
+    "tags/multimedia.json",
+    "tags/frontend.json"
+  ],
+  "content": "./content.md",
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Un proyector ilumina fotogramas de un barco; una tira de tarjetas vacías corre por debajo.",
+    "credit": "Ilustración editorial original"
+  },
+  "type": "tutorial",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-12-13T05:00:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "W3C: WebVTT",
+      "url": "https://www.w3.org/TR/webvtt1/"
+    },
+    {
+      "title": "WHATWG: elemento track",
+      "url": "https://html.spec.whatwg.org/multipage/media.html#the-track-element"
+    },
+    {
+      "title": "W3C WAI: técnica H95",
+      "url": "https://www.w3.org/WAI/WCAG22/Techniques/html/H95.html"
+    }
+  ]
+}
