@@ -1,0 +1,38 @@
+{
+  "id": "android-16-kb-verificar-apk-aab",
+  "slug": "android-16-kb-verificar-apk-aab",
+  "title": "Android y páginas de 16 KB: cómo verificar tu APK o AAB",
+  "description": "Distingue alineación ELF y ZIP de 16 KB, encuentra qué bibliotecas nativas llegaron a tu APK o AAB y verifica si funcionan en el dispositivo.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/android.json",
+    "tags/developer-tools.json",
+    "tags/architecture.json"
+  ],
+  "content": "./content.md",
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Placas verdes alineadas en una guía metálica; una pieza pequeña quedó al lado.",
+    "credit": "Ilustración editorial original"
+  },
+  "type": "guide",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-12-13T05:00:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "Android Developers: compatibilidad con páginas de 16 KB",
+      "url": "https://developer.android.com/guide/practices/page-sizes?hl=es-419"
+    },
+    {
+      "title": "Android Developers: zipalign",
+      "url": "https://developer.android.com/tools/zipalign?hl=es"
+    },
+    {
+      "title": "Android Developers: bundletool",
+      "url": "https://developer.android.com/tools/bundletool?hl=es"
+    }
+  ]
+}

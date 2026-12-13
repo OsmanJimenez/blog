@@ -1,0 +1,37 @@
+{
+  "id": "html-popover-vs-dialog",
+  "slug": "html-popover-vs-dialog",
+  "title": "HTML popover o dialog: cuándo usar cada uno y cómo probar el foco",
+  "description": "Compara popover y dialog con showModal: elige qué debe bloquear la página y comprueba foco, Tab, Escape y cierre sin perder el contexto.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/frontend.json",
+    "tags/design-systems.json"
+  ],
+  "content": "./content.md",
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Un botón de escritorio junto a una mesa abierta y otra encerrada tras paneles de vidrio.",
+    "credit": "Ilustración editorial original"
+  },
+  "type": "guide",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-12-13T05:00:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "WHATWG: popover",
+      "url": "https://html.spec.whatwg.org/multipage/popover.html"
+    },
+    {
+      "title": "WHATWG: elemento dialog",
+      "url": "https://html.spec.whatwg.org/multipage/interactive-elements.html#the-dialog-element"
+    },
+    {
+      "title": "W3C: WAI-ARIA Authoring Practices",
+      "url": "https://www.w3.org/WAI/ARIA/apg/"
+    }
+  ]
+}

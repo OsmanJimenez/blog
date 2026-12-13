@@ -1,0 +1,38 @@
+{
+  "id": "nodejs-medir-event-loop-delay",
+  "slug": "nodejs-medir-event-loop-delay",
+  "title": "Event loop delay en Node.js: cómo medirlo y detectar bloqueos",
+  "description": "Mide el retraso y la utilización del event loop en Node.js. Distingue un bloqueo de JavaScript de una espera de I/O con un caso reproducible.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/api-design.json",
+    "tags/developer-tools.json",
+    "tags/web-performance.json"
+  ],
+  "content": "./content.md",
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Una comanda grande ocupa el centro de un riel de cocina junto a un temporizador.",
+    "credit": "Ilustración editorial original"
+  },
+  "type": "guide",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-12-13T05:00:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "Node.js 24.24.0: Performance measurement APIs",
+      "url": "https://nodejs.org/download/release/v24.24.0/docs/api/perf_hooks.html"
+    },
+    {
+      "title": "Node.js: Don't block the event loop",
+      "url": "https://nodejs.org/learn/asynchronous-work/dont-block-the-event-loop"
+    },
+    {
+      "title": "Node.js: Worker threads",
+      "url": "https://nodejs.org/download/release/v24.24.0/docs/api/worker_threads.html"
+    }
+  ]
+}

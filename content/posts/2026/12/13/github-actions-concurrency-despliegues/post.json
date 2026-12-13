@@ -1,0 +1,38 @@
+{
+  "id": "github-actions-concurrency-despliegues",
+  "slug": "github-actions-concurrency-despliegues",
+  "title": "GitHub Actions concurrency: qué cancelar y qué encolar al desplegar",
+  "description": "Configura concurrency, cancel-in-progress y queue: max en GitHub Actions para proteger despliegues y evitar que un build viejo quede publicado.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/infrastructure.json",
+  "tags": [
+    "tags/developer-tools.json",
+    "tags/github-pages.json",
+    "tags/architecture.json"
+  ],
+  "content": "./content.md",
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Una barrera deja pasar un carro de carga mientras otro espera frente a la entrada.",
+    "credit": "Ilustración editorial original"
+  },
+  "type": "guide",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-12-13T05:00:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "GitHub: concurrencia de flujos y jobs",
+      "url": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency"
+    },
+    {
+      "title": "GitHub: sintaxis de workflows",
+      "url": "https://docs.github.com/es/actions/reference/workflows-and-actions/workflow-syntax#concurrency"
+    },
+    {
+      "title": "GitHub: controles de despliegue",
+      "url": "https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/control-deployments"
+    }
+  ]
+}
