@@ -1,0 +1,42 @@
+{
+  "id": "pwa-quota-exceeded-indexeddb",
+  "slug": "pwa-quota-exceeded-indexeddb",
+  "title": "QuotaExceededError en IndexedDB: conserva los borradores de tu PWA",
+  "description": "Comprueba la cuota y confirma las transacciones de IndexedDB. Recupera tu PWA de un fallo de almacenamiento sin borrar borradores ni perder cambios.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/frontend.json",
+    "tags/offline-first.json",
+    "tags/pwa.json"
+  ],
+  "content": "./content.md",
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Un cuaderno abierto ocupa un estante lleno de cajas y rollos; una mano tira de una pestaña naranja.",
+    "credit": "Ilustración editorial original"
+  },
+  "type": "troubleshooting",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-12-13T02:00:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "WHATWG: Storage Standard",
+      "url": "https://storage.spec.whatwg.org/"
+    },
+    {
+      "title": "W3C: Indexed Database API",
+      "url": "https://w3c.github.io/IndexedDB/"
+    },
+    {
+      "title": "Chrome: almacenamiento web",
+      "url": "https://web.dev/articles/storage-for-the-web?hl=es"
+    },
+    {
+      "title": "Chrome DevTools Protocol: overrideQuotaForOrigin",
+      "url": "https://chromedevtools.github.io/devtools-protocol/#/Storage.overrideQuotaForOrigin"
+    }
+  ]
+}

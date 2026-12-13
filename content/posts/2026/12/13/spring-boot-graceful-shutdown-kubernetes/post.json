@@ -1,0 +1,42 @@
+{
+  "id": "spring-boot-graceful-shutdown-kubernetes",
+  "slug": "spring-boot-graceful-shutdown-kubernetes",
+  "title": "Graceful shutdown de Spring Boot en Kubernetes: cómo verificar el drenaje",
+  "description": "Configura el cierre gradual de Spring Boot y comprueba qué solicitudes acaba, cómo se retira el pod del tráfico y qué tiempo de gracia necesita.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/infrastructure.json",
+  "tags": [
+    "tags/architecture.json",
+    "tags/api-design.json",
+    "tags/developer-tools.json"
+  ],
+  "content": "./content.md",
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Dos trenes en vías distintas junto a una estación iluminada y una señal roja.",
+    "credit": "Ilustración editorial original"
+  },
+  "type": "guide",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-12-13T02:00:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "Spring Boot 3.5: Graceful Shutdown",
+      "url": "https://docs.spring.io/spring-boot/3.5/reference/web/graceful-shutdown.html"
+    },
+    {
+      "title": "Spring Boot 3.5: Actuator y sondas",
+      "url": "https://docs.spring.io/spring-boot/3.5/reference/actuator/endpoints.html"
+    },
+    {
+      "title": "Kubernetes: terminación de pods",
+      "url": "https://kubernetes.io/docs/concepts/workloads/pods/pod-termination/"
+    },
+    {
+      "title": "Kubernetes: EndpointSlices",
+      "url": "https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/"
+    }
+  ]
+}
