@@ -1,0 +1,33 @@
+{
+  "id": "python-asyncio-taskgroup-vs-gather",
+  "slug": "python-asyncio-taskgroup-vs-gather",
+  "title": "TaskGroup vs gather en Python: qué ocurre cuando falla una tarea",
+  "description": "Compara cómo asyncio.TaskGroup y gather gestionan el fallo de una tarea, qué ocurre con las demás y cómo comprobar la cancelación sin depender del reloj.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/architecture.json",
+    "tags/developer-tools.json"
+  ],
+  "content": "./content.md",
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Una lancha naranja guía a tres kayaks en una bifurcación de un río verde.",
+    "credit": "Ilustración editorial original"
+  },
+  "type": "guide",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-12-14T05:00:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "Python 3.12: corrutinas y tareas",
+      "url": "https://docs.python.org/es/3.12/library/asyncio-task.html"
+    },
+    {
+      "title": "Python 3.12: manejo de ExceptionGroup",
+      "url": "https://docs.python.org/3.12/reference/compound_stmts.html#except-star"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "http-range-206-video-descarga-parcial",
+  "slug": "http-range-206-video-descarga-parcial",
+  "title": "HTTP Range y 206: comprueba la descarga parcial de un vídeo",
+  "description": "Verifica si un servidor entrega el fragmento correcto con HTTP Range. Reproduce 206, 416 e If-Range y separa el transporte de los problemas del vídeo.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/infrastructure.json",
+  "tags": [
+    "tags/api-design.json",
+    "tags/web-performance.json",
+    "tags/multimedia.json"
+  ],
+  "content": "./content.md",
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Un fotograma iluminado destaca en una tira junto a una bobina de película.",
+    "credit": "Ilustración editorial original"
+  },
+  "type": "guide",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-12-14T05:00:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "RFC 9110: Range Requests",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html#name-range-requests"
+    },
+    {
+      "title": "RFC 9110: If-Range",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html#name-if-range"
+    },
+    {
+      "title": "WHATWG: Media elements",
+      "url": "https://html.spec.whatwg.org/multipage/media.html"
+    }
+  ]
+}
