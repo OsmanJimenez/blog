@@ -1,0 +1,38 @@
+{
+  "id": "exif-orientacion-jpeg-canvas-exportar",
+  "slug": "exif-orientacion-jpeg-canvas-exportar",
+  "title": "Orientación EXIF en canvas: exporta un JPEG sin girarlo dos veces",
+  "description": "Normaliza la orientación EXIF de un JPEG antes de exportar con canvas. Comprueba dimensiones y esquinas con un archivo sintético, sin fotos privadas.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/digital-tools.json",
+  "tags": [
+    "tags/frontend.json",
+    "tags/multimedia.json",
+    "tags/privacy.json"
+  ],
+  "content": "./content.md",
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Una persona sostiene una imagen de una cometa turquesa sobre una mesa de luz.",
+    "credit": "Ilustración editorial original"
+  },
+  "type": "guide",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-12-14T05:00:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "WHATWG: ImageBitmap y createImageBitmap",
+      "url": "https://html.spec.whatwg.org/multipage/imagebitmap-and-animations.html"
+    },
+    {
+      "title": "WHATWG: Canvas",
+      "url": "https://html.spec.whatwg.org/multipage/canvas.html"
+    },
+    {
+      "title": "W3C: CSS Images y orientación",
+      "url": "https://www.w3.org/TR/css-images-3/#the-image-orientation"
+    }
+  ]
+}
