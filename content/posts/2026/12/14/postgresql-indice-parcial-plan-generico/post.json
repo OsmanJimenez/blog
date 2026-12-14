@@ -1,0 +1,38 @@
+{
+  "id": "postgresql-indice-parcial-plan-generico",
+  "slug": "postgresql-indice-parcial-plan-generico",
+  "title": "Por qué PostgreSQL no usa tu índice parcial con un plan genérico",
+  "description": "Reproduce por qué PostgreSQL pierde un índice parcial al usar un plan genérico. Compara tres planes y conserva los parámetros que de verdad cambian.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/infrastructure.json",
+  "tags": [
+    "tags/architecture.json",
+    "tags/api-design.json",
+    "tags/developer-tools.json"
+  ],
+  "content": "./content.md",
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Una archivista recoge sobres naranjas desde una ventanilla entre filas de cajones azules.",
+    "credit": "Ilustración editorial original"
+  },
+  "type": "guide",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-12-14T02:00:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "PostgreSQL: Partial Indexes",
+      "url": "https://www.postgresql.org/docs/current/indexes-partial.html"
+    },
+    {
+      "title": "PostgreSQL: PREPARE",
+      "url": "https://www.postgresql.org/docs/current/sql-prepare.html"
+    },
+    {
+      "title": "PostgreSQL: Query Planning",
+      "url": "https://www.postgresql.org/docs/current/runtime-config-query.html"
+    }
+  ]
+}

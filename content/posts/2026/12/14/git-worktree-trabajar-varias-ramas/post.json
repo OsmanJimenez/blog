@@ -1,0 +1,37 @@
+{
+  "id": "git-worktree-trabajar-varias-ramas",
+  "slug": "git-worktree-trabajar-varias-ramas",
+  "title": "Git worktree: trabaja en dos ramas sin guardar tu borrador en stash",
+  "description": "Abre otra rama con git worktree sin mezclar tus cambios locales. Prueba un hotfix en paralelo y retira su directorio sin borrar la rama.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/developer-tools.json",
+    "tags/open-source.json"
+  ],
+  "content": "./content.md",
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Dos vías de tren se separan hacia talleres vecinos con locomotoras de miniatura roja y azul.",
+    "credit": "Ilustración editorial original"
+  },
+  "type": "guide",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-12-14T02:00:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "Git: git-worktree",
+      "url": "https://git-scm.com/docs/git-worktree"
+    },
+    {
+      "title": "Git: git-diff",
+      "url": "https://git-scm.com/docs/git-diff"
+    },
+    {
+      "title": "Git: git-stash",
+      "url": "https://git-scm.com/docs/git-stash"
+    }
+  ]
+}
