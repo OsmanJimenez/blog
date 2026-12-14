@@ -1,0 +1,38 @@
+{
+  "id": "server-timing-medir-backend-navegador",
+  "slug": "server-timing-medir-backend-navegador",
+  "title": "Server-Timing: mide tramos del backend desde el navegador",
+  "description": "Mide tramos del backend con Server-Timing y comprueba cuándo JavaScript puede leerlos. Distingue el trabajo del servidor de la espera del navegador.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/infrastructure.json",
+  "tags": [
+    "tags/web-performance.json",
+    "tags/api-design.json",
+    "tags/developer-tools.json"
+  ],
+  "content": "./content.md",
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Dos personas con cronómetros se pasan un testigo luminoso frente a un estante de servidores.",
+    "credit": "Ilustración editorial original"
+  },
+  "type": "guide",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-12-14T02:00:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "W3C: Server Timing",
+      "url": "https://www.w3.org/TR/server-timing/"
+    },
+    {
+      "title": "W3C: Resource Timing",
+      "url": "https://www.w3.org/TR/resource-timing/"
+    },
+    {
+      "title": "Node.js: Performance measurement APIs",
+      "url": "https://nodejs.org/download/release/latest-v24.x/docs/api/perf_hooks.html"
+    }
+  ]
+}
