@@ -169,6 +169,19 @@ test.describe("Editorial Portal E2E & Accessibility", () => {
     expect(imageLd?.acquireLicensePage).toBeTruthy();
     expect(parsedLd.some((item) => item["@type"] === "BreadcrumbList")).toBe(true);
 
+    const sitemapRes = await request.get("/sitemap-0.xml");
+    expect(sitemapRes.status()).toBe(200);
+    const sitemap = await sitemapRes.text();
+    const entries = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)];
+    const canonical = await page.locator('link[rel="canonical"]').getAttribute("href");
+    const articleEntry = entries.find(([, entry]) => entry?.includes(`<loc>${canonical}</loc>`))?.[1];
+    const lastmod = articleEntry?.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1];
+    expect(Date.parse(lastmod ?? "")).toBe(
+      Date.parse(String(articleLd?.dateModified ?? articleLd?.datePublished))
+    );
+    expect(sitemap).not.toContain("borrador-guia-cloudflare-workers");
+    expect(sitemap).not.toContain("publicacion-programada-futuro");
+
     // Verify ProfilePage + BreadcrumbList on author profile
     await page.goto("/authors/osman-jimenez/");
     const authorLd = (await page.locator('script[type="application/ld+json"]').allTextContents()).map(
