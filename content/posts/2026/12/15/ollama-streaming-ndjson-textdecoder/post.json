@@ -1,0 +1,46 @@
+{
+  "id": "ollama-streaming-ndjson-textdecoder",
+  "slug": "ollama-streaming-ndjson-textdecoder",
+  "title": "Streaming de Ollama: lee NDJSON sin cortar texto ni perder el evento final",
+  "description": "Procesa el streaming NDJSON de Ollama con TextDecoder: separa bytes y líneas, conserva tildes y emojis, y detecta respuestas truncadas aunque HTTP sea 200.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/artificial-intelligence.json",
+  "tags": [
+    "tags/local-ai.json",
+    "tags/llm.json",
+    "tags/developer-tools.json"
+  ],
+  "content": "./content.md",
+  "type": "guide",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-12-15T05:00:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "Ollama: streaming de respuestas",
+      "url": "https://docs.ollama.com/api/streaming"
+    },
+    {
+      "title": "Ollama: Generate a response",
+      "url": "https://docs.ollama.com/api/generate"
+    },
+    {
+      "title": "Ollama: errores HTTP y de streaming",
+      "url": "https://docs.ollama.com/api/errors"
+    },
+    {
+      "title": "WHATWG Encoding: TextDecoder",
+      "url": "https://encoding.spec.whatwg.org/#interface-textdecoder"
+    },
+    {
+      "title": "WHATWG Streams: lectores de ReadableStream",
+      "url": "https://streams.spec.whatwg.org/#rs-default-reader-class"
+    }
+  ],
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Tres tiras perforadas cruzan una mesa luminosa y una pieza clara queda alineada entre ellas.",
+    "credit": "Ilustración editorial original"
+  }
+}

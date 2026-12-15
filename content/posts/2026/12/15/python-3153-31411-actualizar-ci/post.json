@@ -1,0 +1,45 @@
+{
+  "id": "python-3153-31411-actualizar-ci",
+  "slug": "python-3153-31411-actualizar-ci",
+  "title": "Python 3.15.3 y 3.14.11: qué revisar antes de actualizar CI",
+  "description": "Python 3.15.3 y 3.14.11 actualizan el pip incluido y corrigen asyncio. Separa el parche de una migración y valida tu runner antes de desplegar.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/developer-tools.json",
+    "tags/open-source.json"
+  ],
+  "content": "./content.md",
+  "type": "article",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-12-15T05:00:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "Python.org: Python 3.15.3",
+      "url": "https://www.python.org/downloads/release/python-3153/"
+    },
+    {
+      "title": "Python.org: Python 3.14.11",
+      "url": "https://www.python.org/downloads/release/python-31411/"
+    },
+    {
+      "title": "CPython: cambios de 3.15.3",
+      "url": "https://docs.python.org/3.15/whatsnew/changelog.html#python-3-15-3-final"
+    },
+    {
+      "title": "CPython: cambios de 3.14.11",
+      "url": "https://docs.python.org/3.14/whatsnew/changelog.html#python-3-14-11-final"
+    },
+    {
+      "title": "Python 3.15: novedades y migración",
+      "url": "https://docs.python.org/3.15/whatsnew/3.15.html"
+    }
+  ],
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Una pieza dorada de actualización queda entre dos zócalos de distinto color en un banco de pruebas.",
+    "credit": "Ilustración editorial original"
+  }
+}

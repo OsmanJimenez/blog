@@ -1,0 +1,33 @@
+{
+  "id": "css-anchor-positioning-menu-borde",
+  "slug": "css-anchor-positioning-menu-borde",
+  "title": "CSS Anchor Positioning: cambia de lado un panel cerca del borde",
+  "description": "Posiciona un panel junto a su botón y deja que CSS pruebe alternativas arriba, abajo y a los lados. Comprueba que no tape el botón al cambiar de lado.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/frontend.json",
+    "tags/design-systems.json"
+  ],
+  "content": "./content.md",
+  "type": "guide",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-12-15T05:00:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "CSSWG: CSS Anchor Positioning Level 1",
+      "url": "https://drafts.csswg.org/css-anchor-position-1/"
+    },
+    {
+      "title": "Chrome for Developers: API de posicionamiento de anclas",
+      "url": "https://developer.chrome.com/docs/css-ui/anchor-positioning-api?hl=es-419"
+    }
+  ],
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "En una pantalla inclinada, un panel queda abierto por encima del botón cerca del borde inferior.",
+    "credit": "Ilustración editorial original"
+  }
+}

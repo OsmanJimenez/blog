@@ -1,0 +1,45 @@
+{
+  "id": "postgresql-brin-vs-btree-fechas",
+  "slug": "postgresql-brin-vs-btree-fechas",
+  "title": "BRIN vs B-tree en PostgreSQL: qué índice usar para filtrar por fecha",
+  "description": "Compara BRIN y B-tree para rangos de fechas en PostgreSQL con una prueba reproducible. Aprende a medir los bloques candidatos y el efecto del desorden.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/infrastructure.json",
+  "tags": [
+    "tags/architecture.json",
+    "tags/developer-tools.json"
+  ],
+  "content": "./content.md",
+  "type": "guide",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-12-15T05:00:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "PostgreSQL: BRIN Indexes",
+      "url": "https://www.postgresql.org/docs/19/brin.html"
+    },
+    {
+      "title": "PostgreSQL: Index Types",
+      "url": "https://www.postgresql.org/docs/19/indexes-types.html"
+    },
+    {
+      "title": "PostgreSQL: pg_stats",
+      "url": "https://www.postgresql.org/docs/19/view-pg-stats.html"
+    },
+    {
+      "title": "PostgreSQL: Using EXPLAIN",
+      "url": "https://www.postgresql.org/docs/19/using-explain.html"
+    },
+    {
+      "title": "PostgreSQL: Indexes and ORDER BY",
+      "url": "https://www.postgresql.org/docs/19/indexes-ordering.html"
+    }
+  ],
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Cuatro grupos de páginas se alinean en un riel; un grupo naranja está destacado.",
+    "credit": "Ilustración editorial original"
+  }
+}
