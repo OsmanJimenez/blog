@@ -1,0 +1,41 @@
+{
+  "id": "sqlite-backup-en-caliente-python",
+  "slug": "sqlite-backup-en-caliente-python",
+  "title": "Cómo respaldar SQLite en modo WAL sin cerrar la aplicación",
+  "description": "Crea una copia en caliente con sqlite3.backup() y verifica que restaura las transacciones confirmadas que copiar solo el archivo .db puede omitir.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/infrastructure.json",
+  "tags": [
+    "tags/architecture.json",
+    "tags/developer-tools.json"
+  ],
+  "content": "./content.md",
+  "type": "guide",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-12-15T02:00:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "SQLite: Online Backup API",
+      "url": "https://www.sqlite.org/backup.html"
+    },
+    {
+      "title": "SQLite: Write-Ahead Logging",
+      "url": "https://www.sqlite.org/wal.html"
+    },
+    {
+      "title": "Python: sqlite3.Connection.backup",
+      "url": "https://docs.python.org/es/3/library/sqlite3.html#sqlite3.Connection.backup"
+    },
+    {
+      "title": "SQLite: VACUUM INTO",
+      "url": "https://www.sqlite.org/lang_vacuum.html"
+    }
+  ],
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Un folio dorado entra en una bandeja de respaldo mientras varias hojas quedan en la pila de origen.",
+    "credit": "Ilustración editorial original"
+  }
+}
