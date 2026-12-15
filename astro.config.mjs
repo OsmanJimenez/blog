@@ -1,4 +1,4 @@
-import { cpSync, existsSync, readFileSync } from "node:fs";
+import { cpSync, existsSync, globSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "astro/config";
@@ -7,6 +7,16 @@ import sitemap from "@astrojs/sitemap";
 
 const siteConfig = JSON.parse(readFileSync(resolve("./config/site.json"), "utf-8"));
 const redirectsConfig = JSON.parse(readFileSync(resolve("./config/redirects.json"), "utf-8"));
+
+// Only attach dates to article routes emitted by Astro. Never use the build
+// time: publishing a new article doesn't modify any of the existing ones.
+/** @type {Map<string, string>} */
+const postLastModified = new Map();
+for (const filename of globSync("content/posts/*/*/*/*/post.json")) {
+  const { slug, publishedAt, updatedAt } = JSON.parse(readFileSync(filename, "utf-8"));
+  const lastmod = updatedAt ?? publishedAt;
+  if (typeof lastmod === "string") postLastModified.set(`/posts/${slug}/`, lastmod);
+}
 
 /** @type {Record<string, { status: 301 | 302 | 307 | 308; destination: string }>} */
 const astroRedirects = {};
@@ -39,6 +49,10 @@ export default defineConfig({
       },
     },
     sitemap({
+      serialize: (item) => {
+        const lastmod = postLastModified.get(new URL(item.url).pathname);
+        return lastmod ? { ...item, lastmod } : item;
+      },
       filter: (page) => {
         const pathname = new URL(page).pathname;
         if (pathname.startsWith("/search/")) return false;
