@@ -1,0 +1,50 @@
+{
+  "slug": "angular-takeuntildestroyed-switchmap-orden",
+  "title": "takeUntilDestroyed y switchMap en Angular: dónde cerrar la suscripción",
+  "description": "Comprueba por qué un flujo interno puede seguir activo al destruir el componente Angular y dónde colocar takeUntilDestroyed para ejecutar su limpieza.",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/frontend.json",
+    "tags/typescript.json",
+    "tags/architecture.json"
+  ],
+  "sources": [
+    {
+      "title": "Angular: takeUntilDestroyed",
+      "url": "https://angular.dev/api/core/rxjs-interop/takeUntilDestroyed"
+    },
+    {
+      "title": "Angular: cierre de suscripciones",
+      "url": "https://angular.dev/ecosystem/rxjs-interop/take-until-destroyed"
+    },
+    {
+      "title": "RxJS 7.8.2: implementación de switchMap",
+      "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/switchMap.ts"
+    },
+    {
+      "title": "Angular: DestroyRef",
+      "url": "https://angular.dev/api/core/DestroyRef"
+    },
+    {
+      "title": "Angular: AsyncPipe",
+      "url": "https://angular.dev/api/common/AsyncPipe"
+    },
+    {
+      "title": "Angular: observables de HttpClient",
+      "url": "https://angular.dev/guide/http/making-requests#http-observables"
+    }
+  ],
+  "id": "angular-takeuntildestroyed-switchmap-orden",
+  "author": "authors/editorial-team.json",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-16T05:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "type": "guide",
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Un enchufe dorado está separado de su conector entre dos tramos de cable.",
+    "credit": "Ilustración editorial original"
+  }
+}

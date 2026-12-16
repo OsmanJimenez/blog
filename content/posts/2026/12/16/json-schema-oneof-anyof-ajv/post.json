@@ -1,0 +1,41 @@
+{
+  "slug": "json-schema-oneof-anyof-ajv",
+  "title": "JSON Schema oneOf vs anyOf: cómo corregir ramas solapadas con Ajv",
+  "description": "Reproduce por qué oneOf rechaza un objeto que cumple dos ramas. Distingue cuándo usar anyOf y cómo usar required y const para validar variantes con Ajv.",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/api-design.json",
+    "tags/developer-tools.json"
+  ],
+  "sources": [
+    {
+      "title": "JSON Schema: combinación de esquemas",
+      "url": "https://json-schema.org/understanding-json-schema/reference/combining"
+    },
+    {
+      "title": "JSON Schema: propiedades de un objeto",
+      "url": "https://json-schema.org/understanding-json-schema/reference/object"
+    },
+    {
+      "title": "Ajv: composición y discriminator",
+      "url": "https://ajv.js.org/json-schema.html"
+    },
+    {
+      "title": "Ajv: preguntas frecuentes",
+      "url": "https://ajv.js.org/faq.html"
+    }
+  ],
+  "id": "json-schema-oneof-anyof-ajv",
+  "author": "authors/editorial-team.json",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-16T05:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "type": "guide",
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Tres puertas bajo arcos; la central tiene el marco dorado y un camino iluminado.",
+    "credit": "Ilustración editorial original"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "slug": "atralume-tokens-css-temas-anidados",
+  "title": "Atralume: cómo funcionan los tokens CSS en temas anidados",
+  "description": "Sigue los tokens de un botón en Atralume y descubre por qué un tema oscuro anidado puede heredar el color claro, aunque cambies la variable semántica.",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/design-systems.json",
+    "tags/frontend.json"
+  ],
+  "sources": [
+    {
+      "title": "Atralume: tokens del botón",
+      "url": "https://github.com/OsmanJimenez/Atralume/blob/e0e6b76445ca6aa65310a889386a3fa3b0d13b15/libs/angular/tokens/source/components/button.tokens.json"
+    },
+    {
+      "title": "Atralume: estilos de temas",
+      "url": "https://github.com/OsmanJimenez/Atralume/blob/e0e6b76445ca6aa65310a889386a3fa3b0d13b15/libs/angular/src/styles/themes.scss"
+    },
+    {
+      "title": "Atralume: puente de tokens con Taiga UI",
+      "url": "https://github.com/OsmanJimenez/Atralume/blob/e0e6b76445ca6aa65310a889386a3fa3b0d13b15/docs/architecture/taiga-ui-token-bridge.md"
+    },
+    {
+      "title": "W3C: propiedades personalizadas CSS",
+      "url": "https://www.w3.org/TR/css-variables-1/#defining-variables"
+    },
+    {
+      "title": "DTCG: formato de tokens 2025.10",
+      "url": "https://www.designtokens.org/tr/2025.10/format/"
+    }
+  ],
+  "type": "case-study",
+  "id": "atralume-tokens-css-temas-anidados",
+  "author": "authors/editorial-team.json",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-16T05:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Dos botones azules aparecen en una ventana clara con un panel oscuro anidado.",
+    "credit": "Ilustración editorial original"
+  }
+}
