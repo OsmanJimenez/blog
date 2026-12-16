@@ -1,0 +1,49 @@
+{
+  "slug": "go-testing-quick-fuzz-duraciones",
+  "title": "Go: testing/quick o fuzzing para comprobar duraciones sin perder precisión",
+  "description": "Comprueba que las duraciones de Go conservan sus nanosegundos. Compara pruebas de tabla, testing/quick y fuzzing con un ejemplo reproducible.",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/developer-tools.json",
+    "tags/open-source.json"
+  ],
+  "sources": [
+    {
+      "title": "Go: time.Duration",
+      "url": "https://pkg.go.dev/time#Duration"
+    },
+    {
+      "title": "Go: ParseDuration",
+      "url": "https://pkg.go.dev/time#ParseDuration"
+    },
+    {
+      "title": "Go: testing/quick",
+      "url": "https://pkg.go.dev/testing/quick"
+    },
+    {
+      "title": "Go: guía de fuzzing",
+      "url": "https://go.dev/doc/security/fuzz/"
+    },
+    {
+      "title": "Go: testing",
+      "url": "https://pkg.go.dev/testing"
+    },
+    {
+      "title": "Go: tutorial de fuzzing",
+      "url": "https://go.dev/doc/tutorial/fuzz"
+    }
+  ],
+  "id": "go-testing-quick-fuzz-duraciones",
+  "author": "authors/editorial-team.json",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-16T05:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "type": "guide",
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Un cronómetro destaca una marca pequeña entre las divisiones de su esfera.",
+    "credit": "Ilustración editorial original"
+  }
+}

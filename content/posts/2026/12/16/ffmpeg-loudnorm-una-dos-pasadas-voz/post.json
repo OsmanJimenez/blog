@@ -1,0 +1,37 @@
+{
+  "slug": "ffmpeg-loudnorm-una-dos-pasadas-voz",
+  "title": "FFmpeg loudnorm: una o dos pasadas para normalizar voz",
+  "description": "Compara una y dos pasadas con FFmpeg loudnorm. Mide LUFS y pico verdadero, confirma el modo lineal y verifica el audio exportado antes de publicarlo.",
+  "category": "categories/digital-tools.json",
+  "tags": [
+    "tags/multimedia.json",
+    "tags/developer-tools.json"
+  ],
+  "sources": [
+    {
+      "title": "FFmpeg: filtro loudnorm",
+      "url": "https://ffmpeg.org/ffmpeg-filters.html#loudnorm"
+    },
+    {
+      "title": "FFmpeg: aevalsrc",
+      "url": "https://ffmpeg.org/ffmpeg-filters.html#aevalsrc"
+    },
+    {
+      "title": "FFmpeg: opciones y flujos",
+      "url": "https://ffmpeg.org/ffmpeg.html"
+    }
+  ],
+  "id": "ffmpeg-loudnorm-una-dos-pasadas-voz",
+  "author": "authors/editorial-team.json",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-16T05:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "type": "guide",
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Un osciloscopio muestra barras de amplitud en dorado y verde.",
+    "credit": "Ilustración editorial original"
+  }
+}
