@@ -1,0 +1,37 @@
+{
+  "slug": "uv-tls-ca-store-certificados-0-13-17",
+  "title": "uv 0.13.17: cómo elegir el almacén de certificados TLS",
+  "description": "Qué cambia con --tls-ca-store en uv 0.13.17 y cómo distinguir UnknownIssuer, un nombre inválido y errores HTTP sin desactivar TLS.",
+  "type": "news",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/developer-tools.json",
+    "tags/security.json"
+  ],
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Un paquete viaja junto a dos archivadores de certificados; un sello indica que pasó el control.",
+    "credit": "Ilustración editorial original"
+  },
+  "id": "uv-tls-ca-store-certificados-0-13-17",
+  "author": "authors/editorial-team.json",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-17T05:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "sources": [
+    {
+      "title": "Astral: notas de uv 0.13.17",
+      "url": "https://github.com/astral-sh/uv/releases/tag/0.13.17"
+    },
+    {
+      "title": "Astral: guía de certificados TLS de uv 0.13.17",
+      "url": "https://github.com/astral-sh/uv/blob/0.13.17/docs/concepts/authentication/certificates.md"
+    },
+    {
+      "title": "Astral: referencia de configuración de uv",
+      "url": "https://docs.astral.sh/uv/reference/settings/#tls-ca-store"
+    }
+  ]
+}

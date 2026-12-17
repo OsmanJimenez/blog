@@ -1,0 +1,49 @@
+{
+  "slug": "orbit-busqueda-difusa-fusejs-productos-herramientas",
+  "title": "Orbit: buscar productos y herramientas con Fuse.js sin duplicar tarjetas",
+  "description": "Cómo Orbit indexa aplicaciones y acciones con Fuse.js: búsqueda sin tildes, sinónimos del catálogo y pruebas para ordenar resultados sin duplicar productos.",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/frontend.json",
+    "tags/architecture.json"
+  ],
+  "type": "case-study",
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Una brújula destaca uno de los compartimentos de un gabinete de herramientas.",
+    "credit": "Ilustración editorial original"
+  },
+  "id": "orbit-busqueda-difusa-fusejs-productos-herramientas",
+  "author": "authors/editorial-team.json",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-17T05:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "sources": [
+    {
+      "title": "Orbit: servicio de búsqueda en el commit revisado",
+      "url": "https://github.com/OsmanJimenez/Orbit/blob/c0b2c42c361b71e12a0db7ddd853bb6b7c389b2c/src/app/features/search/search.service.ts"
+    },
+    {
+      "title": "Orbit: manifiesto público de Fluxen",
+      "url": "https://github.com/OsmanJimenez/Orbit/blob/c0b2c42c361b71e12a0db7ddd853bb6b7c389b2c/public/registry/products/fluxen.json"
+    },
+    {
+      "title": "Orbit: pruebas de relevancia del catálogo",
+      "url": "https://github.com/OsmanJimenez/Orbit/blob/c0b2c42c361b71e12a0db7ddd853bb6b7c389b2c/src/app/features/search/search.service.spec.ts"
+    },
+    {
+      "title": "Orbit: catálogo público",
+      "url": "https://orbit.osmanjimenez.dev/"
+    },
+    {
+      "title": "Fuse.js: opciones de búsqueda",
+      "url": "https://www.fusejs.io/api/options.html"
+    },
+    {
+      "title": "Fuse.js: guía de rendimiento",
+      "url": "https://www.fusejs.io/performance.html"
+    }
+  ]
+}

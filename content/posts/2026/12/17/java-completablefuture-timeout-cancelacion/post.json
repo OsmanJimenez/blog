@@ -1,0 +1,33 @@
+{
+  "slug": "java-completablefuture-timeout-cancelacion",
+  "title": "CompletableFuture en Java: limitar la espera no cancela la tarea",
+  "description": "Compara orTimeout y Future.cancel en Java 21. Limita la espera de un consumidor sin alterar el futuro compartido y comprueba cuándo se interrumpe el trabajo.",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/architecture.json",
+    "tags/api-design.json"
+  ],
+  "type": "guide",
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Un reloj marca la hora mientras un paquete avanza en una cinta transportadora.",
+    "credit": "Ilustración editorial original"
+  },
+  "id": "java-completablefuture-timeout-cancelacion",
+  "author": "authors/editorial-team.json",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-17T05:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "sources": [
+    {
+      "title": "Java SE 21: CompletableFuture",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html"
+    },
+    {
+      "title": "Java SE 21: Future",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Future.html"
+    }
+  ]
+}
