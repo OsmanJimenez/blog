@@ -1,0 +1,41 @@
+{
+  "slug": "python-threadpoolexecutor-map-buffersize",
+  "title": "ThreadPoolExecutor.map en Python: limitar la cola con buffersize",
+  "description": "Evita adelantar miles de tareas con buffersize en Python 3.14. Comprueba qué cambia en el consumo de entradas y por qué map conserva el orden.",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/developer-tools.json",
+    "tags/architecture.json"
+  ],
+  "sources": [
+    {
+      "title": "Python 3.14: `concurrent.futures` y `Executor.map`",
+      "url": "https://docs.python.org/es/3.14/library/concurrent.futures.html#concurrent.futures.Executor.map"
+    },
+    {
+      "title": "documentación del módulo",
+      "url": "https://docs.python.org/3.14/library/concurrent.futures.html"
+    },
+    {
+      "title": "Python 3.14: espera y finalización de futuros",
+      "url": "https://docs.python.org/3.14/library/concurrent.futures.html#concurrent.futures.wait"
+    },
+    {
+      "title": "Python 3.14: `itertools.islice`",
+      "url": "https://docs.python.org/3.14/library/itertools.html#itertools.islice"
+    }
+  ],
+  "id": "python-threadpoolexecutor-map-buffersize",
+  "author": "authors/editorial-team.json",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-17T02:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "type": "guide",
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Cuatro paquetes recorren una cinta transportadora con una barrera entre ellos.",
+    "credit": "Ilustración editorial original"
+  }
+}
