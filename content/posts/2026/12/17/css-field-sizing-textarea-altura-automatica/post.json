@@ -1,0 +1,37 @@
+{
+  "slug": "css-field-sizing-textarea-altura-automatica",
+  "title": "CSS field-sizing: un textarea de altura automática sin JavaScript",
+  "description": "Haz que un textarea crezca con el contenido, limite su altura y conserve el desplazamiento. Comprueba cuándo una altura fija impide el ajuste.",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/frontend.json",
+    "tags/design-systems.json"
+  ],
+  "type": "guide",
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Un bloque de texto se despliega dentro de un marco, junto a una flecha que indica el límite vertical.",
+    "credit": "Ilustración editorial original"
+  },
+  "id": "css-field-sizing-textarea-altura-automatica",
+  "author": "authors/editorial-team.json",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-17T05:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "sources": [
+    {
+      "title": "CSSWG: dimensionamiento de los controles de formulario",
+      "url": "https://drafts.csswg.org/css-forms-1/#field-sizing"
+    },
+    {
+      "title": "Chrome for Developers: campos ajustados al contenido",
+      "url": "https://developer.chrome.com/docs/modern-web-guidance/guides/forms/form-fields-automatically-fit-contents"
+    },
+    {
+      "title": "WHATWG: elemento textarea",
+      "url": "https://html.spec.whatwg.org/multipage/form-elements.html#the-textarea-element"
+    }
+  ]
+}

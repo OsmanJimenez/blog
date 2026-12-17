@@ -1,0 +1,37 @@
+{
+  "slug": "angular-formarray-value-getrawvalue-disabled",
+  "title": "Angular FormArray: value vs getRawValue con filas deshabilitadas",
+  "description": "Comprueba por qué FormArray.value omite filas y campos deshabilitados y cómo conservar un identificador estable al construir el objeto que envías a la API.",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/frontend.json",
+    "tags/typescript.json"
+  ],
+  "type": "guide",
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Tres fichas de formulario sobre una bandeja; una línea diagonal tacha la ficha central.",
+    "credit": "Ilustración editorial original"
+  },
+  "id": "angular-formarray-value-getrawvalue-disabled",
+  "author": "authors/editorial-team.json",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-17T05:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "sources": [
+    {
+      "title": "Angular: formularios reactivos estrictamente tipados",
+      "url": "https://angular.dev/guide/forms/typed-forms"
+    },
+    {
+      "title": "Angular: API de FormArray",
+      "url": "https://angular.dev/api/forms/FormArray"
+    },
+    {
+      "title": "Angular: API de FormRecord",
+      "url": "https://angular.dev/api/forms/FormRecord"
+    }
+  ]
+}
