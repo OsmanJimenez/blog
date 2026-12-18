@@ -1,0 +1,37 @@
+{
+  "slug": "storybook-10-6-11-storybook-lock",
+  "title": "Storybook 10.6.11: qué guarda el nuevo storybook.lock",
+  "description": "Comprueba por qué aparece storybook.lock al actualizar Storybook, qué comandos lo escriben y por qué no reemplaza el lockfile del gestor de paquetes.",
+  "type": "news",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/frontend.json",
+    "tags/developer-tools.json"
+  ],
+  "id": "storybook-10-6-11-storybook-lock",
+  "author": "authors/editorial-team.json",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-18T05:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "sources": [
+    {
+      "title": "Storybook: publicación estable 10.6.11",
+      "url": "https://github.com/storybookjs/storybook/releases/tag/v10.6.11"
+    },
+    {
+      "title": "Storybook: cambio integrado que introduce storybook.lock",
+      "url": "https://github.com/storybookjs/storybook/pull/38347"
+    },
+    {
+      "title": "Registro npm: metadatos de Storybook 10.6.11",
+      "url": "https://registry.npmjs.org/storybook/10.6.11"
+    }
+  ],
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Un cuaderno abierto con un sello de revisión está junto a un expositor de componentes.",
+    "credit": "Ilustración editorial original"
+  }
+}
