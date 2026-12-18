@@ -1,0 +1,41 @@
+{
+  "slug": "html-alt-vacio-imagen-decorativa-boton",
+  "title": "HTML alt vacío: cuándo una imagen decora y cuándo nombra un botón",
+  "description": "Distingue alt vacío, atributo ausente y aria-hidden. Reproduce seis casos en Chromium y evita que un botón con solo un icono quede sin nombre.",
+  "type": "guide",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/frontend.json",
+    "tags/design-systems.json"
+  ],
+  "id": "html-alt-vacio-imagen-decorativa-boton",
+  "author": "authors/editorial-team.json",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-18T02:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "sources": [
+    {
+      "title": "W3C WAI: árbol de decisión para alt",
+      "url": "https://www.w3.org/WAI/tutorials/images/decision-tree/"
+    },
+    {
+      "title": "W3C WAI: imágenes decorativas",
+      "url": "https://www.w3.org/WAI/tutorials/images/decorative/"
+    },
+    {
+      "title": "W3C WAI: imágenes funcionales",
+      "url": "https://www.w3.org/WAI/tutorials/images/functional/"
+    },
+    {
+      "title": "W3C: cálculo del nombre y descripción accesibles",
+      "url": "https://www.w3.org/TR/accname-1.2/"
+    }
+  ],
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Una puerta lleva una señal de dirección y, a su lado, cuelga un cuadro decorativo.",
+    "credit": "Ilustración editorial original"
+  }
+}
