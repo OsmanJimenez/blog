@@ -1,0 +1,41 @@
+{
+  "slug": "css-content-visibility-altura-reservada",
+  "title": "CSS content-visibility: reserva la altura antes de renderizar",
+  "description": "Prueba qué altura reserva content-visibility: auto, cuándo se recuerda el tamaño real y cuándo conviene virtualizar la lista en lugar de usar CSS.",
+  "type": "guide",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/frontend.json",
+    "tags/web-performance.json"
+  ],
+  "id": "css-content-visibility-altura-reservada",
+  "author": "authors/editorial-team.json",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-18T05:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "sources": [
+    {
+      "title": "CSSWG: CSS Containment Module Level 2",
+      "url": "https://drafts.csswg.org/css-contain-2/#content-visibility"
+    },
+    {
+      "title": "CSSWG: CSS Box Sizing Module Level 4",
+      "url": "https://drafts.csswg.org/css-sizing-4/#contain-intrinsic-size"
+    },
+    {
+      "title": "web.dev: implementación de content-visibility",
+      "url": "https://web.dev/articles/content-visibility"
+    },
+    {
+      "title": "Blink: intención de implementar auto implícito",
+      "url": "https://groups.google.com/a/chromium.org/g/blink-dev/c/aYpmS8hP2UQ"
+    }
+  ],
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Dos vitrinas contienen objetos apilados; una tiene la persiana parcialmente cerrada y la otra muestra una pila más alta.",
+    "credit": "Ilustración editorial original"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "slug": "fluxen-csv-json-ceros-izquierda-tipos",
+  "title": "Fluxen: cómo pasar de CSV a JSON sin perder ceros a la izquierda",
+  "description": "Revisa cómo Fluxen convierte CSV a JSON, qué hace el tipado automático con códigos y números largos y cuándo conviene conservar las columnas como texto.",
+  "type": "case-study",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/developer-tools.json",
+    "tags/typescript.json"
+  ],
+  "id": "fluxen-csv-json-ceros-izquierda-tipos",
+  "author": "authors/editorial-team.json",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-18T05:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "sources": [
+    {
+      "title": "Fluxen: lógica del conversor, revisión fijada",
+      "url": "https://github.com/OsmanJimenez/Fluxen/blob/b2da97532fe17c1efd4cf0a8b13499535405bfb4/src/app/features/data/csv-to-json/csv-to-json.logic.ts"
+    },
+    {
+      "title": "Fluxen: componente de CSV a JSON, revisión fijada",
+      "url": "https://github.com/OsmanJimenez/Fluxen/blob/b2da97532fe17c1efd4cf0a8b13499535405bfb4/src/app/features/data/csv-to-json/csv-to-json.component.ts"
+    },
+    {
+      "title": "Fluxen: lector de CSV, revisión fijada",
+      "url": "https://github.com/OsmanJimenez/Fluxen/blob/b2da97532fe17c1efd4cf0a8b13499535405bfb4/src/app/infrastructure/data/csv-helpers.ts"
+    },
+    {
+      "title": "Fluxen: sitio público",
+      "url": "https://osmanjimenez.github.io/Fluxen/"
+    },
+    {
+      "title": "Fluxen: bloqueo de dependencias revisado",
+      "url": "https://github.com/OsmanJimenez/Fluxen/blob/b2da97532fe17c1efd4cf0a8b13499535405bfb4/package-lock.json"
+    }
+  ],
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Una etiqueta de papel con ceros está protegida por una caja; tres cubos recorren una superficie separada.",
+    "credit": "Ilustración editorial original"
+  }
+}
