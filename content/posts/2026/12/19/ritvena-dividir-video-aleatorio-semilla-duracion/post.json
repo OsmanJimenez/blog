@@ -1,0 +1,53 @@
+{
+  "slug": "ritvena-dividir-video-aleatorio-semilla-duracion",
+  "title": "Ritvena: dividir un vídeo en clips aleatorios con duración limitada",
+  "description": "Comprueba cómo Ritvena divide vídeo en fragmentos aleatorios reproducibles por semilla, detecta rangos imposibles y administra el sobrante sin ocultarlo.",
+  "type": "case-study",
+  "id": "ritvena-dividir-video-aleatorio-semilla-duracion",
+  "category": "categories/digital-tools.json",
+  "tags": [
+    "tags/multimedia.json",
+    "tags/developer-tools.json"
+  ],
+  "author": "authors/editorial-team.json",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-19T05:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "sources": [
+    {
+      "title": "Ritvena: algoritmo público de segmentación",
+      "url": "https://github.com/OsmanJimenez/Ritvena/blob/4f94af8d78cb98f15970fc680fd1896068600a8b/src/app/domain/segments/segmentation.ts"
+    },
+    {
+      "title": "Ritvena: pruebas de segmentación",
+      "url": "https://github.com/OsmanJimenez/Ritvena/blob/4f94af8d78cb98f15970fc680fd1896068600a8b/src/app/domain/segments/segmentation.spec.ts"
+    },
+    {
+      "title": "Ritvena: conversión y formato de tiempo",
+      "url": "https://github.com/OsmanJimenez/Ritvena/blob/4f94af8d78cb98f15970fc680fd1896068600a8b/src/app/domain/time/timecode.ts"
+    },
+    {
+      "title": "Ritvena: componente de división",
+      "url": "https://github.com/OsmanJimenez/Ritvena/blob/4f94af8d78cb98f15970fc680fd1896068600a8b/src/app/features/split/split.component.ts"
+    },
+    {
+      "title": "Ritvena: dependencias bloqueadas",
+      "url": "https://github.com/OsmanJimenez/Ritvena/blob/4f94af8d78cb98f15970fc680fd1896068600a8b/package-lock.json"
+    },
+    {
+      "title": "Aplicación pública de Ritvena",
+      "url": "https://osmanjimenez.github.io/Ritvena/"
+    },
+    {
+      "title": "FFmpeg: documentación del segmentador",
+      "url": "https://ffmpeg.org/ffmpeg-formats.html#segment"
+    }
+  ],
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Una tira de película inclinada tiene cuadros de paisajes de diferentes anchuras.",
+    "credit": "Ilustración editorial original"
+  }
+}
