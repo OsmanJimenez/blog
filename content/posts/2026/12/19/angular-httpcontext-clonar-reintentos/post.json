@@ -1,0 +1,54 @@
+{
+  "slug": "angular-httpcontext-clonar-reintentos",
+  "title": "Angular: HttpContext al clonar y reintentar una petición",
+  "description": "Reproduce qué ocurre con HttpContext al clonar una solicitud y al reintentar un observable de Angular. Conserva las marcas y aísla cada nueva ejecución.",
+  "type": "guide",
+  "id": "angular-httpcontext-clonar-reintentos",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/typescript.json",
+    "tags/frontend.json",
+    "tags/api-design.json"
+  ],
+  "author": "authors/editorial-team.json",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-19T05:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "sources": [
+    {
+      "title": "Angular: interceptores y metadatos de petición",
+      "url": "https://angular.dev/guide/http/interceptors"
+    },
+    {
+      "title": "Angular: solicitudes con HttpClient",
+      "url": "https://angular.dev/guide/http/making-requests"
+    },
+    {
+      "title": "Angular: referencia de HttpContext",
+      "url": "https://angular.dev/api/common/http/HttpContext"
+    },
+    {
+      "title": "Angular: referencia de HttpRequest",
+      "url": "https://angular.dev/api/common/http/HttpRequest"
+    },
+    {
+      "title": "Angular: referencia de HttpContextToken",
+      "url": "https://angular.dev/api/common/http/HttpContextToken"
+    },
+    {
+      "title": "RxJS: operador retry",
+      "url": "https://rxjs.dev/api/operators/retry"
+    },
+    {
+      "title": "RxJS: fábrica defer",
+      "url": "https://rxjs.dev/api/index/function/defer"
+    }
+  ],
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Dos sobres unidos a la misma etiqueta viajan por una trayectoria circular.",
+    "credit": "Ilustración editorial original"
+  }
+}

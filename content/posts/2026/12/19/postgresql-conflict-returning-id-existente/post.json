@@ -1,0 +1,49 @@
+{
+  "slug": "postgresql-conflict-returning-id-existente",
+  "title": "Por qué RETURNING no devuelve el ID existente en PostgreSQL",
+  "description": "Compara DO NOTHING, DO UPDATE y DO SELECT en PostgreSQL: recupera el ID sin una actualización ficticia y comprende las condiciones de concurrencia.",
+  "type": "guide",
+  "id": "postgresql-conflict-returning-id-existente",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/architecture.json",
+    "tags/developer-tools.json"
+  ],
+  "author": "authors/editorial-team.json",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-19T05:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "sources": [
+    {
+      "title": "PostgreSQL 18: INSERT y resolución de conflictos",
+      "url": "https://www.postgresql.org/docs/18/sql-insert.html"
+    },
+    {
+      "title": "PostgreSQL 18: niveles de aislamiento",
+      "url": "https://www.postgresql.org/docs/18/transaction-iso.html"
+    },
+    {
+      "title": "PostgreSQL 18: consultas WITH y sentencias que modifican datos",
+      "url": "https://www.postgresql.org/docs/18/queries-with.html"
+    },
+    {
+      "title": "PostgreSQL 19: INSERT, incluida la acción DO SELECT",
+      "url": "https://www.postgresql.org/docs/19/sql-insert.html"
+    },
+    {
+      "title": "PostgreSQL 19: aislamiento de transacciones",
+      "url": "https://www.postgresql.org/docs/19/transaction-iso.html"
+    },
+    {
+      "title": "PostgreSQL 18: funciones y comportamiento de las secuencias",
+      "url": "https://www.postgresql.org/docs/18/functions-sequence.html"
+    }
+  ],
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Un archivador contiene una etiqueta y otras dos se acercan por fuera.",
+    "credit": "Ilustración editorial original"
+  }
+}
