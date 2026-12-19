@@ -57,13 +57,13 @@ const stripBlocks = blocks.slice(3);
         </a>
       </div>
 
-      <div class="grid gap-5 xl:grid-cols-12 items-stretch">
+      <div class="grid grid-cols-1 gap-5 xl:grid-cols-12 items-stretch">
         <div class={primaryBlock.posts.length > 1 ? "xl:col-span-6" : "xl:col-span-12"}>
           <PostCard post={primaryBlock.posts[0]!} site={site} variant="standard" />
         </div>
 
         {primaryBlock.posts.length > 1 && (
-          <div class="xl:col-span-6 grid gap-3.5 content-stretch">
+          <div class="xl:col-span-6 grid grid-cols-1 gap-3.5 content-stretch">
             {primaryBlock.posts.slice(1, 4).map((post) => (
               <PostCard post={post} site={site} variant="compact" />
             ))}
