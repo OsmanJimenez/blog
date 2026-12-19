@@ -1,0 +1,37 @@
+{
+  "slug": "python-zoneinfo-fold-hora-ambigua",
+  "title": "Python zoneinfo: detecta horas duplicadas e inexistentes con fold",
+  "description": "Reproduce una hora duplicada y otra inexistente con Python zoneinfo. Valida con una ida y vuelta por UTC y evita que dos reservas se confundan.",
+  "type": "guide",
+  "id": "python-zoneinfo-fold-hora-ambigua",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/architecture.json",
+    "tags/api-design.json"
+  ],
+  "author": "authors/editorial-team.json",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-19T02:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "sources": [
+    {
+      "title": "Python 3.12: ZoneInfo y datos de zonas horarias",
+      "url": "https://docs.python.org/3.12/library/zoneinfo.html"
+    },
+    {
+      "title": "Python 3.12: datetime y comparación de fechas",
+      "url": "https://docs.python.org/3.12/library/datetime.html#datetime-objects"
+    },
+    {
+      "title": "PEP 495: desambiguación de tiempos locales",
+      "url": "https://peps.python.org/pep-0495/"
+    }
+  ],
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Dos relojes de sobremesa de colores distintos marcan la misma hora.",
+    "credit": "Ilustración editorial original"
+  }
+}

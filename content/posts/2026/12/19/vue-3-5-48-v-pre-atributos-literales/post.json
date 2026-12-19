@@ -1,0 +1,45 @@
+{
+  "slug": "vue-3-5-48-v-pre-atributos-literales",
+  "title": "Vue 3.5.48 corrige v-pre: prueba los atributos literales",
+  "description": "Vue 3.5.48 corrige la pérdida de dos puntos en v-pre. Compara el compilador con 3.5.47, reproduce la diferencia y decide cuándo actualizar.",
+  "type": "news",
+  "id": "vue-3-5-48-v-pre-atributos-literales",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/developer-tools.json",
+    "tags/frontend.json"
+  ],
+  "author": "authors/editorial-team.json",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-19T02:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "sources": [
+    {
+      "title": "Vue Core: publicación estable v3.5.48",
+      "url": "https://github.com/vuejs/core/releases/tag/v3.5.48"
+    },
+    {
+      "title": "Vue Core: changelog fijado en v3.5.48",
+      "url": "https://raw.githubusercontent.com/vuejs/core/v3.5.48/CHANGELOG.md"
+    },
+    {
+      "title": "Commit de la corrección de v-pre",
+      "url": "https://github.com/vuejs/core/commit/c38f697f17840716c2ce6cdaba26ed7853b1c1e3"
+    },
+    {
+      "title": "Vue: directivas integradas, referencia de v-pre",
+      "url": "https://vuejs.org/api/built-in-directives"
+    },
+    {
+      "title": "Registro npm: @vue/compiler-dom 3.5.48",
+      "url": "https://registry.npmjs.org/@vue%2fcompiler-dom/3.5.48"
+    }
+  ],
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Dos pantallas muestran fragmentos de colores; la de la derecha conserva pares de puntos entre los fragmentos.",
+    "credit": "Ilustración editorial original"
+  }
+}

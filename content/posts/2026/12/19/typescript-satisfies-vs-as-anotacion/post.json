@@ -1,0 +1,49 @@
+{
+  "slug": "typescript-satisfies-vs-as-anotacion",
+  "title": "TypeScript satisfies vs as: comprobar mapas de configuración sin perder tipos",
+  "description": "Compara satisfies, as y las anotaciones en TypeScript con un registro de rutas: conserva tipos útiles, detecta erratas y distingue la validación en ejecución.",
+  "type": "guide",
+  "id": "typescript-satisfies-vs-as-anotacion",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/typescript.json",
+    "tags/developer-tools.json"
+  ],
+  "author": "authors/editorial-team.json",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-19T02:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "sources": [
+    {
+      "title": "TypeScript 4.9: operador satisfies",
+      "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html"
+    },
+    {
+      "title": "TypeScript Handbook: tipos de objetos y propiedades excedentes",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/objects.html"
+    },
+    {
+      "title": "TypeScript Handbook: aserciones y tipos literales",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+    },
+    {
+      "title": "TypeScript 3.4: const assertions",
+      "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-4.html"
+    },
+    {
+      "title": "TypeScript TSConfig: exactOptionalPropertyTypes",
+      "url": "https://www.typescriptlang.org/tsconfig/exactOptionalPropertyTypes.html"
+    },
+    {
+      "title": "TypeScript TSConfig: noUncheckedIndexedAccess",
+      "url": "https://www.typescriptlang.org/tsconfig/noUncheckedIndexedAccess.html"
+    }
+  ],
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Tres piezas de formas distintas flotan sobre un molde con aberturas a juego.",
+    "credit": "Ilustración editorial original"
+  }
+}
