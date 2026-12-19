@@ -1,0 +1,41 @@
+{
+  "slug": "rag-local-evaluar-recall-precision-k",
+  "title": "Cómo evaluar un RAG local con Recall@k y Precision@k",
+  "description": "Mide Recall@k y Precision@k con Python, compara dos resultados de búsqueda y detecta regresiones de recuperación ocultas en las medias de tu RAG local.",
+  "type": "guide",
+  "id": "rag-local-evaluar-recall-precision-k",
+  "category": "categories/artificial-intelligence.json",
+  "tags": [
+    "tags/ai-workflows.json",
+    "tags/local-ai.json"
+  ],
+  "author": "authors/editorial-team.json",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-19T02:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "sources": [
+    {
+      "title": "NIST TREC: juicios de relevancia",
+      "url": "https://trec.nist.gov/data/reljudge_eng.html"
+    },
+    {
+      "title": "ir-measures: Recall@k y éxito en las primeras posiciones",
+      "url": "https://ir-measur.es/en/latest/measures.html#r"
+    },
+    {
+      "title": "ir-measures: rango recíproco",
+      "url": "https://ir-measur.es/en/latest/measures.html#rr"
+    },
+    {
+      "title": "Microsoft Learn: fase de recuperación de información en RAG",
+      "url": "https://learn.microsoft.com/es-es/azure/architecture/ai-ml/guide/rag/rag-information-retrieval"
+    }
+  ],
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Una lupa recorre varias fichas de papel; algunas se distinguen por un círculo.",
+    "credit": "Ilustración editorial original"
+  }
+}
