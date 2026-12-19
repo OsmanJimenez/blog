@@ -120,6 +120,50 @@ test.describe("Editorial Portal E2E & Accessibility", () => {
     await expect(page.locator("#mobile-nav-panel")).not.toBeVisible();
   });
 
+  test("featured titles wrap without horizontal overflow before and after rotation", async ({ page }) => {
+    await page.clock.setFixedTime(new Date(0)); // Keep the initial server-rendered slide.
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    const title = page.locator("[data-featured-lead-slot] h2 a");
+    const next = page.locator("[data-featured-next]");
+
+    async function expectTitleToFit(text: string) {
+      // Pin the content without depending on the date-selected articles.
+      await title.evaluate((link, value) => {
+        link.textContent = value;
+      }, text);
+      const fits = await title.evaluate((link) => {
+        const heading = link.parentElement!;
+        const bounds = heading.getBoundingClientRect();
+        const range = document.createRange();
+        range.selectNodeContents(link);
+        const lines = Array.from(range.getClientRects());
+        return (
+          new Set(lines.map((line) => line.top)).size > 1 &&
+          getComputedStyle(heading).webkitLineClamp === "none" &&
+          lines.every((line) => line.left >= bounds.left - 1 && line.right <= bounds.right + 1)
+        );
+      });
+      expect(fits, text).toBe(true);
+      const hasOverflow = await page.evaluate(
+        () => document.documentElement.scrollWidth > document.documentElement.clientWidth
+      );
+      expect(hasOverflow, text).toBe(false);
+    }
+
+    const longTitle = "Cómo solucionar ERR_CERT_AUTHORITY_INVALID y errores de certificados SSL";
+    for (const width of [390, 320]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto("/");
+      await expect(next).toHaveAttribute("data-bound", "true");
+      await page.evaluate(() => document.fonts.ready.then(() => undefined));
+      await expectTitleToFit(longTitle);
+      await next.focus();
+      await page.keyboard.press("Enter");
+      await expect(title).not.toHaveText(longTitle);
+      await expectTitleToFit(`${longTitle} con ERR_CERTIFICATE_TRANSPARENCY_REQUIRED`);
+    }
+  });
+
   test("RSS, category RSS, news sitemap, OG PNG card, robots.txt AI policy, and SEO metadata behave correctly", async ({ request, page }) => {
     const rssRes = await request.get("/rss.xml");
     expect(rssRes.status()).toBe(200);

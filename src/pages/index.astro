@@ -201,13 +201,13 @@ const validSlugs = allPublicPosts.map((p) => p.slug);
           data-featured-rotator
           class="space-y-3 animate-soft-enter stagger-1"
         >
-          <div data-featured-stage class="grid gap-5 xl:grid-cols-12 items-stretch">
-            <div data-featured-lead-slot class={initialSecondary.length > 0 ? "xl:col-span-8" : "xl:col-span-12"}>
+          <div data-featured-stage class="grid grid-cols-1 gap-5 xl:grid-cols-12 items-stretch">
+            <div data-featured-lead-slot class={initialSecondary.length > 0 ? "min-w-0 xl:col-span-8" : "min-w-0 xl:col-span-12"}>
               <PostCard post={initialLead} site={site} variant="featured" priority />
             </div>
 
             {initialSecondary.length > 0 && (
-              <div data-featured-secondary-slot class="xl:col-span-4 grid gap-4 content-stretch">
+              <div data-featured-secondary-slot class="min-w-0 xl:col-span-4 grid grid-cols-1 gap-4 content-stretch">
                 {initialSecondary.map((post) => (
                   <PostCard post={post} site={site} variant="compact" />
                 ))}
@@ -459,7 +459,7 @@ const validSlugs = allPublicPosts.map((p) => p.slug);
                 </a>
                 <span class="text-muted font-medium">${escapeHtml(post.typeLabel)}</span>
               </div>
-              <h2 class="font-heading text-2xl sm:text-[1.75rem] font-extrabold leading-tight tracking-tight text-foreground group-hover:text-primary transition-colors">
+              <h2 class="font-heading text-2xl sm:text-[1.75rem] font-extrabold leading-tight tracking-tight wrap-anywhere text-foreground group-hover:text-primary transition-colors">
                 <a href="${escapeHtml(post.href)}">${escapeHtml(post.title)}</a>
               </h2>
               <p class="text-sm sm:text-base text-muted leading-relaxed line-clamp-3">${escapeHtml(post.description)}</p>
