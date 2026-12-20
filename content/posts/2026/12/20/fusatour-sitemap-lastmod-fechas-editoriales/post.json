@@ -1,0 +1,54 @@
+{
+  "slug": "fusatour-sitemap-lastmod-fechas-editoriales",
+  "title": "FusaTour: cómo fijar lastmod en el sitemap sin usar la fecha del build",
+  "description": "Comprueba cómo FusaTour toma lastmod de su catálogo: 36 URL conservadas, 19 fechas editoriales y un caso que revela cuándo usar un parser XML.",
+  "type": "guide",
+  "id": "fusatour-sitemap-lastmod-fechas-editoriales",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/seo.json",
+    "tags/frontend.json",
+    "tags/developer-tools.json"
+  ],
+  "author": "authors/editorial-team.json",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-20T05:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "sources": [
+    {
+      "title": "FusaTour: script de fechas del sitemap (commit fijado)",
+      "url": "https://github.com/OsmanJimenez/FusaTour_2.0/blob/8752987078e2e4acce799ec57423ddbbfe642728/scripts/stamp-sitemap.mjs#L1-L31"
+    },
+    {
+      "title": "FusaTour: rutas enumeradas para prerender",
+      "url": "https://github.com/OsmanJimenez/FusaTour_2.0/blob/8752987078e2e4acce799ec57423ddbbfe642728/src/app/app.routes.server.ts#L42-L49"
+    },
+    {
+      "title": "FusaTour: configuración de compilación y postbuild",
+      "url": "https://github.com/OsmanJimenez/FusaTour_2.0/blob/8752987078e2e4acce799ec57423ddbbfe642728/package.json#L5-L12"
+    },
+    {
+      "title": "FusaTour: sitemap público",
+      "url": "https://fusatour.osmanjimenez.dev/sitemap.xml"
+    },
+    {
+      "title": "Sitemaps.org: protocolo en español",
+      "url": "https://www.sitemaps.org/es/protocol.html"
+    },
+    {
+      "title": "Google Search Central: crear y enviar un sitemap",
+      "url": "https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap?hl=es"
+    },
+    {
+      "title": "npm CLI: scripts previos y posteriores",
+      "url": "https://docs.npmjs.com/cli/v11/using-npm/scripts#pre--post-scripts"
+    }
+  ],
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Un mapa con un sendero verde y tres fichas; dos llevan un sello circular y la tercera está sin marcar.",
+    "credit": "Ilustración editorial original"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "slug": "html-details-name-acordeon-exclusivo",
+  "title": "Acordeón HTML sin JavaScript: usa details name sin mezclar grupos",
+  "description": "Crea un acordeón exclusivo con details name, prueba con teclado cuándo se cierra un panel y decide si necesitas un componente propio.",
+  "type": "guide",
+  "id": "html-details-name-acordeon-exclusivo",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/frontend.json",
+    "tags/design-systems.json"
+  ],
+  "author": "authors/editorial-team.json",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-20T05:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "sources": [
+    {
+      "title": "WHATWG HTML: elemento details y grupos con name",
+      "url": "https://html.spec.whatwg.org/multipage/interactive-elements.html#the-details-element"
+    },
+    {
+      "title": "Chrome for Developers: acordeón exclusivo y compatibilidad",
+      "url": "https://developer.chrome.com/docs/css-ui/exclusive-accordion"
+    },
+    {
+      "title": "W3C WAI APG: patrón para acordeones",
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/accordion/"
+    }
+  ],
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Tres compartimentos de papel en fila; el del centro se despliega y deja ver una hoja clara.",
+    "credit": "Ilustración editorial original"
+  }
+}

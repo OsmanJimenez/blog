@@ -1,0 +1,41 @@
+{
+  "slug": "java-files-move-escritura-atomica",
+  "title": "Java: cómo publicar archivos completos con Files.move y ATOMIC_MOVE",
+  "description": "Evita que otro proceso lea un archivo parcial en Java. Prueba un temporal, el reemplazo con ATOMIC_MOVE y el rechazo entre proveedores.",
+  "type": "guide",
+  "id": "java-files-move-escritura-atomica",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/architecture.json",
+    "tags/developer-tools.json"
+  ],
+  "author": "authors/editorial-team.json",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-20T05:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "sources": [
+    {
+      "title": "OpenJDK 21: contrato de Files.move y Files.newOutputStream",
+      "url": "https://github.com/openjdk/jdk21u/blob/125d88950606beb4fedae0721a422ec5a352c1e4/src/java.base/share/classes/java/nio/file/Files.java"
+    },
+    {
+      "title": "OpenJDK 21: AtomicMoveNotSupportedException",
+      "url": "https://github.com/openjdk/jdk21u/blob/125d88950606beb4fedae0721a422ec5a352c1e4/src/java.base/share/classes/java/nio/file/AtomicMoveNotSupportedException.java"
+    },
+    {
+      "title": "OpenJDK 21: contrato de FileChannel.force",
+      "url": "https://github.com/openjdk/jdk21u/blob/125d88950606beb4fedae0721a422ec5a352c1e4/src/java.base/share/classes/java/nio/channels/FileChannel.java"
+    },
+    {
+      "title": "OpenJDK 21: proveedor ZIP de NIO",
+      "url": "https://github.com/openjdk/jdk21u/blob/125d88950606beb4fedae0721a422ec5a352c1e4/src/jdk.zipfs/share/classes/jdk/nio/zipfs/ZipFileSystemProvider.java"
+    }
+  ],
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Un marco de exposición sostiene una hoja verde completa, mientras una hoja naranja espera en una bandeja lateral.",
+    "credit": "Ilustración editorial original"
+  }
+}
