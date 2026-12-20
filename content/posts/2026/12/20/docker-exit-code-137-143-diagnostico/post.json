@@ -1,0 +1,57 @@
+{
+  "slug": "docker-exit-code-137-143-diagnostico",
+  "title": "Docker: cómo distinguir exit code 137, 143 y OOMKilled",
+  "description": "Diagnostica por qué se detuvo un contenedor. Separa SIGTERM, SIGKILL, tiempo de gracia y falta de memoria con docker inspect y un ensayo reproducible.",
+  "type": "troubleshooting",
+  "id": "docker-exit-code-137-143-diagnostico",
+  "category": "categories/infrastructure.json",
+  "tags": [
+    "tags/architecture.json",
+    "tags/developer-tools.json"
+  ],
+  "author": "authors/editorial-team.json",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-20T05:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "sources": [
+    {
+      "title": "Docker: parada de contenedores y tiempo de gracia",
+      "url": "https://docs.docker.com/reference/cli/docker/container/stop/"
+    },
+    {
+      "title": "Docker: inspección del estado del contenedor",
+      "url": "https://docs.docker.com/reference/cli/docker/container/inspect/"
+    },
+    {
+      "title": "Docker: eventos de contenedores",
+      "url": "https://docs.docker.com/reference/cli/docker/system/events/"
+    },
+    {
+      "title": "Dockerfile: ENTRYPOINT en formato exec y shell",
+      "url": "https://docs.docker.com/reference/dockerfile/#entrypoint"
+    },
+    {
+      "title": "Docker: límites de recursos y memoria",
+      "url": "https://docs.docker.com/engine/containers/resource_constraints/"
+    },
+    {
+      "title": "Docker: opciones de ejecución e init",
+      "url": "https://docs.docker.com/reference/cli/docker/container/run/"
+    },
+    {
+      "title": "CPython 3.12: returncode en subprocess",
+      "url": "https://docs.python.org/3.12/library/subprocess.html#subprocess.Popen.returncode"
+    },
+    {
+      "title": "Docker: señales y tratamiento especial del proceso PID 1",
+      "url": "https://docs.docker.com/reference/cli/docker/container/attach/"
+    }
+  ],
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Un reloj de sobremesa junto a un panel con dos pulsadores, uno azul y otro coral.",
+    "credit": "Ilustración editorial original"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "slug": "typescript-eslint-8-76-allowenum-cero",
+  "title": "typescript-eslint 8.76.0: qué cambia con allowEnum en tus condiciones",
+  "description": "Prueba allowEnum en typescript-eslint 8.75 y 8.76: qué diagnósticos cambian y por qué el cero y la cadena vacía siguen siendo falsos.",
+  "type": "news",
+  "id": "typescript-eslint-8-76-allowenum-cero",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/typescript.json",
+    "tags/developer-tools.json"
+  ],
+  "author": "authors/editorial-team.json",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-20T05:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "sources": [
+    {
+      "title": "typescript-eslint: publicación estable 8.76.0",
+      "url": "https://github.com/typescript-eslint/typescript-eslint/releases/tag/v8.76.0"
+    },
+    {
+      "title": "typescript-eslint: implementación de allowEnum, PR #13132",
+      "url": "https://github.com/typescript-eslint/typescript-eslint/pull/13132"
+    },
+    {
+      "title": "typescript-eslint: regla strict-boolean-expressions",
+      "url": "https://typescript-eslint.io/rules/strict-boolean-expressions/#allowenum"
+    },
+    {
+      "title": "TypeScript: manual de enums",
+      "url": "https://www.typescriptlang.org/docs/handbook/enums.html"
+    },
+    {
+      "title": "TypeScript: acotación mediante conversión a booleano",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html#truthiness-narrowing"
+    }
+  ],
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Dos tarjetas perforadas avanzan por carriles separados; una tiene dos marcas y la otra tres.",
+    "credit": "Ilustración editorial original"
+  }
+}
