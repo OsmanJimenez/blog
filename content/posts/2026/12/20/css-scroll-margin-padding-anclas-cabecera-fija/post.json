@@ -1,0 +1,49 @@
+{
+  "slug": "css-scroll-margin-padding-anclas-cabecera-fija",
+  "title": "CSS: scroll-margin-top o scroll-padding-top para anclas con cabecera fija",
+  "description": "Evita que la cabecera tape el título al saltar a un ancla. Compara scroll-margin-top y scroll-padding-top con medidas reales antes de elegir dónde declararlos.",
+  "type": "guide",
+  "id": "css-scroll-margin-padding-anclas-cabecera-fija",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/frontend.json",
+    "tags/design-systems.json"
+  ],
+  "author": "authors/editorial-team.json",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-20T02:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "sources": [
+    {
+      "title": "CSSWG: CSS Scroll Snap, área óptima del contenedor",
+      "url": "https://drafts.csswg.org/css-scroll-snap-1/#scroll-padding"
+    },
+    {
+      "title": "CSSWG: CSS Scroll Snap, área del elemento de destino",
+      "url": "https://drafts.csswg.org/css-scroll-snap-1/#scroll-margin"
+    },
+    {
+      "title": "CSSWG: CSSOM View, scrollIntoView",
+      "url": "https://drafts.csswg.org/cssom-view/#dom-element-scrollintoview"
+    },
+    {
+      "title": "WHATWG: desplazarse al fragmento",
+      "url": "https://html.spec.whatwg.org/multipage/browsing-the-web.html#scroll-to-the-fragment"
+    },
+    {
+      "title": "W3C: uso de media queries para liberar cabeceras fijas",
+      "url": "https://www.w3.org/WAI/WCAG22/Techniques/css/C34"
+    },
+    {
+      "title": "W3C: foco no oculto (mínimo)",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html"
+    }
+  ],
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Una cabecera coral ocupa la parte alta de la ventana y dos marcadores señalan posiciones de destino a distintas alturas.",
+    "credit": "Ilustración editorial original"
+  }
+}
