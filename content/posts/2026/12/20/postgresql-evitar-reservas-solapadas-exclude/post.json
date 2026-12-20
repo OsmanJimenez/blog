@@ -1,0 +1,57 @@
+{
+  "slug": "postgresql-evitar-reservas-solapadas-exclude",
+  "title": "PostgreSQL: cómo evitar reservas solapadas con EXCLUDE",
+  "description": "Evita reservas superpuestas por recurso con tstzrange, GiST y btree_gist. Comprueba horarios adyacentes, cancelación y errores SQLSTATE.",
+  "type": "guide",
+  "id": "postgresql-evitar-reservas-solapadas-exclude",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/architecture.json",
+    "tags/developer-tools.json"
+  ],
+  "author": "authors/editorial-team.json",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-20T02:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "sources": [
+    {
+      "title": "PostgreSQL 18: tipos rango y restricciones",
+      "url": "https://www.postgresql.org/docs/18/rangetypes.html"
+    },
+    {
+      "title": "PostgreSQL 18: CREATE TABLE, EXCLUDE y WITHOUT OVERLAPS",
+      "url": "https://www.postgresql.org/docs/18/sql-createtable.html"
+    },
+    {
+      "title": "PostgreSQL 18: extensión btree_gist",
+      "url": "https://www.postgresql.org/docs/18/btree-gist.html"
+    },
+    {
+      "title": "PostgreSQL 18: tipos de fecha y hora",
+      "url": "https://www.postgresql.org/docs/18/datatype-datetime.html"
+    },
+    {
+      "title": "PostgreSQL 18: códigos SQLSTATE",
+      "url": "https://www.postgresql.org/docs/18/errcodes-appendix.html"
+    },
+    {
+      "title": "PostgreSQL 18: ALTER TABLE y restricciones",
+      "url": "https://www.postgresql.org/docs/18/sql-altertable.html"
+    },
+    {
+      "title": "PostgreSQL 18: niveles de aislamiento",
+      "url": "https://www.postgresql.org/docs/18/transaction-iso.html"
+    },
+    {
+      "title": "PGlite: extensiones incorporadas y btree_gist",
+      "url": "https://pglite.dev/extensions/"
+    }
+  ],
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Dos tarjetas se pisan en la fila superior de un calendario; en la fila inferior quedan una junto a la otra.",
+    "credit": "Ilustración editorial original"
+  }
+}
