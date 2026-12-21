@@ -1,0 +1,45 @@
+{
+  "slug": "css-focus-visible-vs-focus-teclado",
+  "title": "CSS :focus-visible vs :focus: conserva un foco de teclado que se vea",
+  "description": "Personaliza el anillo de foco sin romper la navegación por teclado. Compara clic y Tab, conserva una reserva y detecta contornos recortados.",
+  "type": "guide",
+  "id": "css-focus-visible-vs-focus-teclado",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/frontend.json",
+    "tags/design-systems.json"
+  ],
+  "author": "authors/editorial-team.json",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-21T02:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "sources": [
+    {
+      "title": "Selectors Level 4: :focus-visible",
+      "url": "https://www.w3.org/TR/selectors/#the-focus-visible-pseudo"
+    },
+    {
+      "title": "W3C: técnica C45",
+      "url": "https://www.w3.org/WAI/WCAG22/Techniques/css/C45.html"
+    },
+    {
+      "title": "WCAG 2.2: Focus Visible",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html"
+    },
+    {
+      "title": "WCAG 2.2: Focus Not Obscured",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html"
+    },
+    {
+      "title": "CSS Color Adjustment: colores forzados",
+      "url": "https://www.w3.org/TR/css-color-adjust-1/#forced-colors-properties"
+    }
+  ],
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Un contorno azul marca una tecla coral entre varias teclas oscuras.",
+    "credit": "Ilustración editorial original"
+  }
+}

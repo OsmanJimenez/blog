@@ -1,0 +1,41 @@
+{
+  "slug": "node-for-await-break-cerrar-generador",
+  "title": "Node.js: qué cierra break en for await y qué no cancela",
+  "description": "Comprueba cuándo for await espera el cierre de un generador asíncrono y por qué return() no interrumpe una lectura pendiente en Node.js.",
+  "type": "guide",
+  "id": "node-for-await-break-cerrar-generador",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/developer-tools.json",
+    "tags/architecture.json"
+  ],
+  "author": "authors/editorial-team.json",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-21T02:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "sources": [
+    {
+      "title": "ECMAScript: AsyncIteratorClose",
+      "url": "https://tc39.es/ecma262/2026/multipage/abstract-operations.html#sec-asynciteratorclose"
+    },
+    {
+      "title": "ECMAScript: semántica de la iteración",
+      "url": "https://tc39.es/ecma262/2026/multipage/ecmascript-language-statements-and-declarations.html#sec-runtime-semantics-forinofbodyevaluation"
+    },
+    {
+      "title": "ECMAScript: return de un generador asíncrono",
+      "url": "https://tc39.es/ecma262/2026/multipage/control-abstraction-objects.html#sec-asyncgenerator-prototype-return"
+    },
+    {
+      "title": "Node.js 24: AbortSignal",
+      "url": "https://nodejs.org/docs/latest-v24.x/api/globals.html#class-abortsignal"
+    }
+  ],
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Una persiana a medio cerrar deja un boleto asomando por la ventanilla.",
+    "credit": "Ilustración editorial original"
+  }
+}

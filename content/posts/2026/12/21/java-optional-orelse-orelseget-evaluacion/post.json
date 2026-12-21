@@ -1,0 +1,41 @@
+{
+  "slug": "java-optional-orelse-orelseget-evaluacion",
+  "title": "Java Optional: cuándo se ejecuta el respaldo con orElse y orElseGet",
+  "description": "Comprueba cuándo Java evalúa el respaldo de Optional: diez casos con orElse y orElseGet para detectar lecturas innecesarias, efectos y errores ocultos.",
+  "type": "guide",
+  "id": "java-optional-orelse-orelseget-evaluacion",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/architecture.json",
+    "tags/developer-tools.json"
+  ],
+  "author": "authors/editorial-team.json",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-21T02:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "sources": [
+    {
+      "title": "OpenJDK 21: implementación y contrato de Optional",
+      "url": "https://github.com/openjdk/jdk21/blob/master/src/java.base/share/classes/java/util/Optional.java"
+    },
+    {
+      "title": "OpenJDK 21: contrato de Supplier",
+      "url": "https://github.com/openjdk/jdk21/blob/master/src/java.base/share/classes/java/util/function/Supplier.java"
+    },
+    {
+      "title": "Java Language Specification 21: evaluación de argumentos",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.12.4.2"
+    },
+    {
+      "title": "Java Language Specification 21: expresiones lambda",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.27.4"
+    }
+  ],
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Una taza está lista junto a una caja cerrada sobre una repisa.",
+    "credit": "Ilustración editorial original"
+  }
+}
