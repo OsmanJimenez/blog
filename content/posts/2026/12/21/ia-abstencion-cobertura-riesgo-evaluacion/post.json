@@ -1,0 +1,37 @@
+{
+  "slug": "ia-abstencion-cobertura-riesgo-evaluacion",
+  "title": "Cuándo debe abstenerse un agente de IA: cobertura y riesgo",
+  "description": "Mide cuándo un agente local debe responder o abstenerse. Compara cobertura y riesgo con doce casos sintéticos y detecta errores de alta confianza.",
+  "type": "guide",
+  "id": "ia-abstencion-cobertura-riesgo-evaluacion",
+  "category": "categories/artificial-intelligence.json",
+  "tags": [
+    "tags/local-ai.json",
+    "tags/ai-workflows.json"
+  ],
+  "author": "authors/editorial-team.json",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-21T05:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "sources": [
+    {
+      "title": "Exploring Selective Prediction for NLP",
+      "url": "https://aclanthology.org/P18-2124/"
+    },
+    {
+      "title": "On the Foundations of Noise-free Selective Classification",
+      "url": "https://jmlr.org/papers/v11/el-yaniv10a.html"
+    },
+    {
+      "title": "Selective Classification for Deep Neural Networks",
+      "url": "https://papers.neurips.cc/paper/2017/hash/4a8423d5e91fda00bb7e46540e2b0cf1-Abstract.html"
+    }
+  ],
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Una barra detiene dos fichas en una cinta mientras una ficha verde está al otro lado.",
+    "credit": "Ilustración editorial original"
+  }
+}

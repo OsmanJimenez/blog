@@ -1,0 +1,45 @@
+{
+  "slug": "android-savedstatehandle-restaurar-muerte-proceso",
+  "title": "Android: cómo restaurar una búsqueda con SavedStateHandle tras la muerte del proceso",
+  "description": "Distingue la rotación de la muerte del proceso y restaura una búsqueda con SavedStateHandle sin guardar todos los resultados de la pantalla.",
+  "type": "guide",
+  "id": "android-savedstatehandle-restaurar-muerte-proceso",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/android.json",
+    "tags/architecture.json"
+  ],
+  "author": "authors/editorial-team.json",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-21T05:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "sources": [
+    {
+      "title": "Android: guardar estados de IU",
+      "url": "https://developer.android.com/topic/libraries/architecture/saving-states?hl=es"
+    },
+    {
+      "title": "Jetpack: estado guardado para ViewModel",
+      "url": "https://developer.android.com/topic/libraries/architecture/viewmodel/viewmodel-savedstate?hl=es"
+    },
+    {
+      "title": "Android: Bundle",
+      "url": "https://developer.android.com/reference/android/os/Bundle"
+    },
+    {
+      "title": "AndroidX Test: ActivityScenario",
+      "url": "https://developer.android.com/reference/androidx/test/core/app/ActivityScenario"
+    },
+    {
+      "title": "Android Debug Bridge",
+      "url": "https://developer.android.com/tools/adb?hl=es"
+    }
+  ],
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Un teléfono, un marcador coral y una pila de fichas de resultados sobre una mesa.",
+    "credit": "Ilustración editorial original"
+  }
+}
