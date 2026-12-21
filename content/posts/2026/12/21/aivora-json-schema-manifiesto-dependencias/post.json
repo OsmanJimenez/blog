@@ -1,0 +1,37 @@
+{
+  "slug": "aivora-json-schema-manifiesto-dependencias",
+  "title": "Aivora: qué valida el JSON Schema de un manifiesto y qué no",
+  "description": "Revisa el esquema público de Aivora y prueba por qué un manifiesto válido todavía puede declarar dependencias que el catálogo no encuentra.",
+  "type": "guide",
+  "id": "aivora-json-schema-manifiesto-dependencias",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/architecture.json",
+    "tags/developer-tools.json"
+  ],
+  "author": "authors/editorial-team.json",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-21T05:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "sources": [
+    {
+      "title": "Aivora: esquema público del manifiesto, revisión 15fd1ba",
+      "url": "https://github.com/OsmanJimenez/Aivora/blob/15fd1ba4f5aa3ebef80aacbe23340e8bb4bce71f/content-development-kit/schemas/aivora-manifest.schema.json"
+    },
+    {
+      "title": "JSON Schema: propiedades de un objeto",
+      "url": "https://json-schema.org/understanding-json-schema/reference/object"
+    },
+    {
+      "title": "JSON Schema: validación Draft 2020-12",
+      "url": "https://json-schema.org/draft/2020-12/json-schema-validation"
+    }
+  ],
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Una bandeja tiene dos compartimentos con piezas encajadas y una pieza naranja sobresale.",
+    "credit": "Ilustración editorial original"
+  }
+}
