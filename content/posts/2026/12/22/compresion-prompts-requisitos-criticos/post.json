@@ -1,0 +1,37 @@
+{
+  "id": "compresion-prompts-requisitos-criticos",
+  "slug": "compresion-prompts-requisitos-criticos",
+  "title": "Cómo comprimir un prompt sin perder requisitos críticos",
+  "description": "Reduce el contexto de un prompt sin borrar permisos, formatos o excepciones. Compara cuatro variantes con una prueba reproducible y mide el ahorro real.",
+  "type": "guide",
+  "category": "categories/artificial-intelligence.json",
+  "tags": [
+    "tags/ai-workflows.json",
+    "tags/llm.json"
+  ],
+  "author": "authors/editorial-team.json",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-22T02:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "sources": [
+    {
+      "title": "LLMLingua: Compressing Prompts for Accelerated Inference of Large Language Models",
+      "url": "https://aclanthology.org/2023.emnlp-main.825/"
+    },
+    {
+      "title": "LLMLingua-2: Data Distillation for Efficient and Faithful Task-Agnostic Prompt Compression",
+      "url": "https://aclanthology.org/2024.findings-acl.57/"
+    },
+    {
+      "title": "Python 3.12: Unicode HOWTO",
+      "url": "https://docs.python.org/3.12/howto/unicode.html"
+    }
+  ],
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Tijeras junto a retazos de papel y una hoja con cuatro marcas verdes intactas sobre una mesa.",
+    "credit": "Ilustración editorial original"
+  }
+}

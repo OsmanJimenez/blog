@@ -1,0 +1,41 @@
+{
+  "id": "python-decimal-quantize-redondeo",
+  "slug": "python-decimal-quantize-redondeo",
+  "title": "Python Decimal: cómo redondear con quantize sin arrastrar un float",
+  "description": "Compara Decimal desde texto y desde float, elige una regla de redondeo y prueba cuándo aplicar quantize para obtener resultados reproducibles en Python.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/developer-tools.json",
+    "tags/api-design.json"
+  ],
+  "content": "./content.md",
+  "type": "guide",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-12-22T02:00:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "Python 3.12: aritmética decimal",
+      "url": "https://docs.python.org/3.12/library/decimal.html"
+    },
+    {
+      "title": "Python 3.12: representación de punto flotante",
+      "url": "https://docs.python.org/3.12/tutorial/floatingpoint.html"
+    },
+    {
+      "title": "Python 3.12: decodificación JSON",
+      "url": "https://docs.python.org/3.12/library/json.html"
+    },
+    {
+      "title": "Python 3.12: función round",
+      "url": "https://docs.python.org/3.12/library/functions.html#round"
+    }
+  ],
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Un calibrador metálico mide una pieza dorada sobre un fondo azul.",
+    "credit": "Ilustración editorial original"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "id": "css-flex-min-width-cero-texto-desborda",
+  "slug": "css-flex-min-width-cero-texto-desborda",
+  "title": "CSS Flexbox: por qué min-width: 0 arregla el texto que desborda",
+  "description": "Corrige textos largos que empujan botones fuera de una fila flex. Identifica el ítem responsable, mide el desbordamiento y decide entre envolver y recortar.",
+  "type": "guide",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/frontend.json",
+    "tags/design-systems.json"
+  ],
+  "author": "authors/editorial-team.json",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-22T02:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Un papel plegado en acordeón cabe dentro de un estuche turquesa con un cierre naranja.",
+    "credit": "Ilustración editorial original"
+  },
+  "sources": [
+    {
+      "title": "CSS Flexbox: minimum size of flex items",
+      "url": "https://www.w3.org/TR/css-flexbox-1/#min-size-auto"
+    },
+    {
+      "title": "CSS Overflow: text-overflow",
+      "url": "https://www.w3.org/TR/css-overflow-3/#text-overflow"
+    },
+    {
+      "title": "CSS Text: overflow-wrap",
+      "url": "https://www.w3.org/TR/css-text-3/#overflow-wrap-property"
+    },
+    {
+      "title": "CSS Logical Properties: dimension properties",
+      "url": "https://www.w3.org/TR/css-logical-1/#dimension-properties"
+    }
+  ]
+}

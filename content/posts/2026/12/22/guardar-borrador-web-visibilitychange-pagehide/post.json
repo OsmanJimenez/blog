@@ -1,0 +1,50 @@
+{
+  "slug": "guardar-borrador-web-visibilitychange-pagehide",
+  "id": "guardar-borrador-web-visibilitychange-pagehide",
+  "title": "Cómo guardar borradores web con visibilitychange y pagehide",
+  "description": "Guarda borradores web mientras se edita, recupera la última copia tras recargar y usa visibilitychange y pagehide sin depender de beforeunload.",
+  "type": "guide",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/frontend.json",
+    "tags/pwa.json",
+    "tags/architecture.json"
+  ],
+  "author": "authors/editorial-team.json",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-22T02:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "sources": [
+    {
+      "title": "Chrome: Page Lifecycle API",
+      "url": "https://developer.chrome.com/docs/web-platform/page-lifecycle-api"
+    },
+    {
+      "title": "WHATWG: Page visibility",
+      "url": "https://html.spec.whatwg.org/multipage/interaction.html#page-visibility"
+    },
+    {
+      "title": "WHATWG: PageTransitionEvent",
+      "url": "https://html.spec.whatwg.org/multipage/nav-history-apis.html#event-pagehide"
+    },
+    {
+      "title": "web.dev: Back/forward cache",
+      "url": "https://web.dev/articles/bfcache"
+    },
+    {
+      "title": "MDN: beforeunload",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/beforeunload_event"
+    },
+    {
+      "title": "W3C: transacciones de IndexedDB",
+      "url": "https://w3c.github.io/IndexedDB/#transaction-construct"
+    }
+  ],
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Un teléfono encendido y una nota doblada en una bandeja de escritorio al anochecer.",
+    "credit": "Ilustración editorial original"
+  }
+}
