@@ -1,0 +1,45 @@
+{
+  "id": "vite-8-4-5-es2026-target-css",
+  "slug": "vite-8-4-5-es2026-target-css",
+  "title": "Vite 8.4.5 corrige la minificación CSS con el objetivo ES2026",
+  "description": "Compara seis compilaciones en Vite 8.4.4 y 8.4.5. Comprueba por qué fallaba ES2026 con Lightning CSS y cuándo separar el objetivo JavaScript del CSS.",
+  "type": "news",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/frontend.json",
+    "tags/developer-tools.json"
+  ],
+  "author": "authors/editorial-team.json",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-22T05:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "sources": [
+    {
+      "title": "Vite 8.4.5: notas de versión del 21 de diciembre",
+      "url": "https://github.com/vitejs/vite/releases/tag/v8.4.5"
+    },
+    {
+      "title": "Vite 8.4.4: versión de control",
+      "url": "https://github.com/vitejs/vite/releases/tag/v8.4.4"
+    },
+    {
+      "title": "Vite: implementación del objetivo ES2026",
+      "url": "https://github.com/vitejs/vite/pull/24533"
+    },
+    {
+      "title": "Vite: opciones de build y objetivo CSS",
+      "url": "https://es.vite.dev/config/build-options#build-csstarget"
+    },
+    {
+      "title": "Lightning CSS: documentación",
+      "url": "https://lightningcss.dev/docs.html"
+    }
+  ],
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Un cristal rojo translúcido se bifurca por dos caminos de luz que atraviesan arcos de distinto tamaño.",
+    "credit": "Ilustración editorial original"
+  }
+}

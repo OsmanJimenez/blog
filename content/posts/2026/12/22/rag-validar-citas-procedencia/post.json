@@ -1,0 +1,37 @@
+{
+  "id": "rag-validar-citas-procedencia",
+  "slug": "rag-validar-citas-procedencia",
+  "title": "Cómo validar las citas de un RAG: procedencia y texto literal",
+  "description": "Comprueba que las citas de un RAG provienen del contexto recuperado, corresponden a la revisión correcta y contienen texto literal con una prueba Python.",
+  "type": "guide",
+  "category": "categories/artificial-intelligence.json",
+  "tags": [
+    "tags/llm.json",
+    "tags/ai-workflows.json"
+  ],
+  "author": "authors/editorial-team.json",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-22T05:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "sources": [
+    {
+      "title": "ALCE: Enabling Large Language Models to Generate Text with Citations",
+      "url": "https://aclanthology.org/2023.emnlp-main.398/"
+    },
+    {
+      "title": "Unicode Standard Annex #15: Unicode Normalization Forms",
+      "url": "https://www.unicode.org/reports/tr15/"
+    },
+    {
+      "title": "Python 3.12: unicodedata",
+      "url": "https://docs.python.org/3.12/library/unicodedata.html"
+    }
+  ],
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Lupa sobre una línea dorada de un documento, junto a una carpeta de fichas azul oscuro.",
+    "credit": "Ilustración editorial original"
+  }
+}

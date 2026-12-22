@@ -1,0 +1,28 @@
+{
+  "id": "sqlite-begin-immediate-database-locked",
+  "slug": "sqlite-begin-immediate-database-locked",
+  "title": "SQLite: cuándo BEGIN IMMEDIATE evita database is locked y cuándo reintentar",
+  "description": "Reproduce SQLITE_BUSY y SQLITE_BUSY_SNAPSHOT con dos conexiones Python. Aprende cuándo reservar la escritura con BEGIN IMMEDIATE y qué debes reintentar.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/infrastructure.json",
+  "tags": ["tags/architecture.json", "tags/developer-tools.json", "tags/api-design.json"],
+  "content": "./content.md",
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Dos vehículos, uno naranja y otro turquesa, se encuentran frente a un puente estrecho sobre un río.",
+    "credit": "Ilustración editorial original"
+  },
+  "type": "guide",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-12-22T05:00:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {"title": "SQLite: Transaction","url": "https://www.sqlite.org/lang_transaction.html"},
+    {"title": "SQLite: Isolation In SQLite","url": "https://sqlite.org/isolation.html"},
+    {"title": "SQLite: Register A Callback To Handle SQLITE_BUSY Errors","url": "https://sqlite.org/c3ref/busy_handler.html"},
+    {"title": "SQLite: Set A Busy Timeout","url": "https://www.sqlite.org/c3ref/busy_timeout.html"},
+    {"title": "SQLite: Result and Error Codes","url": "https://www.sqlite.org/rescode.html"},
+    {"title": "Python 3.12: sqlite3 — Transaction control","url": "https://docs.python.org/3.12/library/sqlite3.html#transaction-control"}
+  ]
+}

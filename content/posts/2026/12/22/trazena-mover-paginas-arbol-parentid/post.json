@@ -1,0 +1,50 @@
+{
+  "id": "trazena-mover-paginas-arbol-parentid",
+  "slug": "trazena-mover-paginas-arbol-parentid",
+  "title": "Trazena: cómo mover páginas en un árbol sin crear ciclos",
+  "description": "Un caso práctico de Trazena para mover páginas con parentId, detectar ciclos, resolver slugs repetidos y regenerar rutas sin cambiar sus identificadores.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/architecture.json",
+    "tags/typescript.json",
+    "tags/frontend.json"
+  ],
+  "content": "./content.md",
+  "type": "case-study",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-12-22T05:00:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "Trazena: funciones de jerarquía",
+      "url": "https://github.com/OsmanJimenez/Trazena/blob/f5dcc8fb4769fa3744d1090fd2bad22e764a6bc4/packages/shared/src/utils/hierarchy.ts"
+    },
+    {
+      "title": "Trazena: modelo de dominio",
+      "url": "https://github.com/OsmanJimenez/Trazena/blob/f5dcc8fb4769fa3744d1090fd2bad22e764a6bc4/packages/shared/src/models/domain.ts"
+    },
+    {
+      "title": "Trazena: almacén de conocimiento",
+      "url": "https://github.com/OsmanJimenez/Trazena/blob/f5dcc8fb4769fa3744d1090fd2bad22e764a6bc4/apps/web/src/app/core/state/knowledge.store.ts"
+    },
+    {
+      "title": "Trazena: sitio público",
+      "url": "https://osmanjimenez.github.io/Trazena/"
+    },
+    {
+      "title": "ECMAScript 2026: normalización de cadenas",
+      "url": "https://tc39.es/ecma262/2026/multipage/text-processing.html#sec-string.prototype.normalize"
+    },
+    {
+      "title": "MongoDB: rutas materializadas",
+      "url": "https://www.mongodb.com/es/docs/manual/tutorial/model-tree-structures-with-materialized-paths/"
+    }
+  ],
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Una mano estilizada desplaza un cuaderno dorado hacia un archivador verde de varias bandejas.",
+    "credit": "Ilustración editorial original"
+  }
+}
