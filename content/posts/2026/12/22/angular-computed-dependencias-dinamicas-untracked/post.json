@@ -1,0 +1,22 @@
+{
+  "id":"angular-computed-dependencias-dinamicas-untracked",
+  "slug":"angular-computed-dependencias-dinamicas-untracked",
+  "title":"Angular Signals: por qué computed cambia sus dependencias y cuándo usar untracked",
+  "description":"Comprueba qué señales invalidan un computed según sus ramas activas y evita datos obsoletos al elegir entre lecturas rastreadas y untracked en Angular.",
+  "type":"guide",
+  "category":"categories/software.json",
+  "tags":["tags/frontend.json","tags/typescript.json"],
+  "author":"authors/editorial-team.json",
+  "content":"./content.md",
+  "status":"published",
+  "publishedAt":"2026-12-22T05:00:00-05:00",
+  "updatedAt":null,
+  "featured":false,
+  "cover":{"src":"./cover.webp","alt":"Un vehículo amarillo avanza por un ramal iluminado de una vía bifurcada entre montañas violetas y azules.","credit":"Ilustración editorial original"},
+  "sources":[
+    {"title":"Angular: guía de Signals","url":"https://angular.dev/guide/signals"},
+    {"title":"Angular: API computed","url":"https://angular.dev/api/core/computed"},
+    {"title":"Angular: API untracked","url":"https://angular.dev/api/core/untracked"},
+    {"title":"Angular: fundamentos de reactividad","url":"https://angular.dev/essentials/signals"}
+  ]
+}
