@@ -1,0 +1,24 @@
+{
+  "id": "postgresql-not-in-null-not-exists",
+  "slug": "postgresql-not-in-null-not-exists",
+  "title": "PostgreSQL: por qué NOT IN con NULL devuelve cero filas y cuándo usar NOT EXISTS",
+  "description": "Diagnostica exclusiones vacías en PostgreSQL, compara NOT IN, NOT EXISTS y LEFT JOIN, y decide explícitamente cómo tratar claves nulas en tu consulta.",
+  "type": "guide",
+  "category": "categories/software.json",
+  "tags": ["tags/architecture.json", "tags/developer-tools.json"],
+  "author": "authors/editorial-team.json",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-23T05:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "sources": [
+    {"title": "PostgreSQL 19: expresiones de subconsulta", "url": "https://www.postgresql.org/docs/19/functions-subquery.html"},
+    {"title": "PostgreSQL 19: operadores de comparación", "url": "https://www.postgresql.org/docs/19/functions-comparison.html"},
+    {"title": "PostgreSQL 19: operadores lógicos", "url": "https://www.postgresql.org/docs/19/functions-logical.html"},
+    {"title": "PostgreSQL 19: expresiones de tabla y joins", "url": "https://www.postgresql.org/docs/19/queries-table-expressions.html"},
+    {"title": "PostgreSQL 19: uso de EXPLAIN", "url": "https://www.postgresql.org/docs/19/using-explain.html"},
+    {"title": "PGlite: repositorio y documentación oficial", "url": "https://github.com/electric-sql/pglite"}
+  ],
+  "cover": {"src":"./cover.webp","alt":"Vista cenital de una mesa de inspección con formularios y tres etiquetas de equipaje; una lupa amplía la etiqueta que no tiene código.","credit":"Ilustración editorial original"}
+}
