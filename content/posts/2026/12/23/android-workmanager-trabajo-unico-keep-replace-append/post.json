@@ -1,0 +1,23 @@
+{
+  "id": "android-workmanager-trabajo-unico-keep-replace-append",
+  "slug": "android-workmanager-trabajo-unico-keep-replace-append",
+  "title": "Android WorkManager: evita sincronizaciones duplicadas con KEEP, REPLACE y APPEND",
+  "description": "Elige la política de trabajo único de WorkManager para sincronizar sin duplicados, distinguir cancelación de reintento y evitar perder cambios pendientes.",
+  "type": "guide",
+  "category": "categories/software.json",
+  "tags": ["tags/android.json", "tags/architecture.json", "tags/offline-first.json"],
+  "author": "authors/editorial-team.json",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-23T05:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "sources": [
+    {"title": "Android Developers: cómo administrar trabajos", "url": "https://developer.android.com/develop/background-work/background-tasks/persistent/how-to/manage-work?hl=es-419"},
+    {"title": "AndroidX: ExistingWorkPolicy", "url": "https://developer.android.com/reference/androidx/work/ExistingWorkPolicy"},
+    {"title": "AndroidX: ExistingPeriodicWorkPolicy", "url": "https://developer.android.com/reference/androidx/work/ExistingPeriodicWorkPolicy"},
+    {"title": "Android Developers: pruebas de integración con WorkManager", "url": "https://developer.android.com/develop/background-work/background-tasks/testing/persistent/integration-testing?hl=es-419"},
+    {"title": "Android Developers: definir trabajo", "url": "https://developer.android.com/develop/background-work/background-tasks/persistent/getting-started/define-work?hl=es-419"}
+  ],
+  "cover": {"src": "./cover.webp", "alt": "Un teléfono junto a una cinta transportadora que lleva sobres y una operaria que organiza los envíos.", "credit": "Ilustración editorial original"}
+}

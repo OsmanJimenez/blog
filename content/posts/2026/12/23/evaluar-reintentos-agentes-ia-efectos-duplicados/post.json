@@ -1,0 +1,23 @@
+{
+  "id": "evaluar-reintentos-agentes-ia-efectos-duplicados",
+  "slug": "evaluar-reintentos-agentes-ia-efectos-duplicados",
+  "title": "Cómo evaluar los reintentos de un agente de IA tras un timeout",
+  "description": "Comprueba con ocho escenarios reproducibles en Python si un agente repite efectos externos tras un timeout, verifica el resultado o deja la operación pendiente.",
+  "type": "guide",
+  "category": "categories/artificial-intelligence.json",
+  "tags": ["tags/ai-workflows.json", "tags/api-design.json", "tags/developer-tools.json"],
+  "author": "authors/editorial-team.json",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-23T05:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "sources": [
+    {"title": "RFC 9110: HTTP Semantics, métodos idempotentes", "url": "https://www.rfc-editor.org/rfc/rfc9110.html"},
+    {"title": "Model Context Protocol: Tools, especificación 2025-11-25", "url": "https://modelcontextprotocol.io/specification/2025-11-25/server/tools"},
+    {"title": "Stripe API: Idempotent requests", "url": "https://docs.stripe.com/api/idempotent_requests"},
+    {"title": "ToolSandbox: evaluación de llamadas a herramientas con estado", "url": "https://arxiv.org/abs/2408.04682"},
+    {"title": "Python 3.12: unittest", "url": "https://docs.python.org/3.12/library/unittest.html"}
+  ],
+  "cover": {"src": "./cover.webp", "alt": "Una impresora de recibos color verde petróleo expulsa una tira de papel sobre una mesa; una segunda tira enrollada yace junto a una lupa de latón.", "credit": "Ilustración editorial original"}
+}
