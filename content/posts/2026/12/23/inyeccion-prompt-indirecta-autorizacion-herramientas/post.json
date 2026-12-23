@@ -1,0 +1,22 @@
+{
+  "id": "inyeccion-prompt-indirecta-autorizacion-herramientas",
+  "slug": "inyeccion-prompt-indirecta-autorizacion-herramientas",
+  "title": "Inyección de prompt indirecta: cómo limitar las herramientas de un agente",
+  "description": "Diseña una frontera de autorización para agentes que consultan documentos y comprueba con diez casos en Python que las acciones no permitidas se bloquean.",
+  "type": "guide",
+  "category": "categories/artificial-intelligence.json",
+  "tags": ["tags/llm.json", "tags/ai-workflows.json", "tags/security.json"],
+  "author": "authors/editorial-team.json",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-23T02:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "sources": [
+    {"title": "OWASP: LLM01 Prompt Injection (2025)", "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"},
+    {"title": "Model Context Protocol: especificación 2025-03-26", "url": "https://modelcontextprotocol.io/specification/2025-03-26"},
+    {"title": "Model Spec de OpenAI, 2025-12-18", "url": "https://model-spec.openai.com/2025-12-18.html"},
+    {"title": "Python 3.12: dataclasses", "url": "https://docs.python.org/3.12/library/dataclasses.html"}
+  ],
+  "cover": {"src":"./cover.webp","alt":"Una carpeta abierta y un sobre de papel ante una puerta de latón con una llave suspendida, iluminados sobre una mesa azul.","credit":"Ilustración editorial original"}
+}

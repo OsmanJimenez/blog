@@ -1,0 +1,22 @@
+{
+  "id":"broadcastchannel-sincronizar-pestanas-estado-persistente",
+  "slug":"broadcastchannel-sincronizar-pestanas-estado-persistente",
+  "title":"BroadcastChannel: sincronizar pestañas sin perder el estado persistente",
+  "description":"Comprueba cómo BroadcastChannel avisa entre pestañas, por qué no recupera mensajes antiguos y cuándo combinarlo con localStorage o IndexedDB.",
+  "type":"guide",
+  "category":"categories/software.json",
+  "tags":["tags/frontend.json","tags/pwa.json","tags/offline-first.json","tags/architecture.json"],
+  "author":"authors/editorial-team.json",
+  "content":"./content.md",
+  "status":"published",
+  "publishedAt":"2026-12-23T02:00:00-05:00",
+  "updatedAt":null,
+  "featured":false,
+  "sources":[
+    {"title":"WHATWG HTML: broadcasting to other browsing contexts","url":"https://html.spec.whatwg.org/multipage/web-messaging.html#broadcasting-to-other-browsing-contexts"},
+    {"title":"WHATWG HTML: Web Storage","url":"https://html.spec.whatwg.org/multipage/webstorage.html"},
+    {"title":"W3C IndexedDB: transacciones","url":"https://w3c.github.io/IndexedDB/#transaction-construct"},
+    {"title":"WHATWG Storage Standard: storage keys","url":"https://storage.spec.whatwg.org/#storage-keys"}
+  ],
+  "cover":{"src":"./cover.webp","alt":"Dos faros pequeños se iluminan mutuamente entre azoteas, junto a un cofre dorado cerrado.","credit":"Ilustración editorial original"}
+}
