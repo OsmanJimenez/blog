@@ -1,0 +1,22 @@
+{
+  "id": "ritvena-unir-clips-audio-silencio",
+  "slug": "ritvena-unir-clips-audio-silencio",
+  "title": "Ritvena: unir clips de vídeo sin desplazar el audio cuando falta una pista",
+  "description": "Explora la unión de pistas en Ritvena con OfflineAudioContext: cómo conservar huecos de silencio, alinear recortes y comprobar la duración con un laboratorio.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": ["tags/multimedia.json","tags/frontend.json","tags/typescript.json"],
+  "content": "./content.md",
+  "type": "case-study",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-12-23T02:00:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {"title":"Ritvena: implementación del mezclador de audio","url":"https://github.com/OsmanJimenez/Ritvena/blob/4f94af8d78cb98f15970fc680fd1896068600a8b/src/app/engines/audio/audio-mixer.engine.ts"},
+    {"title":"Ritvena: implementación del motor de vídeo","url":"https://github.com/OsmanJimenez/Ritvena/blob/4f94af8d78cb98f15970fc680fd1896068600a8b/src/app/engines/video/mediabunny.engine.ts"},
+    {"title":"Ritvena: demostración pública","url":"https://osmanjimenez.github.io/Ritvena/"},
+    {"title":"W3C: Web Audio API, recomendación de 2021","url":"https://www.w3.org/TR/2021/REC-webaudio-20210617/"}
+  ],
+  "cover": {"src":"./cover.webp","alt":"Tres tiras de película azul y una franja silenciosa oscura descansan sobre un escritorio coral junto a unos auriculares.","credit":"Ilustración editorial original"}
+}
