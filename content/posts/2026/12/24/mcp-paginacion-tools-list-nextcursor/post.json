@@ -1,0 +1,23 @@
+{
+  "id":"mcp-paginacion-tools-list-nextcursor",
+  "slug":"mcp-paginacion-tools-list-nextcursor",
+  "title":"MCP: evita perder herramientas al paginar tools/list",
+  "description":"Recorre tools/list y resources/list con nextCursor, detecta ciclos y evita guardar catálogos parciales. Incluye un laboratorio reproducible con Python.",
+  "author":"authors/editorial-team.json",
+  "category":"categories/artificial-intelligence.json",
+  "tags":["tags/ai-workflows.json","tags/api-design.json","tags/developer-tools.json"],
+  "content":"./content.md",
+  "type":"guide",
+  "status":"published",
+  "publishedAt":"2026-12-24T05:00:00-05:00",
+  "updatedAt":null,
+  "featured":false,
+  "cover":{"src":"./cover.webp","alt":"Una bibliotecaria con chaqueta verde clasifica tarjetas de colores entre cajones de un archivo iluminado por una lámpara.","credit":"Ilustración editorial original"},
+  "sources":[
+    {"title":"MCP: paginación, revisión 2025-11-25","url":"https://modelcontextprotocol.io/specification/2025-11-25/server/utilities/pagination"},
+    {"title":"MCP: herramientas, revisión 2025-11-25","url":"https://modelcontextprotocol.io/specification/2025-11-25/server/tools"},
+    {"title":"MCP: recursos, revisión 2025-11-25","url":"https://modelcontextprotocol.io/specification/2025-11-25/server/resources"},
+    {"title":"MCP: paginación, revisión 2026-07-28","url":"https://modelcontextprotocol.org/specification/2026-07-28/server/utilities/pagination"},
+    {"title":"OpenAI Agents SDK: MCP y paginación","url":"https://openai.github.io/openai-agents-python/mcp/"}
+  ]
+}

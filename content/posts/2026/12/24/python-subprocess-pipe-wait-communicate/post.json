@@ -1,0 +1,28 @@
+{
+  "id": "python-subprocess-pipe-wait-communicate",
+  "slug": "python-subprocess-pipe-wait-communicate",
+  "title": "Python: evita bloqueos de procesos con PIPE y communicate",
+  "description": "Reproduce un bloqueo de subprocess con stdout y stderr, compara wait y communicate y recupera la salida de un proceso tras un timeout sin dejarlo activo.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": ["tags/developer-tools.json", "tags/architecture.json"],
+  "content": "./content.md",
+  "status": "published",
+  "type": "guide",
+  "publishedAt": "2026-12-24T05:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Un trabajador observa dos depósitos industriales alimentados por tuberías; uno está lleno y derrama líquido sobre el suelo.",
+    "credit": "Ilustración editorial original"
+  },
+  "sources": [
+    {"title":"Python 3.12: gestión de subprocesos","url":"https://docs.python.org/es/3.12/library/subprocess.html"},
+    {"title":"Python 3.12: Popen.wait","url":"https://docs.python.org/3.12/library/subprocess.html#subprocess.Popen.wait"},
+    {"title":"Python 3.12: Popen.communicate","url":"https://docs.python.org/3.12/library/subprocess.html#subprocess.Popen.communicate"},
+    {"title":"Python 3.12: subprocesos asíncronos","url":"https://docs.python.org/3.12/library/asyncio-subprocess.html"},
+    {"title":"Python 3.12: archivos temporales","url":"https://docs.python.org/3.12/library/tempfile.html"},
+    {"title":"Linux: pipe(7)","url":"https://www.man7.org/linux/man-pages/man7/pipe.7.html"}
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "html-inert-vs-aria-hidden-dialogos",
+  "slug": "html-inert-vs-aria-hidden-dialogos",
+  "title": "HTML inert vs aria-hidden: bloquea la interacción detrás de un diálogo",
+  "description": "Compara inert y aria-hidden en diálogos: prueba clics, foco con teclado y JavaScript, árbol de accesibilidad y restauración del foco en Chromium.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": ["tags/frontend.json", "tags/design-systems.json"],
+  "content": "./content.md",
+  "status": "published",
+  "type": "guide",
+  "publishedAt": "2026-12-24T05:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Un visitante observa las obras de un museo detrás de una puerta de cristal cerrada con un candado.",
+    "credit": "Ilustración editorial original"
+  },
+  "sources": [
+    {"title":"HTML Standard: inert y regiones inertes","url":"https://html.spec.whatwg.org/multipage/interaction.html#the-inert-attribute"},
+    {"title":"W3C WAI APG: patrón de diálogo modal","url":"https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/"},
+    {"title":"W3C: reglas de uso de ARIA","url":"https://www.w3.org/TR/using-aria/"},
+    {"title":"W3C ACT: elementos con aria-hidden y navegación secuencial","url":"https://www.w3.org/WAI/standards-guidelines/act/rules/6cfa84/"},
+    {"title":"Chrome web.dev: el atributo inert","url":"https://web.dev/articles/inert?hl=es-419"}
+  ]
+}
