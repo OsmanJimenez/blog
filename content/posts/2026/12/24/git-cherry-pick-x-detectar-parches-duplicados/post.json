@@ -1,0 +1,23 @@
+{
+  "id": "git-cherry-pick-x-detectar-parches-duplicados",
+  "slug": "git-cherry-pick-x-detectar-parches-duplicados",
+  "title": "Git cherry-pick -x: cómo llevar un arreglo a otra rama sin duplicar parches",
+  "description": "Reproduce un backport con git cherry-pick -x, distingue identidad del commit y del parche, detecta duplicados con git cherry y resuelve conflictos sin perder cambios.",
+  "type": "guide",
+  "category": "categories/software.json",
+  "tags": ["tags/developer-tools.json", "tags/architecture.json", "tags/open-source.json"],
+  "author": "authors/editorial-team.json",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-24T02:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "sources": [
+    {"title":"Git: manual de cherry-pick","url":"https://git-scm.com/docs/git-cherry-pick"},
+    {"title":"Git: manual de cherry","url":"https://git-scm.com/docs/git-cherry"},
+    {"title":"Git: identificación de parches","url":"https://git-scm.com/docs/git-patch-id"},
+    {"title":"Git: comprobaciones de ancestros con merge-base","url":"https://git-scm.com/docs/git-merge-base"},
+    {"title":"Git: integración de ramas con merge","url":"https://git-scm.com/docs/git-merge"}
+  ],
+  "cover": {"src":"./cover.webp","alt":"Dos árboles en macetas sobre una mesa de jardín, uno con un injerto de hojas anaranjadas; entre ellos hay tijeras de poda.","credit":"Ilustración editorial original"}
+}
