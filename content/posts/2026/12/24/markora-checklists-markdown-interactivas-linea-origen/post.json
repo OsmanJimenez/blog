@@ -1,0 +1,58 @@
+{
+  "id": "markora-checklists-markdown-interactivas-linea-origen",
+  "slug": "markora-checklists-markdown-interactivas-linea-origen",
+  "title": "Listas de tareas Markdown interactivas: cómo Markora cambia la línea de origen",
+  "description": "Analiza cómo Markora vincula una casilla Markdown a su línea de origen, conserva el texto y evita cambios en bloques de código, con pruebas reproducibles.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/frontend.json",
+    "tags/developer-tools.json",
+    "tags/architecture.json"
+  ],
+  "content": "./content.md",
+  "type": "case-study",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-12-24T02:00:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "Markora: transformación de listas",
+      "url": "https://github.com/OsmanJimenez/Markora/blob/18d2292d8e0fb2ca536ff64e9053d652c5f6ad07/src/app/core/markdown/checklist-transformer.ts"
+    },
+    {
+      "title": "Markora: renderizado de tareas",
+      "url": "https://github.com/OsmanJimenez/Markora/blob/18d2292d8e0fb2ca536ff64e9053d652c5f6ad07/src/app/core/markdown/markdown-render.service.ts"
+    },
+    {
+      "title": "Markora: eventos de vista previa",
+      "url": "https://github.com/OsmanJimenez/Markora/blob/18d2292d8e0fb2ca536ff64e9053d652c5f6ad07/src/app/features/workspace/components/markdown-preview.component.ts"
+    },
+    {
+      "title": "Markora: actualización del documento",
+      "url": "https://github.com/OsmanJimenez/Markora/blob/18d2292d8e0fb2ca536ff64e9053d652c5f6ad07/src/app/core/state/workspace.store.ts"
+    },
+    {
+      "title": "Markora: coordinación del área de trabajo",
+      "url": "https://github.com/OsmanJimenez/Markora/blob/18d2292d8e0fb2ca536ff64e9053d652c5f6ad07/src/app/features/workspace/workspace-shell.component.ts"
+    },
+    {
+      "title": "GitHub Flavored Markdown: task list items",
+      "url": "https://github.github.com/gfm/#task-list-items-extension-"
+    },
+    {
+      "title": "CodeMirror: transacciones de estado",
+      "url": "https://codemirror.net/docs/ref/#state.Transaction"
+    },
+    {
+      "title": "Markora: aplicación pública",
+      "url": "https://osmanjimenez.github.io/Markora/"
+    }
+  ],
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Una mano sostiene un bolígrafo dorado sobre una hoja inclinada con casillas y marcas verdes.",
+    "credit": "Ilustración editorial original"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "webpack-5-114-3-fragmentos-svg-asset-inline",
+  "slug": "webpack-5-114-3-fragmentos-svg-asset-inline",
+  "title": "Webpack 5.114.3 conserva los fragmentos SVG en asset/inline",
+  "description": "Reproduce la corrección de Webpack 5.114.3 para SVG con fragmentos #id. Compara asset/inline, asset automático, asset/resource y generadores personalizados.",
+  "type": "news",
+  "category": "categories/software.json",
+  "tags": ["tags/frontend.json", "tags/developer-tools.json", "tags/architecture.json"],
+  "author": "authors/editorial-team.json",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-24T02:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "sources": [
+    {"title":"Webpack 5.114.3: notas de lanzamiento", "url":"https://github.com/webpack/webpack/releases/tag/v5.114.3"},
+    {"title":"Webpack 5.114.2: versión anterior", "url":"https://github.com/webpack/webpack/releases/tag/v5.114.2"},
+    {"title":"Webpack: corrección de fragmentos inline y pruebas de regresión", "url":"https://github.com/webpack/webpack/pull/24336"},
+    {"title":"Webpack: módulos de recursos", "url":"https://webpack.js.org/guides/asset-modules/"},
+    {"title":"Webpack: Rule.generator.dataUrl", "url":"https://webpack.js.org/configuration/module/#rulegeneratordataurl"},
+    {"title":"SVG 2: identificadores de fragmentos", "url":"https://www.w3.org/TR/SVG2/linking.html#SVGFragmentIdentifiers"},
+    {"title":"WHATWG URL: fragmento", "url":"https://url.spec.whatwg.org/#concept-url-fragment"}
+  ],
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Dos cuadros en una galería violeta muestran el mismo paisaje montañoso al atardecer: uno panorámico y otro recortado a su sector derecho.",
+    "credit": "Ilustración editorial original"
+  }
+}
