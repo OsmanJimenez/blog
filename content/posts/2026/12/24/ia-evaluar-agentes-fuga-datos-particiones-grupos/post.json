@@ -1,0 +1,23 @@
+{
+ "id":"ia-evaluar-agentes-fuga-datos-particiones-grupos",
+ "slug":"ia-evaluar-agentes-fuga-datos-particiones-grupos",
+ "title":"Cómo evitar la fuga de datos al evaluar agentes de IA por grupos",
+ "description":"Detecta familias de problemas repetidas entre desarrollo y pruebas. Construye una partición por grupos y demuestra la diferencia con un laboratorio en Python.",
+ "author":"authors/editorial-team.json",
+ "category":"categories/artificial-intelligence.json",
+ "tags":["tags/ai-workflows.json","tags/llm.json","tags/developer-tools.json"],
+ "content":"./content.md",
+ "cover":{"src":"./cover.webp","alt":"Dos cajas de colecciones de conchas, una turquesa y otra naranja, sobre una mesa oscura; una mano sostiene una concha entre ambas cajas.","credit":"Ilustración editorial original"},
+ "type":"guide",
+ "status":"published",
+ "featured":false,
+ "publishedAt":"2026-12-24T05:00:00-05:00",
+ "updatedAt":null,
+ "sources":[
+ {"title":"scikit-learn: GroupShuffleSplit","url":"https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.GroupShuffleSplit.html"},
+ {"title":"scikit-learn: GroupKFold","url":"https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.GroupKFold.html"},
+ {"title":"scikit-learn: errores comunes y fuga de datos","url":"https://scikit-learn.org/stable/common_pitfalls.html"},
+ {"title":"SWE-rebench: evaluación de agentes de ingeniería de software","url":"https://arxiv.org/abs/2505.20411"},
+ {"title":"Python 3.12: random","url":"https://docs.python.org/3.12/library/random.html"}
+ ]
+}

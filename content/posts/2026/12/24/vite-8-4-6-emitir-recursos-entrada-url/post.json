@@ -1,0 +1,28 @@
+{
+  "id": "vite-8-4-6-emitir-recursos-entrada-url",
+  "slug": "vite-8-4-6-emitir-recursos-entrada-url",
+  "title": "Vite 8.4.6 corrige la emisión de recursos pequeños de entrada",
+  "description": "Compara Vite 8.4.5 y 8.4.6 con una entrada ?url: comprueba cuándo se emite un archivo independiente y cuándo se incorpora como URL de datos.",
+  "type": "news",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": ["tags/frontend.json", "tags/developer-tools.json", "tags/architecture.json"],
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-24T05:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Una imprenta de escritorio empaqueta una tarjeta naranja en una caja azul y deja otra tarjeta idéntica disponible sobre la bandeja de salida.",
+    "credit": "Ilustración editorial original"
+  },
+  "sources": [
+    {"title":"Vite 8.4.6: notas de lanzamiento","url":"https://github.com/vitejs/vite/releases/tag/v8.4.6"},
+    {"title":"Vite 8.4.5: versión anterior","url":"https://github.com/vitejs/vite/releases/tag/v8.4.5"},
+    {"title":"Vite: corrección de la identificación de recursos de entrada","url":"https://github.com/vitejs/vite/pull/24278"},
+    {"title":"Vite: caché por política de incrustación","url":"https://github.com/vitejs/vite/pull/24384"},
+    {"title":"Vite: gestión de recursos estáticos","url":"https://vite.dev/guide/assets.html"},
+    {"title":"Vite: opciones de compilación","url":"https://vite.dev/config/build-options"}
+  ]
+}
