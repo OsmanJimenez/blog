@@ -10,7 +10,7 @@
   "type": "guide",
   "cover": {
     "src": "./cover.webp",
-    "alt": "Un reloj marca la hora mientras un paquete avanza en una cinta transportadora.",
+    "alt": "Un reloj de arena agotado permanece sobre la mesa mientras una alfarera sigue modelando una vasija.",
     "credit": "Ilustración editorial original"
   },
   "id": "java-completablefuture-timeout-cancelacion",
