@@ -1,0 +1,39 @@
+{
+  "id": "http-cache-control-private-no-cache-no-store",
+  "slug": "http-cache-control-private-no-cache-no-store",
+  "title": "HTTP Cache-Control: private, no-cache y no-store",
+  "description": "Aprende cuándo guardar o reutilizar respuestas HTTP y evita compartir datos privados entre usuarios. Compara Cache-Control y Vary con pruebas reproducibles.",
+  "type": "guide",
+  "author": "authors/editorial-team.json",
+  "category": "categories/infrastructure.json",
+  "tags": [
+    "tags/api-design.json",
+    "tags/security.json",
+    "tags/privacy.json",
+    "tags/web-performance.json"
+  ],
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-25T05:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Una ventanilla de correo con revistas públicas y un buzón personal cerrado; una mano sostiene un sobre lacrado.",
+    "credit": "Ilustración editorial original"
+  },
+  "sources": [
+    {
+      "title": "RFC 9111: HTTP Caching",
+      "url": "https://www.rfc-editor.org/rfc/rfc9111.html"
+    },
+    {
+      "title": "RFC 9110: HTTP Semantics",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html"
+    },
+    {
+      "title": "http-cache-semantics: documentación del proyecto",
+      "url": "https://github.com/kornelski/http-cache-semantics"
+    }
+  ]
+}

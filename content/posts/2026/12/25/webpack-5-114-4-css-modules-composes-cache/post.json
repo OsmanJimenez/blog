@@ -1,0 +1,28 @@
+{
+  "id": "webpack-5-114-4-css-modules-composes-cache",
+  "slug": "webpack-5-114-4-css-modules-composes-cache",
+  "title": "Webpack 5.114.4 corrige clases CSS obsoletas al usar composes",
+  "description": "Reproduce un fallo de CSS Modules con composes transitivo en webpack 5.114.3 y verifica cómo el parche 5.114.4 mantiene sincronizados CSS y JavaScript.",
+  "type": "news",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": ["tags/frontend.json", "tags/developer-tools.json", "tags/architecture.json"],
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-25T05:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Un artesano de vidrieras incorpora una pieza dorada en el extremo de tres paneles de cristal conectados; una plantilla de referencia permanece sobre el banco.",
+    "credit": "Ilustración editorial original"
+  },
+  "sources": [
+    {"title": "Webpack 5.114.4: notas de lanzamiento", "url": "https://github.com/webpack/webpack/releases/tag/v5.114.4"},
+    {"title": "Webpack 5.114.3: versión anterior", "url": "https://github.com/webpack/webpack/releases/tag/v5.114.3"},
+    {"title": "Webpack: corrección de composición transitiva", "url": "https://github.com/webpack/webpack/pull/24469"},
+    {"title": "Webpack: soporte CSS nativo", "url": "https://webpack.js.org/guides/native-css/"},
+    {"title": "Webpack: configuración de caché", "url": "https://webpack.js.org/configuration/cache/"},
+    {"title": "Webpack: API de Node.js y observación de cambios", "url": "https://webpack.js.org/api/node/"}
+  ]
+}

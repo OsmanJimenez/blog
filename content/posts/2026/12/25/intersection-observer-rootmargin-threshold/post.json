@@ -1,0 +1,25 @@
+{
+  "id": "intersection-observer-rootmargin-threshold",
+  "slug": "intersection-observer-rootmargin-threshold",
+  "title": "Carga diferida al hacer scroll: rootMargin y threshold",
+  "description": "Aprende a anticipar la carga de recursos con Intersection Observer. Compara rootMargin y threshold dentro de un panel con scroll mediante una prueba real.",
+  "type": "guide",
+  "category": "categories/software.json",
+  "tags": ["tags/frontend.json", "tags/web-performance.json"],
+  "author": "authors/editorial-team.json",
+  "status": "published",
+  "publishedAt": "2026-12-25T05:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "content": "./content.md",
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Una persona con cámara enfoca una cinta transportadora de paquetes de colores; cuatro esquinas azules delimitan su campo de visión.",
+    "credit": "Ilustración editorial original"
+  },
+  "sources": [
+    {"title": "W3C: Intersection Observer", "url": "https://www.w3.org/TR/intersection-observer/"},
+    {"title": "web.dev: IntersectionObserver's coming into view", "url": "https://web.dev/articles/intersectionobserver/"},
+    {"title": "HTML Living Standard: Lazy loading attributes", "url": "https://html.spec.whatwg.org/multipage/urls-and-fetching.html#lazy-loading-attributes"}
+  ]
+}

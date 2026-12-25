@@ -1,0 +1,23 @@
+{
+  "id":"mcp-initialize-version-capabilities",
+  "slug":"mcp-initialize-version-capabilities",
+  "title":"MCP: diagnosticar versiones incompatibles en initialize",
+  "description":"Diagnostica fallos de initialize, capabilities y server/discover en MCP. Un laboratorio con el SDK Python distingue una sesión válida de una incompatible.",
+  "author":"authors/editorial-team.json",
+  "category":"categories/artificial-intelligence.json",
+  "tags":["tags/ai-workflows.json","tags/api-design.json","tags/developer-tools.json"],
+  "content":"./content.md",
+  "type":"troubleshooting",
+  "status":"published",
+  "publishedAt":"2026-12-25T05:00:00-05:00",
+  "updatedAt":null,
+  "featured":false,
+  "cover":{"src":"./cover.webp","alt":"Dos operadores de radio con auriculares ajustan equipos de sintonía en estaciones separadas, bajo arcos de señal y un cielo nocturno.","credit":"Ilustración editorial original"},
+  "sources":[
+    {"title":"MCP: ciclo de vida 2025-11-25","url":"https://modelcontextprotocol.org/specification/2025-11-25/basic/lifecycle"},
+    {"title":"MCP: versionado y compatibilidad 2026-07-28","url":"https://modelcontextprotocol.org/specification/2026-07-28/basic/versioning"},
+    {"title":"SDK Python 1.23.1: implementación de ClientSession","url":"https://github.com/modelcontextprotocol/python-sdk/blob/v1.23.1/src/mcp/client/session.py"},
+    {"title":"SDK Python: versiones del protocolo","url":"https://py.sdk.modelcontextprotocol.io/es/protocol-versions/"},
+    {"title":"GitHub: depuración de servidores MCP","url":"https://docs.github.com/es/copilot/how-tos/copilot-sdk/troubleshooting/mcp-debugging"}
+  ]
+}
