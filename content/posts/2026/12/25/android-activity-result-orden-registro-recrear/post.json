@@ -1,0 +1,22 @@
+{
+  "id": "android-activity-result-orden-registro-recrear",
+  "slug": "android-activity-result-orden-registro-recrear",
+  "title": "Android Activity Result: evita perder resultados al recrear la pantalla",
+  "description": "Aprende a registrar selectores de archivos en orden estable, restaurar el contexto de una operación y evitar resultados mal asociados tras recrear una Activity.",
+  "type": "guide",
+  "category": "categories/software.json",
+  "tags": ["tags/android.json", "tags/architecture.json", "tags/developer-tools.json"],
+  "author": "authors/editorial-team.json",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-25T05:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "sources": [
+    {"title": "Android Developers: obtener resultados de una actividad", "url": "https://developer.android.com/training/basics/intents/result"},
+    {"title": "AndroidX: ActivityResultRegistry", "url": "https://developer.android.com/reference/androidx/activity/result/ActivityResultRegistry"},
+    {"title": "Android Developers: módulo de estado guardado para ViewModel", "url": "https://developer.android.com/topic/libraries/architecture/viewmodel/viewmodel-savedstate"},
+    {"title": "Android Developers: almacenamiento compartido y acceso a documentos", "url": "https://developer.android.com/training/data-storage/shared/documents-files"}
+  ],
+  "cover": {"src": "./cover.webp", "alt": "Una persona entrega un resguardo de papel a un encargado de guardarropa frente a abrigos de distintos colores, uno de ellos con su etiqueta correspondiente.", "credit": "Ilustración editorial original"}
+}
