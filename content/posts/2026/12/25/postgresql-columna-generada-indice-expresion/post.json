@@ -1,0 +1,23 @@
+{
+  "id":"postgresql-columna-generada-indice-expresion",
+  "slug":"postgresql-columna-generada-indice-expresion",
+  "title":"PostgreSQL: columna generada o índice sobre una expresión",
+  "description":"Compara columnas generadas STORED e índices de expresión para búsquedas y unicidad de claves calculadas en PostgreSQL, con planes y pruebas reproducibles.",
+  "type":"guide",
+  "author":"authors/editorial-team.json",
+  "category":"categories/software.json",
+  "tags":["tags/architecture.json","tags/api-design.json","tags/developer-tools.json"],
+  "content":"./content.md",
+  "status":"published",
+  "publishedAt":"2026-12-25T02:00:00-05:00",
+  "updatedAt":null,
+  "featured":false,
+  "cover":{"src":"./cover.webp","alt":"Un carpintero mide una pieza de madera junto a un banco de trabajo con varias piezas cortadas a la misma medida.","credit":"Ilustración editorial original"},
+  "sources":[
+    {"title":"PostgreSQL 18: columnas generadas","url":"https://www.postgresql.org/docs/18/ddl-generated-columns.html"},
+    {"title":"PostgreSQL 18: índices sobre expresiones","url":"https://www.postgresql.org/docs/18/indexes-expressional.html"},
+    {"title":"PostgreSQL 18: CREATE INDEX","url":"https://www.postgresql.org/docs/18/sql-createindex.html"},
+    {"title":"PostgreSQL 18: INSERT y ON CONFLICT","url":"https://www.postgresql.org/docs/18/sql-insert.html"},
+    {"title":"PostgreSQL 18: lectura de planes EXPLAIN","url":"https://www.postgresql.org/docs/18/using-explain.html"}
+  ]
+}

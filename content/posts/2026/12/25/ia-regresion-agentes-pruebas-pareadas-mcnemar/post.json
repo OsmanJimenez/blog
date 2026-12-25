@@ -1,0 +1,23 @@
+{
+  "id":"ia-regresion-agentes-pruebas-pareadas-mcnemar",
+  "slug":"ia-regresion-agentes-pruebas-pareadas-mcnemar",
+  "title":"Evaluar regresiones de agentes de IA con pruebas pareadas",
+  "description":"Compara dos versiones de un agente por tarea: identifica pérdidas y mejoras, calcula McNemar exacto y estima la diferencia con bootstrap pareado en Python.",
+  "author":"authors/editorial-team.json",
+  "category":"categories/artificial-intelligence.json",
+  "tags":["tags/ai-workflows.json","tags/llm.json","tags/developer-tools.json"],
+  "content":"./content.md",
+  "cover":{"src":"./cover.webp","alt":"Dos corredores con camisetas azul y naranja avanzan en carriles contiguos de una pista atlética bajo la luz del amanecer.","credit":"Ilustración editorial original"},
+  "type":"guide",
+  "status":"published",
+  "featured":false,
+  "publishedAt":"2026-12-25T02:00:00-05:00",
+  "updatedAt":null,
+  "sources":[
+    {"title":"Statsmodels: McNemar","url":"https://www.statsmodels.org/stable/generated/statsmodels.stats.contingency_tables.mcnemar.html"},
+    {"title":"SciPy 1.16.3: implementación de prueba binomial exacta","url":"https://github.com/scipy/scipy/blob/v1.16.3/scipy/stats/_binomtest.py"},
+    {"title":"SciPy 1.16.3: implementación de bootstrap pareado","url":"https://github.com/scipy/scipy/blob/v1.16.3/scipy/stats/_resampling.py"},
+    {"title":"Python 3.12: random","url":"https://docs.python.org/3.12/library/random.html"},
+    {"title":"Python 3.12: math","url":"https://docs.python.org/3.12/library/math.html"}
+  ]
+}

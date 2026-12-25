@@ -1,0 +1,28 @@
+{
+  "id": "css-property-animar-gradientes-variables",
+  "slug": "css-property-animar-gradientes-variables",
+  "title": "CSS @property: cómo animar gradientes sin saltos",
+  "description": "Compara variables CSS con y sin tipo mediante un laboratorio en Chromium. Anima un gradiente angular, comprueba su herencia y corrige valores inválidos.",
+  "type": "guide",
+  "category": "categories/software.json",
+  "tags": ["tags/frontend.json", "tags/design-systems.json"],
+  "author": "authors/editorial-team.json",
+  "status": "published",
+  "publishedAt": "2026-12-25T02:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "content": "./content.md",
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Un disco azul y coral con una aguja dorada sobre una mesa de taller, junto a una mano que sostiene un pincel.",
+    "credit": "Ilustración editorial original"
+  },
+  "sources": [
+    {"title":"CSS Properties and Values API Level 1","url":"https://drafts.css-houdini.org/css-properties-values-api/"},
+    {"title":"CSS Custom Properties for Cascading Variables","url":"https://www.w3.org/TR/css-variables-1/"},
+    {"title":"Web Animations Level 1","url":"https://www.w3.org/TR/web-animations-1/"},
+    {"title":"CSS Images Module Level 4","url":"https://www.w3.org/TR/css-images-4/"},
+    {"title":"web.dev: @property y las propiedades con tipo","url":"https://web.dev/blog/at-property-baseline?hl=es-419"},
+    {"title":"Media Queries Level 5","url":"https://www.w3.org/TR/mediaqueries-5/"}
+  ]
+}
