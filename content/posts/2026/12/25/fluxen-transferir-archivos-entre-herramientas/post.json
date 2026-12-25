@@ -1,0 +1,30 @@
+{
+  "id": "fluxen-transferir-archivos-entre-herramientas",
+  "slug": "fluxen-transferir-archivos-entre-herramientas",
+  "title": "Fluxen: cómo pasar archivos entre herramientas sin descargarlos",
+  "description": "Examina el servicio Angular que transfiere salidas Blob como File entre herramientas de Fluxen, con 14 comprobaciones sobre consumo único y datos binarios.",
+  "type": "case-study",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": ["tags/frontend.json", "tags/architecture.json", "tags/typescript.json"],
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-25T02:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Una mano traslada una carpeta amarilla entre dos bandejas sobre una mesa de trabajo, con papeles apilados a la izquierda.",
+    "credit": "Ilustración editorial original"
+  },
+  "sources": [
+    {"title":"Fluxen: servicio de transferencia","url":"https://github.com/OsmanJimenez/Fluxen/blob/b2da97532fe17c1efd4cf0a8b13499535405bfb4/src/app/workspace/workspace-handoff.service.ts"},
+    {"title":"Fluxen: modelo de salida","url":"https://github.com/OsmanJimenez/Fluxen/blob/b2da97532fe17c1efd4cf0a8b13499535405bfb4/src/app/core/models/task.model.ts"},
+    {"title":"Fluxen: espacio de trabajo","url":"https://github.com/OsmanJimenez/Fluxen/blob/b2da97532fe17c1efd4cf0a8b13499535405bfb4/src/app/workspace/tool-workspace.component.ts"},
+    {"title":"Fluxen: pantalla inicial","url":"https://github.com/OsmanJimenez/Fluxen/blob/b2da97532fe17c1efd4cf0a8b13499535405bfb4/src/app/features/home/home.component.ts"},
+    {"title":"Fluxen: aplicación pública","url":"https://osmanjimenez.github.io/Fluxen/"},
+    {"title":"W3C: File API","url":"https://www.w3.org/TR/FileAPI/"},
+    {"title":"Angular: signals","url":"https://angular.dev/guide/signals"},
+    {"title":"Angular: servicios","url":"https://angular.dev/guide/di/creating-and-using-services"}
+  ]
+}

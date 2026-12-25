@@ -1,0 +1,28 @@
+{
+  "id": "angular-rxjs-sharereplay-refcount-cache",
+  "slug": "angular-rxjs-sharereplay-refcount-cache",
+  "title": "Angular RxJS: shareReplay y refCount no caducan la caché HTTP",
+  "description": "Comprueba con RxJS 7.8.2 cuándo shareReplay desconecta la fuente, conserva respuestas HTTP completadas y por qué windowTime no vuelve a solicitar datos.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": ["tags/frontend.json","tags/typescript.json","tags/architecture.json"],
+  "type": "guide",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-25T02:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Dos lectores comparten una lámpara de mesa encendida en una biblioteca, junto a un interruptor de pared.",
+    "credit": "Ilustración editorial original"
+  },
+  "sources": [
+    {"title":"RxJS: shareReplay","url":"https://rxjs.dev/api/operators/shareReplay"},
+    {"title":"RxJS 7.8.2: implementación de shareReplay","url":"https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/shareReplay.ts"},
+    {"title":"RxJS: share","url":"https://rxjs.dev/api/operators/share"},
+    {"title":"RxJS: ReplaySubject","url":"https://rxjs.dev/api/index/class/ReplaySubject"},
+    {"title":"Angular: solicitudes HTTP","url":"https://angular.dev/guide/http/making-requests"},
+    {"title":"Angular: AsyncPipe","url":"https://angular.dev/api/common/AsyncPipe"}
+  ]
+}
