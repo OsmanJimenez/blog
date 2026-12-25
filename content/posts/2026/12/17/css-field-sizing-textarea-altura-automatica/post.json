@@ -10,7 +10,7 @@
   "type": "guide",
   "cover": {
     "src": "./cover.webp",
-    "alt": "Un bloque de texto se despliega dentro de un marco, junto a una flecha que indica el límite vertical.",
+    "alt": "Un papel plegado con líneas de texto crece dentro de un marco hasta un tope marcado por una regla vertical.",
     "credit": "Ilustración editorial original"
   },
   "id": "css-field-sizing-textarea-altura-automatica",
