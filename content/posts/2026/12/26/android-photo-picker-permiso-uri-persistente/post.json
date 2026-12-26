@@ -1,0 +1,51 @@
+{
+  "id": "android-photo-picker-permiso-uri-persistente",
+  "slug": "android-photo-picker-permiso-uri-persistente",
+  "title": "Android Photo Picker: conserva el acceso a una foto o importa una copia",
+  "description": "Evita perder acceso a fotos seleccionadas en Android: distingue el permiso URI temporal del persistente, importa copias privadas y recupera borradores.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/android.json",
+    "tags/privacy.json",
+    "tags/architecture.json",
+    "tags/offline-first.json"
+  ],
+  "type": "guide",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-26T05:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Una mano selecciona una fotografía de montaña en un teléfono, junto a una impresión, una llave y un álbum con la misma imagen.",
+    "credit": "Ilustración editorial original"
+  },
+  "sources": [
+    {
+      "title": "Android Developers: selector de fotos",
+      "url": "https://developer.android.com/training/data-storage/shared/photo-picker?hl=es"
+    },
+    {
+      "title": "Android: ContentResolver",
+      "url": "https://developer.android.com/reference/android/content/ContentResolver"
+    },
+    {
+      "title": "AndroidX: PickVisualMedia",
+      "url": "https://developer.android.com/reference/androidx/activity/result/contract/ActivityResultContracts.PickVisualMedia"
+    },
+    {
+      "title": "Android: almacenamiento específico de la app",
+      "url": "https://developer.android.com/training/data-storage/app-specific"
+    },
+    {
+      "title": "Android 14: acceso parcial a fotos y vídeo",
+      "url": "https://developer.android.com/about/versions/14/changes/partial-photo-video-access"
+    },
+    {
+      "title": "Android: documentos y archivos compartidos",
+      "url": "https://developer.android.com/training/data-storage/shared/documents-files"
+    }
+  ]
+}

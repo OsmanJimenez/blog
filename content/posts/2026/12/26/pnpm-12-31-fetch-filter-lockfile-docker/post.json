@@ -1,0 +1,58 @@
+{
+  "id": "pnpm-12-31-fetch-filter-lockfile-docker",
+  "slug": "pnpm-12-31-fetch-filter-lockfile-docker",
+  "title": "pnpm 12.31: fetch con filtros desde el lockfile para Docker",
+  "description": "Compara pnpm 12.30.1 y 12.31.0 en un monorepo: descarga dependencias por ruta desde el lockfile y comprueba que la instalación offline funciona.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/developer-tools.json",
+    "tags/architecture.json",
+    "tags/open-source.json"
+  ],
+  "type": "news",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-26T05:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Un montacargas recoge recipientes azules con componentes de una estantería y un operario revisa una hoja de inventario.",
+    "credit": "Ilustración editorial original"
+  },
+  "sources": [
+    {
+      "title": "pnpm 12.31.0: notas de lanzamiento",
+      "url": "https://github.com/pnpm/pnpm/releases/tag/v12.31.0"
+    },
+    {
+      "title": "pnpm 12.30.1: versión anterior",
+      "url": "https://github.com/pnpm/pnpm/releases/tag/v12.30.1"
+    },
+    {
+      "title": "pnpm: filtro durante fetch desde el lockfile",
+      "url": "https://github.com/orgs/pnpm/discussions/16441"
+    },
+    {
+      "title": "pnpm: comando fetch",
+      "url": "https://pnpm.io/cli/fetch"
+    },
+    {
+      "title": "pnpm: sintaxis de selección de proyectos",
+      "url": "https://pnpm.io/filtering"
+    },
+    {
+      "title": "pnpm: instalación de dependencias",
+      "url": "https://pnpm.io/cli/install"
+    },
+    {
+      "title": "pnpm: guía de Docker",
+      "url": "https://pnpm.io/docker"
+    },
+    {
+      "title": "pnpm: corrección de frozen-lockfile sin archivo",
+      "url": "https://github.com/pnpm/pnpm/issues/19315"
+    }
+  ]
+}
