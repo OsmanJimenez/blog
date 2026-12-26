@@ -12,7 +12,7 @@
   "publishedAt":"2026-12-24T05:00:00-05:00",
   "updatedAt":null,
   "featured":false,
-  "cover":{"src":"./cover.webp","alt":"Una bibliotecaria con chaqueta verde clasifica tarjetas de colores entre cajones de un archivo iluminado por una lámpara.","credit":"Ilustración editorial original"},
+  "cover":{"src":"./cover.webp","alt":"Un submarino ilumina sucesivos arcos de coral con cajas de herramientas diferentes hasta llegar a una pared de roca.","credit":"Ilustración editorial original"},
   "sources":[
     {"title":"MCP: paginación, revisión 2025-11-25","url":"https://modelcontextprotocol.io/specification/2025-11-25/server/utilities/pagination"},
     {"title":"MCP: herramientas, revisión 2025-11-25","url":"https://modelcontextprotocol.io/specification/2025-11-25/server/tools"},

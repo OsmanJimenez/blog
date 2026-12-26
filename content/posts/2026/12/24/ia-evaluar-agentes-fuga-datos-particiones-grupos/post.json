@@ -7,7 +7,7 @@
  "category":"categories/artificial-intelligence.json",
  "tags":["tags/ai-workflows.json","tags/llm.json","tags/developer-tools.json"],
  "content":"./content.md",
- "cover":{"src":"./cover.webp","alt":"Dos cajas de colecciones de conchas, una turquesa y otra naranja, sobre una mesa oscura; una mano sostiene una concha entre ambas cajas.","credit":"Ilustración editorial original"},
+ "cover":{"src":"./cover.webp","alt":"Dos bandejas separan fósiles de ammonites espirales y trilobites segmentados, con una lupa sobre una de ellas.","credit":"Ilustración editorial original"},
  "type":"guide",
  "status":"published",
  "featured":false,
