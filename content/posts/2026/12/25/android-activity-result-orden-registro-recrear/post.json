@@ -18,5 +18,5 @@
     {"title": "Android Developers: módulo de estado guardado para ViewModel", "url": "https://developer.android.com/topic/libraries/architecture/viewmodel/viewmodel-savedstate"},
     {"title": "Android Developers: almacenamiento compartido y acceso a documentos", "url": "https://developer.android.com/training/data-storage/shared/documents-files"}
   ],
-  "cover": {"src": "./cover.webp", "alt": "Una persona entrega un resguardo de papel a un encargado de guardarropa frente a abrigos de distintos colores, uno de ellos con su etiqueta correspondiente.", "credit": "Ilustración editorial original"}
+  "cover": {"src": "./cover.webp", "alt": "Dos cintas de equipaje transportan por separado una maleta turquesa y un bolso amarillo hacia mostradores con fichas identificativas correspondientes.", "credit": "Ilustración editorial original"}
 }

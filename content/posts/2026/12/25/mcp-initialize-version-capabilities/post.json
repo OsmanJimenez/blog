@@ -12,7 +12,7 @@
   "publishedAt":"2026-12-25T05:00:00-05:00",
   "updatedAt":null,
   "featured":false,
-  "cover":{"src":"./cover.webp","alt":"Dos operadores de radio con auriculares ajustan equipos de sintonía en estaciones separadas, bajo arcos de señal y un cielo nocturno.","credit":"Ilustración editorial original"},
+  "cover":{"src":"./cover.webp","alt":"Dos vehículos de exploración de colores distintos se acoplan mediante un adaptador iluminado frente a una base polar.","credit":"Ilustración editorial original"},
   "sources":[
     {"title":"MCP: ciclo de vida 2025-11-25","url":"https://modelcontextprotocol.org/specification/2025-11-25/basic/lifecycle"},
     {"title":"MCP: versionado y compatibilidad 2026-07-28","url":"https://modelcontextprotocol.org/specification/2026-07-28/basic/versioning"},
