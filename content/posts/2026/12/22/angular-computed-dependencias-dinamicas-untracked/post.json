@@ -12,7 +12,7 @@
   "publishedAt":"2026-12-22T05:00:00-05:00",
   "updatedAt":null,
   "featured":false,
-  "cover":{"src":"./cover.webp","alt":"Un vehículo amarillo avanza por un ramal iluminado de una vía bifurcada entre montañas violetas y azules.","credit":"Ilustración editorial original"},
+  "cover":{"src":"./cover.webp","alt":"Una cabina amarilla recorre un cable iluminado mientras otro ramal queda en sombra entre montañas.","credit":"Ilustración editorial original"},
   "sources":[
     {"title":"Angular: guía de Signals","url":"https://angular.dev/guide/signals"},
     {"title":"Angular: API computed","url":"https://angular.dev/api/core/computed"},
