@@ -19,5 +19,5 @@
     {"title": "Android Developers: pruebas de integración con WorkManager", "url": "https://developer.android.com/develop/background-work/background-tasks/testing/persistent/integration-testing?hl=es-419"},
     {"title": "Android Developers: definir trabajo", "url": "https://developer.android.com/develop/background-work/background-tasks/persistent/getting-started/define-work?hl=es-419"}
   ],
-  "cover": {"src": "./cover.webp", "alt": "Un teléfono junto a una cinta transportadora que lleva sobres y una operaria que organiza los envíos.", "credit": "Ilustración editorial original"}
+  "cover": {"src": "./cover.webp", "alt": "Dos ciclistas alcanzan el mismo paquete mientras una despachadora señala otro destino y un teléfono muestra tres pedidos.", "credit": "Ilustración editorial original"}
 }

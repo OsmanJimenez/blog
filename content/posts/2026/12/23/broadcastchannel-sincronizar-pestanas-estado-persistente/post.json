@@ -18,5 +18,5 @@
     {"title":"W3C IndexedDB: transacciones","url":"https://w3c.github.io/IndexedDB/#transaction-construct"},
     {"title":"WHATWG Storage Standard: storage keys","url":"https://storage.spec.whatwg.org/#storage-keys"}
   ],
-  "cover":{"src":"./cover.webp","alt":"Dos faros pequeños se iluminan mutuamente entre azoteas, junto a un cofre dorado cerrado.","credit":"Ilustración editorial original"}
+  "cover":{"src":"./cover.webp","alt":"Dos operadores activan lámparas conectadas por señales luminosas alrededor de un libro de registro central y un tercer puesto vacío.","credit":"Ilustración editorial original"}
 }
