@@ -20,5 +20,5 @@
     {"title": "Angular: SetDisabledStateOption", "url": "https://angular.dev/api/forms/SetDisabledStateOption"},
     {"title": "Angular: formularios reactivos", "url": "https://angular.dev/guide/forms/reactive-forms"}
   ],
-  "cover": {"src":"./cover.webp","alt":"Una persona acciona un interruptor verde en un panel de control oscuro, junto a una ventana con montañas y sol.","credit":"Ilustración editorial original"}
+  "cover": {"src":"./cover.webp","alt":"Una mano acciona un regulador junto a un indicador de aguja en una estación con vistas a las montañas.","credit":"Ilustración editorial original"}
 }

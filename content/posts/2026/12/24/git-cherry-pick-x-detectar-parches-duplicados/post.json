@@ -19,5 +19,5 @@
     {"title":"Git: comprobaciones de ancestros con merge-base","url":"https://git-scm.com/docs/git-merge-base"},
     {"title":"Git: integración de ramas con merge","url":"https://git-scm.com/docs/git-merge"}
   ],
-  "cover": {"src":"./cover.webp","alt":"Dos árboles en macetas sobre una mesa de jardín, uno con un injerto de hojas anaranjadas; entre ellos hay tijeras de poda.","credit":"Ilustración editorial original"}
+  "cover": {"src":"./cover.webp","alt":"Una mano coloca un injerto de hojas naranjas en un árbol en maceta, junto a otro árbol con el mismo injerto ya sujeto.","credit":"Ilustración editorial original"}
 }

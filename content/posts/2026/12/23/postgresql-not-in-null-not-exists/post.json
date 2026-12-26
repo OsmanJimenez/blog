@@ -20,5 +20,5 @@
     {"title": "PostgreSQL 19: uso de EXPLAIN", "url": "https://www.postgresql.org/docs/19/using-explain.html"},
     {"title": "PGlite: repositorio y documentación oficial", "url": "https://github.com/electric-sql/pglite"}
   ],
-  "cover": {"src":"./cover.webp","alt":"Vista cenital de una mesa de inspección con formularios y tres etiquetas de equipaje; una lupa amplía la etiqueta que no tiene código.","credit":"Ilustración editorial original"}
+  "cover": {"src":"./cover.webp","alt":"Una bandeja contiene fichas de cerámica con cinco símbolos y una ficha blanca, junto a otra bandeja con tres símbolos ondulados iguales.","credit":"Ilustración editorial original"}
 }
