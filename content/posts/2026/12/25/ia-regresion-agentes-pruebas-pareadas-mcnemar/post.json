@@ -7,7 +7,7 @@
   "category":"categories/artificial-intelligence.json",
   "tags":["tags/ai-workflows.json","tags/llm.json","tags/developer-tools.json"],
   "content":"./content.md",
-  "cover":{"src":"./cover.webp","alt":"Dos corredores con camisetas azul y naranja avanzan en carriles contiguos de una pista atlética bajo la luz del amanecer.","credit":"Ilustración editorial original"},
+  "cover":{"src":"./cover.webp","alt":"Dos hileras de cilindros mecánicos alinean pares de clavijas doradas; dos clavijas desparejadas destacan en rojo y turquesa.","credit":"Ilustración editorial original"},
   "type":"guide",
   "status":"published",
   "featured":false,
