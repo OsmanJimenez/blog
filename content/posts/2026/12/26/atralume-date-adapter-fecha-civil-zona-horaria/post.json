@@ -1,0 +1,58 @@
+{
+  "id": "atralume-date-adapter-fecha-civil-zona-horaria",
+  "slug": "atralume-date-adapter-fecha-civil-zona-horaria",
+  "title": "Atralume: cómo conservar una fecha civil al sumar meses y cambiar de zona horaria",
+  "description": "Comprueba con el adaptador de fechas de Atralume por qué Date puede cambiar el día, cómo sumar meses cortos y qué serialización conserva la fecha civil.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": ["tags/frontend.json", "tags/typescript.json", "tags/design-systems.json", "tags/api-design.json"],
+  "type": "case-study",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-26T02:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Una mano vuelve la página de un calendario con un día resaltado, entre dos relojes y un globo terrestre.",
+    "credit": "Ilustración editorial original"
+  },
+  "sources": [
+    {
+      "title": "Atralume: adaptador nativo de fecha civil, código fuente",
+      "url": "https://github.com/OsmanJimenez/Atralume/blob/e0e6b76445ca6aa65310a889386a3fa3b0d13b15/libs/angular/calendar/src/lib/adapters/date-adapter.ts"
+    },
+    {
+      "title": "Atralume: exportaciones públicas del calendario",
+      "url": "https://github.com/OsmanJimenez/Atralume/blob/e0e6b76445ca6aa65310a889386a3fa3b0d13b15/libs/angular/calendar/src/index.ts"
+    },
+    {
+      "title": "Atralume: componente de calendario y conversiones Taiga UI",
+      "url": "https://github.com/OsmanJimenez/Atralume/blob/e0e6b76445ca6aa65310a889386a3fa3b0d13b15/libs/angular/calendar/src/lib/components/calendar/calendar.component.ts"
+    },
+    {
+      "title": "Atralume: pruebas del adaptador de fechas",
+      "url": "https://github.com/OsmanJimenez/Atralume/blob/e0e6b76445ca6aa65310a889386a3fa3b0d13b15/libs/angular/calendar/src/lib/tests/date-adapter.spec.ts"
+    },
+    {
+      "title": "Atralume: ejemplo público de calendario",
+      "url": "https://atralume.osmanjimenez.dev/?path=/story/advanced-forms-calendar--playground"
+    },
+    {
+      "title": "ECMAScript 2026: Date.parse",
+      "url": "https://tc39.es/ecma262/2026/multipage/numbers-and-dates.html#sec-date.parse"
+    },
+    {
+      "title": "ECMA-402: formatToParts",
+      "url": "https://tc39.es/ecma402/2026/#sec-intl.datetimeformat.prototype.formattoparts"
+    },
+    {
+      "title": "WHATWG HTML: Date state",
+      "url": "https://html.spec.whatwg.org/multipage/input.html#date-state-(type=date)"
+    },
+    {
+      "title": "TC39: Temporal.PlainDate",
+      "url": "https://tc39.es/proposal-temporal/docs/plaindate.html"
+    }
+  ]
+}

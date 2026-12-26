@@ -1,0 +1,27 @@
+{
+  "id": "ia-evaluar-agentes-coste-exito-presupuesto",
+  "slug": "ia-evaluar-agentes-coste-exito-presupuesto",
+  "title": "Cómo medir el coste por tarea resuelta de un agente de IA",
+  "description": "Calcula el coste por tarea aceptada de agentes de código, incluye intentos fallidos y compara reintentos y escalamiento con un presupuesto reproducible.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/artificial-intelligence.json",
+  "tags": ["tags/ai-workflows.json", "tags/developer-tools.json", "tags/llm.json", "tags/architecture.json"],
+  "content": "./content.md",
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Una balanza pesa varios cuencos rotos frente a uno terminado, junto a monedas y un cuaderno.",
+    "credit": "Ilustración editorial original"
+  },
+  "type": "guide",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-12-26T02:00:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {"title":"AI Agents That Matter (Kapoor y colaboradores, 2024)","url":"https://arxiv.org/abs/2407.01502"},
+    {"title":"Holistic Agent Leaderboard (Kapoor y colaboradores, 2025)","url":"https://arxiv.org/abs/2510.11977"},
+    {"title":"SWE-bench: guía de evaluación","url":"https://www.swebench.com/SWE-bench/guides/evaluation/"},
+    {"title":"OpenTelemetry: convenciones GenAI y agregación de telemetría","url":"https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/README.md"},
+    {"title":"Python 3.12: fractions","url":"https://docs.python.org/3.12/library/fractions.html"}
+  ]
+}
