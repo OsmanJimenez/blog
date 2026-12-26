@@ -1,0 +1,42 @@
+{
+  "id": "html-requestsubmit-submit-formdata-boton",
+  "slug": "html-requestsubmit-submit-formdata-boton",
+  "title": "HTML: requestSubmit vs submit y cómo conservar el botón en FormData",
+  "description": "Comprueba la diferencia entre requestSubmit y submit, conserva el botón elegido en FormData y evita perder campos de formularios dinámicos al enviar.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/frontend.json",
+    "tags/api-design.json",
+    "tags/typescript.json"
+  ],
+  "content": "./content.md",
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Una operaria pulsa el botón verde de un escáner de equipaje, con una maleta abierta en espera y otra en la cinta verde.",
+    "credit": "Ilustración editorial original"
+  },
+  "type": "guide",
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-12-26T05:00:00-05:00",
+  "updatedAt": null,
+  "sources": [
+    {
+      "title": "HTML Standard: formularios y métodos de envío",
+      "url": "https://html.spec.whatwg.org/multipage/forms.html"
+    },
+    {
+      "title": "HTML Standard: asociación, validación y envío",
+      "url": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html"
+    },
+    {
+      "title": "XHR Standard: interfaz FormData",
+      "url": "https://xhr.spec.whatwg.org/#interface-formdata"
+    },
+    {
+      "title": "Fetch Standard: cuerpos HTTP",
+      "url": "https://fetch.spec.whatwg.org/#bodyinit-unions"
+    }
+  ]
+}
