@@ -19,5 +19,5 @@
     {"title": "ToolSandbox: evaluación de llamadas a herramientas con estado", "url": "https://arxiv.org/abs/2408.04682"},
     {"title": "Python 3.12: unittest", "url": "https://docs.python.org/3.12/library/unittest.html"}
   ],
-  "cover": {"src": "./cover.webp", "alt": "Una impresora de recibos color verde petróleo expulsa una tira de papel sobre una mesa; una segunda tira enrollada yace junto a una lupa de latón.", "credit": "Ilustración editorial original"}
+  "cover": {"src": "./cover.webp", "alt": "Una impresora expulsa una lámina turquesa idéntica a otra ya impresa, junto a una tarjeta de pedido en una mano.", "credit": "Ilustración editorial original"}
 }
