@@ -18,5 +18,5 @@
     {"title": "Model Spec de OpenAI, 2025-12-18", "url": "https://model-spec.openai.com/2025-12-18.html"},
     {"title": "Python 3.12: dataclasses", "url": "https://docs.python.org/3.12/library/dataclasses.html"}
   ],
-  "cover": {"src":"./cover.webp","alt":"Una carpeta abierta y un sobre de papel ante una puerta de latón con una llave suspendida, iluminados sobre una mesa azul.","credit":"Ilustración editorial original"}
+  "cover": {"src":"./cover.webp","alt":"Una visitante entrega un documento y un guardia consulta una credencial sellada delante de una vitrina con llaves.","credit":"Ilustración editorial original"}
 }
