@@ -1,0 +1,30 @@
+{
+  "id": "angular-resolver-guard-cancelacion-navegacion",
+  "slug": "angular-resolver-guard-cancelacion-navegacion",
+  "title": "Angular Router: guard vs resolver y qué ocurre al cancelar la navegación",
+  "description": "Comprueba cuándo Angular ejecuta guards y resolvers, qué cancela al abandonar una navegación y cómo distinguir EMPTY, errores y promesas que siguen activas.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": ["tags/frontend.json", "tags/typescript.json", "tags/architecture.json"],
+  "type": "guide",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-26T02:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Un empleado controla el acceso a una sala del museo y otro retira un carro cargado de obras de otra entrada.",
+    "credit": "Ilustración editorial original"
+  },
+  "sources": [
+    {"title": "Angular: datos de ruta con resolvers", "url": "https://angular.dev/guide/routing/data-resolvers"},
+    {"title": "Angular: protección de rutas con guards", "url": "https://angular.dev/guide/routing/route-guards"},
+    {"title": "Angular: ciclo de vida y eventos de navegación", "url": "https://angular.dev/guide/routing/lifecycle-and-events"},
+    {"title": "Angular: NavigationCancellationCode", "url": "https://angular.dev/api/router/NavigationCancellationCode"},
+    {"title": "Angular: configuración de reevaluación de guards y resolvers", "url": "https://angular.dev/api/router/RunGuardsAndResolvers"},
+    {"title": "Angular: solicitudes HTTP", "url": "https://angular.dev/guide/http/making-requests"},
+    {"title": "Angular: withNavigationErrorHandler", "url": "https://angular.dev/api/router/withNavigationErrorHandler"},
+    {"title": "Angular Router 22.3.4: distribución JavaScript del paquete", "url": "https://unpkg.com/@angular/router@22.3.4/fesm2022/_router-chunk.mjs"}
+  ]
+}

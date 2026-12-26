@@ -1,0 +1,30 @@
+{
+  "id": "tanstack-query-5-108-10-combine-resultados",
+  "slug": "tanstack-query-5-108-10-combine-resultados",
+  "title": "TanStack Query 5.108.10 corrige resultados obsoletos con combine",
+  "description": "Comprueba por qué useQueries puede mostrar una carga infinita, cómo cambia QueriesObserver en TanStack Query Core 5.108.10 y qué validar al actualizar.",
+  "type": "news",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": ["tags/frontend.json", "tags/typescript.json", "tags/developer-tools.json"],
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-26T02:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Dos depósitos de líquidos turquesa y naranja alimentan una cámara transparente con un flotador rojo.",
+    "credit": "Ilustración editorial original"
+  },
+  "sources": [
+    {"title": "TanStack Query Core 5.108.10: notas de lanzamiento", "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/query-core%405.108.10"},
+    {"title": "TanStack Query Core 5.108.9: versión anterior", "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/query-core%405.108.9"},
+    {"title": "TanStack Query: cambios de combine en el constructor y adaptador Vue", "url": "https://github.com/TanStack/query/pull/12894"},
+    {"title": "TanStack Query: actualización de resultados antes de ejecutar combine", "url": "https://github.com/TanStack/query/pull/12896"},
+    {"title": "TanStack Query: referencia de useQueries", "url": "https://tanstack.com/query/latest/docs/framework/react/reference/functions/useQueries"},
+    {"title": "TanStack Query: referencia de QueriesObserver", "url": "https://tanstack.com/query/latest/docs/framework/react/reference/classes/QueriesObserver"},
+    {"title": "TanStack Query: claves de consulta", "url": "https://tanstack.com/query/latest/docs/framework/react/guides/query-keys"},
+    {"title": "TanStack Query: optimizaciones de renderizado", "url": "https://tanstack.com/query/latest/docs/framework/react/guides/render-optimizations"}
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "postgresql-serializable-reintentar-40001",
+  "slug": "postgresql-serializable-reintentar-40001",
+  "title": "PostgreSQL SERIALIZABLE: cómo reintentar el error 40001 sin romper una regla",
+  "description": "Reproduce el write skew en PostgreSQL, interpreta SQLSTATE 40001 y aprende a reintentar la transacción completa, incluida la lectura que decide qué escribir.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": ["tags/architecture.json", "tags/api-design.json", "tags/developer-tools.json"],
+  "type": "guide",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-26T02:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Dos manos manipulan las piezas de un panel de guardia mientras el faro permanece encendido.",
+    "credit": "Ilustración editorial original"
+  },
+  "sources": [
+    {"title": "PostgreSQL 18: aislamiento de transacciones", "url": "https://www.postgresql.org/docs/18/transaction-iso.html"},
+    {"title": "PostgreSQL 18: manejo de fallos de serialización", "url": "https://www.postgresql.org/docs/18/mvcc-serialization-failure-handling.html"},
+    {"title": "PostgreSQL 18: códigos SQLSTATE", "url": "https://www.postgresql.org/docs/18/errcodes-appendix.html"},
+    {"title": "PostgreSQL 18: consistencia a nivel de aplicación", "url": "https://www.postgresql.org/docs/18/applevel-consistency.html"},
+    {"title": "PostgreSQL 18: bloqueos explícitos", "url": "https://www.postgresql.org/docs/18/explicit-locking.html"},
+    {"title": "node-postgres: transacciones", "url": "https://node-postgres.com/features/transactions"}
+  ]
+}
