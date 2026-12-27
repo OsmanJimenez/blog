@@ -1,0 +1,71 @@
+{
+  "id": "fusatour-visor-360-angular-ssr-destruir",
+  "slug": "fusatour-visor-360-angular-ssr-destruir",
+  "title": "FusaTour: cómo cargar un visor panorámico 360° en Angular sin iniciarlo en el servidor",
+  "description": "Consulta cómo FusaTour separa una vista previa del visor 360°, importa sus módulos en Angular y evita crearlo si la página se destruye antes de cargar.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/frontend.json",
+    "tags/multimedia.json",
+    "tags/architecture.json",
+    "tags/web-performance.json"
+  ],
+  "type": "case-study",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-27T02:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Un visor circular de latón muestra un valle montañoso, junto a un viajero en un mirador de madera.",
+    "credit": "Ilustración editorial original"
+  },
+  "sources": [
+    {
+      "title": "FusaTour 2.0: sitio público",
+      "url": "https://fusatour.osmanjimenez.dev/"
+    },
+    {
+      "title": "FusaTour: componente de visualización 360°",
+      "url": "https://github.com/OsmanJimenez/FusaTour_2.0/blob/d37cbfa4f730ceec0bc288bfa3a427787eaba86a/src/app/shared/panorama-viewer/panorama-viewer.component.ts"
+    },
+    {
+      "title": "FusaTour: plantilla de la página de inicio",
+      "url": "https://github.com/OsmanJimenez/FusaTour_2.0/blob/d37cbfa4f730ceec0bc288bfa3a427787eaba86a/src/app/home/home.page.html"
+    },
+    {
+      "title": "FusaTour: configuración compartida de Angular",
+      "url": "https://github.com/OsmanJimenez/FusaTour_2.0/blob/d37cbfa4f730ceec0bc288bfa3a427787eaba86a/src/app/app.config.ts"
+    },
+    {
+      "title": "Angular: renderizado híbrido y SSR",
+      "url": "https://angular.dev/guide/ssr"
+    },
+    {
+      "title": "Angular: ciclo de vida de un componente",
+      "url": "https://angular.dev/guide/components/lifecycle"
+    },
+    {
+      "title": "Angular: consultas de vista",
+      "url": "https://angular.dev/guide/components/queries"
+    },
+    {
+      "title": "Photo Sphere Viewer: métodos y destrucción",
+      "url": "https://photo-sphere-viewer.js.org/guide/methods.html"
+    },
+    {
+      "title": "Photo Sphere Viewer: API Viewer",
+      "url": "https://photo-sphere-viewer.js.org/api/classes/Core.Viewer.html"
+    },
+    {
+      "title": "Photo Sphere Viewer: configuración",
+      "url": "https://photo-sphere-viewer.js.org/guide/config.html"
+    },
+    {
+      "title": "Photo Sphere Viewer: complemento de giroscopio",
+      "url": "https://photo-sphere-viewer.js.org/plugins/gyroscope.html"
+    }
+  ]
+}

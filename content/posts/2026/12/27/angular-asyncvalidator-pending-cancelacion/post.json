@@ -1,0 +1,58 @@
+{
+  "id": "angular-asyncvalidator-pending-cancelacion",
+  "slug": "angular-asyncvalidator-pending-cancelacion",
+  "title": "Angular AsyncValidator: por qué queda en PENDING y cómo cancela validaciones anteriores",
+  "description": "Comprueba cómo Angular cancela validaciones asíncronas, evita respuestas obsoletas y resuelve el estado PENDING con observables finitos, espera y timeout.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/frontend.json",
+    "tags/typescript.json",
+    "tags/api-design.json"
+  ],
+  "type": "guide",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-27T02:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Una lectora entrega una tarjeta turquesa a un bibliotecario mientras una tarjeta naranja queda en una bandeja bajo un clip de latón.",
+    "credit": "Ilustración editorial original"
+  },
+  "sources": [
+    {
+      "title": "Angular: validación de entradas de formulario",
+      "url": "https://angular.dev/guide/forms/form-validation"
+    },
+    {
+      "title": "Angular: contrato de AsyncValidatorFn",
+      "url": "https://angular.dev/api/forms/AsyncValidatorFn"
+    },
+    {
+      "title": "Angular: estados de FormControlStatus",
+      "url": "https://angular.dev/api/forms/FormControlStatus"
+    },
+    {
+      "title": "Angular: AbstractControl, actualización y eventos",
+      "url": "https://angular.dev/api/forms/AbstractControl"
+    },
+    {
+      "title": "Angular: solicitudes HTTP y cancelación",
+      "url": "https://angular.dev/guide/http/making-requests"
+    },
+    {
+      "title": "Angular: composición de validadores",
+      "url": "https://angular.dev/api/forms/Validators"
+    },
+    {
+      "title": "RxJS 7.8.2: código y contrato de timeout",
+      "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/timeout.ts"
+    },
+    {
+      "title": "RxJS 7.8.2: código y contrato de first",
+      "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/first.ts"
+    }
+  ]
+}

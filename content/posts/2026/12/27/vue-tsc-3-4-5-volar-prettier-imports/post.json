@@ -1,0 +1,66 @@
+{
+  "id": "vue-tsc-3-4-5-volar-prettier-imports",
+  "slug": "vue-tsc-3-4-5-volar-prettier-imports",
+  "title": "Vue-tsc 3.4.5 y Volar 2.5: por qué Prettier deja de ordenar importaciones en Vue",
+  "description": "Vue-tsc 3.4.5 cambia Volar y puede dejar de ordenar los imports en Vue. Reproduce el fallo silencioso de Prettier y comprueba qué versión conservar.",
+  "type": "news",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/frontend.json",
+    "tags/typescript.json",
+    "tags/developer-tools.json"
+  ],
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-27T02:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Una mano enfrenta una pieza circular de latón a un hueco cuadrado de una máquina, entre bandejas de piezas metálicas ordenadas y dispersas.",
+    "credit": "Ilustración editorial original"
+  },
+  "sources": [
+    {
+      "title": "Vue Language Tools 3.4.5: publicación del 26 de diciembre",
+      "url": "https://github.com/vuejs/language-tools/releases/tag/v3.4.5"
+    },
+    {
+      "title": "Vue Language Tools 3.4.4: versión anterior",
+      "url": "https://github.com/vuejs/language-tools/releases/tag/v3.4.4"
+    },
+    {
+      "title": "Vue Language Tools: migración a Volar 2.5",
+      "url": "https://github.com/vuejs/language-tools/pull/6537"
+    },
+    {
+      "title": "Plugin de imports: propuesta de compatibilidad con Volar 2.5",
+      "url": "https://github.com/simonhaenisch/prettier-plugin-organize-imports/pull/165"
+    },
+    {
+      "title": "prettier-plugin-organize-imports: documentación y funcionamiento",
+      "url": "https://github.com/simonhaenisch/prettier-plugin-organize-imports"
+    },
+    {
+      "title": "Vue: uso de TypeScript",
+      "url": "https://vuejs.org/guide/typescript/overview.html"
+    },
+    {
+      "title": "Registro npm: manifiesto de vue-tsc 3.4.4",
+      "url": "https://registry.npmjs.org/vue-tsc/3.4.4"
+    },
+    {
+      "title": "Registro npm: manifiesto de vue-tsc 3.4.5",
+      "url": "https://registry.npmjs.org/vue-tsc/3.4.5"
+    },
+    {
+      "title": "Prettier: carga y uso de plugins",
+      "url": "https://prettier.io/docs/plugins"
+    },
+    {
+      "title": "npm: instalación reproducible con npm ci",
+      "url": "https://docs.npmjs.com/cli/v11/commands/npm-ci/"
+    }
+  ]
+}
