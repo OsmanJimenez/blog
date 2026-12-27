@@ -1,0 +1,79 @@
+{
+  "id": "markora-imagenes-locales-markdown-base64",
+  "slug": "markora-imagenes-locales-markdown-base64",
+  "title": "Markora: cómo guardar imágenes locales en Markdown sin enlaces remotos",
+  "description": "Comprueba cómo Markora conserva imágenes PNG, JPEG y WebP dentro del Markdown, cuándo usa base64 y cómo limita bytes, dimensiones y referencias externas.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/frontend.json",
+    "tags/offline-first.json",
+    "tags/security.json",
+    "tags/privacy.json"
+  ],
+  "type": "case-study",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-27T05:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Un cuaderno abierto con acuarelas y una fotografía de una flor sujeta a la página, junto a fotografías sueltas y libros.",
+    "credit": "Ilustración editorial original"
+  },
+  "sources": [
+    {
+      "title": "Markora: demo pública",
+      "url": "https://osmanjimenez.github.io/Markora/"
+    },
+    {
+      "title": "Markora: validación y codificación de raster local",
+      "url": "https://github.com/OsmanJimenez/Markora/blob/7284f80be1a9c87d17882b550a8719398ac0bf16/src/app/core/io/local-raster-image.ts"
+    },
+    {
+      "title": "Markora: renderer Markdown",
+      "url": "https://github.com/OsmanJimenez/Markora/blob/7284f80be1a9c87d17882b550a8719398ac0bf16/src/app/core/markdown/markdown-render.service.ts"
+    },
+    {
+      "title": "Markora: sanitización HTML",
+      "url": "https://github.com/OsmanJimenez/Markora/blob/7284f80be1a9c87d17882b550a8719398ac0bf16/src/app/core/markdown/html-sanitizer.ts"
+    },
+    {
+      "title": "Markora: componente de editor y pegado asíncrono",
+      "url": "https://github.com/OsmanJimenez/Markora/blob/7284f80be1a9c87d17882b550a8719398ac0bf16/src/app/features/workspace/components/markdown-editor.component.ts"
+    },
+    {
+      "title": "Markora: límites de documento e importación",
+      "url": "https://github.com/OsmanJimenez/Markora/blob/7284f80be1a9c87d17882b550a8719398ac0bf16/src/app/core/io/file-import.service.ts"
+    },
+    {
+      "title": "Markora: exportación del documento",
+      "url": "https://github.com/OsmanJimenez/Markora/blob/7284f80be1a9c87d17882b550a8719398ac0bf16/src/app/core/io/file-export.service.ts"
+    },
+    {
+      "title": "Markora: versiones reproducibles en package-lock.json",
+      "url": "https://github.com/OsmanJimenez/Markora/blob/7284f80be1a9c87d17882b550a8719398ac0bf16/package-lock.json"
+    },
+    {
+      "title": "RFC 2397: The data URL scheme",
+      "url": "https://www.rfc-editor.org/rfc/rfc2397.html"
+    },
+    {
+      "title": "RFC 4648: Base-N Encodings",
+      "url": "https://www.rfc-editor.org/rfc/rfc4648.html"
+    },
+    {
+      "title": "WHATWG HTML: ImageBitmap",
+      "url": "https://html.spec.whatwg.org/multipage/imagebitmap-and-animations.html"
+    },
+    {
+      "title": "DOMPurify: código y documentación oficial",
+      "url": "https://github.com/cure53/DOMPurify"
+    },
+    {
+      "title": "W3C File API",
+      "url": "https://www.w3.org/TR/FileAPI/"
+    }
+  ]
+}

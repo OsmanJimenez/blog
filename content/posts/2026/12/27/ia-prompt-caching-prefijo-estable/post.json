@@ -1,0 +1,63 @@
+{
+  "id": "ia-prompt-caching-prefijo-estable",
+  "slug": "ia-prompt-caching-prefijo-estable",
+  "title": "Prompt caching en agentes de IA: conserva el prefijo y cambia solo el final",
+  "description": "Diseña prompts estables y distingue la caché de entrada de la caché de respuestas. Prueba qué cambios rompen el prefijo y cómo medir el reuso de tokens.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/artificial-intelligence.json",
+  "tags": [
+    "tags/ai-workflows.json",
+    "tags/llm.json",
+    "tags/developer-tools.json",
+    "tags/architecture.json"
+  ],
+  "content": "./content.md",
+  "type": "guide",
+  "status": "published",
+  "publishedAt": "2026-12-27T05:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Un artesano coloca una pieza azul en un mosaico de patrones repetidos, con otras piezas cerámicas sueltas sobre el banco.",
+    "credit": "Ilustración editorial original"
+  },
+  "sources": [
+    {
+      "title": "OpenAI API: prompt caching",
+      "url": "https://developers.openai.com/api/docs/guides/prompt-caching"
+    },
+    {
+      "title": "OpenAI API: diagnósticos de prompt caching",
+      "url": "https://developers.openai.com/api/docs/guides/prompt-caching/diagnostics"
+    },
+    {
+      "title": "Claude API: prompt caching",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+      "title": "Claude API: diagnósticos de caché",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics"
+    },
+    {
+      "title": "Gemini API: context caching",
+      "url": "https://aistudio.google.com/docs/caching"
+    },
+    {
+      "title": "Python 3.12: módulo json",
+      "url": "https://docs.python.org/3.12/library/json.html"
+    },
+    {
+      "title": "Python 3.12: hashlib",
+      "url": "https://docs.python.org/3.12/library/hashlib.html"
+    },
+    {
+      "title": "OpenAI API: controles de datos",
+      "url": "https://developers.openai.com/api/docs/guides/your-data"
+    },
+    {
+      "title": "OpenAI Engineering: el bucle del agente Codex (23 de enero de 2026)",
+      "url": "https://openai.com/es-419/index/unrolling-the-codex-agent-loop/"
+    }
+  ]
+}

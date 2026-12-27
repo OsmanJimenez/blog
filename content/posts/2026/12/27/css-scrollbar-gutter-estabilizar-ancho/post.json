@@ -1,0 +1,50 @@
+{
+  "id": "css-scrollbar-gutter-estabilizar-ancho",
+  "slug": "css-scrollbar-gutter-estabilizar-ancho",
+  "title": "CSS scrollbar-gutter: evita el salto lateral cuando aparece la barra de desplazamiento",
+  "description": "Evita cambios de ancho al aparecer el scroll vertical: compara scrollbar-gutter, both-edges, overflow-y y el comportamiento de las barras superpuestas.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/frontend.json",
+    "tags/web-performance.json",
+    "tags/design-systems.json"
+  ],
+  "type": "guide",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-27T05:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Dos cuadros alineados en una sala de estilo japonés junto a una puerta corrediza, con un detalle ampliado de su canal de madera.",
+    "credit": "Ilustración editorial original"
+  },
+  "sources": [
+    {
+      "title": "W3C: CSS Overflow Module Level 3, scrollbar gutters",
+      "url": "https://www.w3.org/TR/css-overflow-3/#scrollbar-gutter-property"
+    },
+    {
+      "title": "W3C: CSS Values and Units Module Level 4",
+      "url": "https://www.w3.org/TR/css-values-4/#viewport-relative-lengths"
+    },
+    {
+      "title": "CSSWG: CSSOM View Module, clientWidth",
+      "url": "https://drafts.csswg.org/cssom-view/#dom-element-clientwidth"
+    },
+    {
+      "title": "W3C: CSS Scrollbars Styling Module Level 1",
+      "url": "https://www.w3.org/TR/css-scrollbars-1/#scrollbar-width"
+    },
+    {
+      "title": "Google web.dev: Cumulative Layout Shift",
+      "url": "https://web.dev/articles/cls"
+    },
+    {
+      "title": "Playwright: BrowserType.launch",
+      "url": "https://playwright.dev/docs/api/class-browsertype#browser-type-launch"
+    }
+  ]
+}

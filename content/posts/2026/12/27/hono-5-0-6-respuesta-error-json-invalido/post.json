@@ -1,0 +1,66 @@
+{
+  "id": "hono-5-0-6-respuesta-error-json-invalido",
+  "slug": "hono-5-0-6-respuesta-error-json-invalido",
+  "title": "Hono 5.0.6 conserva el estado HTTP cuando el JSON de error es inválido",
+  "description": "Compara parseResponse en Hono 5.0.5 y 5.0.6: el nuevo parche conserva los estados HTTP 502, 429 y 401 aunque el cuerpo declarado JSON sea inválido.",
+  "type": "news",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/api-design.json",
+    "tags/typescript.json",
+    "tags/developer-tools.json"
+  ],
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-27T05:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Dos manos abren un sobre rasgado con papeles arrugados, mientras su sello rojo y estampilla permanecen visibles.",
+    "credit": "Ilustración editorial original"
+  },
+  "sources": [
+    {
+      "title": "Hono v5.0.6: notas del lanzamiento del 26 de diciembre",
+      "url": "https://github.com/honojs/hono/releases/tag/v5.0.6"
+    },
+    {
+      "title": "Hono v5.0.5: versión de comparación",
+      "url": "https://github.com/honojs/hono/releases/tag/v5.0.5"
+    },
+    {
+      "title": "Hono PR 5809: conservar el estado HTTP frente a JSON inválido",
+      "url": "https://github.com/honojs/hono/pull/5809"
+    },
+    {
+      "title": "Hono Issue 5808: pérdida del estado tras SyntaxError",
+      "url": "https://github.com/honojs/hono/issues/5808"
+    },
+    {
+      "title": "Hono: guía de RPC y parseResponse",
+      "url": "https://hono.dev/docs/guides/rpc#parsing-a-response-with-type-safety-helper"
+    },
+    {
+      "title": "Hono: pruebas de respuestas y solicitudes",
+      "url": "https://hono.dev/docs/guides/testing"
+    },
+    {
+      "title": "WHATWG Fetch: interpretación JSON del cuerpo",
+      "url": "https://fetch.spec.whatwg.org/#dom-body-json"
+    },
+    {
+      "title": "RFC 9110: semántica HTTP y códigos de estado",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html#name-status-codes"
+    },
+    {
+      "title": "RFC 9457: detalles de problemas para las API HTTP",
+      "url": "https://www.rfc-editor.org/rfc/rfc9457.html"
+    },
+    {
+      "title": "RFC 6585, sección 4: HTTP 429",
+      "url": "https://www.rfc-editor.org/rfc/rfc6585.html#section-4"
+    }
+  ]
+}
