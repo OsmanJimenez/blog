@@ -1,0 +1,54 @@
+{
+  "id": "postgresql-bloqueo-optimista-version-update",
+  "slug": "postgresql-bloqueo-optimista-version-update",
+  "title": "PostgreSQL: evita actualizaciones perdidas con bloqueo optimista por versión",
+  "description": "Reproduce una actualización perdida en PostgreSQL, comprueba el bloqueo optimista con un campo de versión y decide cuándo conviene SELECT FOR UPDATE.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/architecture.json",
+    "tags/api-design.json",
+    "tags/developer-tools.json"
+  ],
+  "type": "guide",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-27T02:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Un cartógrafo compara dos mapas del mismo río mientras otra mano sostiene un sello de latón sobre la ruta dibujada con un puente.",
+    "credit": "Ilustración editorial original"
+  },
+  "sources": [
+    {
+      "title": "PostgreSQL 18: aislamiento de transacciones",
+      "url": "https://www.postgresql.org/docs/18/transaction-iso.html"
+    },
+    {
+      "title": "PostgreSQL 18: UPDATE",
+      "url": "https://www.postgresql.org/docs/18/sql-update.html"
+    },
+    {
+      "title": "PostgreSQL 18: bloqueos explícitos",
+      "url": "https://www.postgresql.org/docs/18/explicit-locking.html"
+    },
+    {
+      "title": "PostgreSQL 18: funciones de información del sistema",
+      "url": "https://www.postgresql.org/docs/18/functions-info.html"
+    },
+    {
+      "title": "node-postgres: Result",
+      "url": "https://node-postgres.com/apis/result"
+    },
+    {
+      "title": "node-postgres: transacciones",
+      "url": "https://node-postgres.com/features/transactions"
+    },
+    {
+      "title": "RFC 9110: If-Match",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.1"
+    }
+  ]
+}
