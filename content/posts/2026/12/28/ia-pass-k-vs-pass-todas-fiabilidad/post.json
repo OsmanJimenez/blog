@@ -1,0 +1,50 @@
+{
+  "id": "ia-pass-k-vs-pass-todas-fiabilidad",
+  "slug": "ia-pass-k-vs-pass-todas-fiabilidad",
+  "title": "IA: pass@k y pass^k, dos métricas para medir la fiabilidad de un agente",
+  "description": "Distingue acertar al menos una vez de acertar todas las veces. Calcula pass@k y pass^k con datos sintéticos y elige una métrica según el producto en producción.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/artificial-intelligence.json",
+  "tags": [
+    "tags/ai-workflows.json",
+    "tags/llm.json",
+    "tags/developer-tools.json"
+  ],
+  "type": "guide",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-28T05:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Una artesana inspecciona con lupa una grieta en un cuenco de cerámica, junto a otras tres piezas intactas.",
+    "credit": "Ilustración editorial original"
+  },
+  "sources": [
+    {
+      "title": "Chen et al.: Evaluating Large Language Models Trained on Code",
+      "url": "https://arxiv.org/abs/2107.03374"
+    },
+    {
+      "title": "Yao et al.: τ-bench, A Benchmark for Tool-Agent-User Interaction in Real-World Domains",
+      "url": "https://arxiv.org/abs/2406.12045"
+    },
+    {
+      "title": "Sierra Research: implementación de métricas τ-bench",
+      "url": "https://github.com/sierra-research/tau-bench/blob/main/tau_bench/run.py"
+    },
+    {
+      "title": "Anthropic Research: Demystifying evals for AI agents",
+      "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
+    },
+    {
+      "title": "Python: math.comb",
+      "url": "https://docs.python.org/3/library/math.html#math.comb"
+    },
+    {
+      "title": "Python: itertools.combinations",
+      "url": "https://docs.python.org/3/library/itertools.html#itertools.combinations"
+    }
+  ]
+}

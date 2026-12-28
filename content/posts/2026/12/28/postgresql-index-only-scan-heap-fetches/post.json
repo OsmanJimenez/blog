@@ -1,0 +1,58 @@
+{
+  "id": "postgresql-index-only-scan-heap-fetches",
+  "slug": "postgresql-index-only-scan-heap-fetches",
+  "title": "PostgreSQL Index Only Scan: por qué sigue apareciendo Heap Fetches",
+  "description": "Comprueba cuándo un índice de cobertura evita visitar el heap de PostgreSQL, qué cambia tras VACUUM y cómo interpretar Heap Fetches mediante un laboratorio.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/architecture.json",
+    "tags/developer-tools.json",
+    "tags/web-performance.json"
+  ],
+  "type": "guide",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-28T05:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Una bibliotecaria consulta fichas en un cajón iluminado, con una flecha dorada que señala un libro en los estantes.",
+    "credit": "Ilustración editorial original"
+  },
+  "sources": [
+    {
+      "title": "PostgreSQL 19: Index-Only Scans and Covering Indexes",
+      "url": "https://www.postgresql.org/docs/19/indexes-index-only-scans.html"
+    },
+    {
+      "title": "PostgreSQL 19: Routine Vacuuming",
+      "url": "https://www.postgresql.org/docs/19/routine-vacuuming.html"
+    },
+    {
+      "title": "PostgreSQL 19: Visibility Map",
+      "url": "https://www.postgresql.org/docs/19/storage-vm.html"
+    },
+    {
+      "title": "PostgreSQL 19: EXPLAIN",
+      "url": "https://www.postgresql.org/docs/19/sql-explain.html"
+    },
+    {
+      "title": "PostgreSQL 19: Heap-Only Tuples",
+      "url": "https://www.postgresql.org/docs/19/storage-hot.html"
+    },
+    {
+      "title": "PostgreSQL 19: pg_visibility",
+      "url": "https://www.postgresql.org/docs/19/pgvisibility.html"
+    },
+    {
+      "title": "PostgreSQL 19: pg_class",
+      "url": "https://www.postgresql.org/docs/19/catalog-pg-class.html"
+    },
+    {
+      "title": "PGlite: motor PostgreSQL embebido en WASM",
+      "url": "https://pglite.dev/docs/about"
+    }
+  ]
+}

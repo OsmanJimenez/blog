@@ -1,0 +1,50 @@
+{
+  "id": "typescript-nouncheckedindexedaccess-indices-indefinidos",
+  "slug": "typescript-nouncheckedindexedaccess-indices-indefinidos",
+  "title": "TypeScript: detecta accesos a claves e índices que pueden ser undefined",
+  "description": "Activa noUncheckedIndexedAccess de TypeScript, compara tres compilaciones y aprende a resolver valores ausentes en Record, arreglos y tipos de dominio.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/typescript.json",
+    "tags/frontend.json",
+    "tags/architecture.json"
+  ],
+  "type": "guide",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-28T05:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Una mano enguantada se acerca a un compartimento vacío en una caja turquesa llena de chocolates artesanales.",
+    "credit": "Ilustración editorial original"
+  },
+  "sources": [
+    {
+      "title": "TypeScript: noUncheckedIndexedAccess",
+      "url": "https://www.typescriptlang.org/tsconfig/noUncheckedIndexedAccess.html"
+    },
+    {
+      "title": "TypeScript 4.1: Checked Indexed Accesses",
+      "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-1.html"
+    },
+    {
+      "title": "TypeScript: Narrowing",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+    },
+    {
+      "title": "TypeScript: Utility Types, Record y Partial",
+      "url": "https://www.typescriptlang.org/docs/handbook/utility-types.html"
+    },
+    {
+      "title": "TypeScript: noPropertyAccessFromIndexSignature",
+      "url": "https://www.typescriptlang.org/tsconfig/noPropertyAccessFromIndexSignature.html"
+    },
+    {
+      "title": "TypeScript: exactOptionalPropertyTypes",
+      "url": "https://www.typescriptlang.org/tsconfig/exactOptionalPropertyTypes.html"
+    }
+  ]
+}

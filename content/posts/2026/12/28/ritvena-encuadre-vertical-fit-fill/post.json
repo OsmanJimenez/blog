@@ -1,0 +1,59 @@
+{
+  "id": "ritvena-encuadre-vertical-fit-fill",
+  "slug": "ritvena-encuadre-vertical-fit-fill",
+  "title": "Ritvena: adaptar vídeo a 9:16 sin deformar la imagen, ajustar frente a rellenar",
+  "description": "Explora el encuadre 9:16 de Ritvena: calcula márgenes, recortes y desplazamientos, y distingue una vista previa CSS de los fotogramas exportados en local.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/multimedia.json",
+    "tags/frontend.json",
+    "tags/typescript.json",
+    "tags/architecture.json"
+  ],
+  "type": "case-study",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-28T05:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Un cinematógrafo sostiene un marco vertical sobre una escena panorámica de costa y centra un velero dentro del recorte.",
+    "credit": "Ilustración editorial original"
+  },
+  "sources": [
+    {
+      "title": "Ritvena público: componente de adaptación de formato",
+      "url": "https://github.com/OsmanJimenez/Ritvena/blob/c4ca1efbba1dd5f8d8c6108843205305156b97c5/src/app/features/resize/resize.component.ts"
+    },
+    {
+      "title": "Ritvena público: motor de composición y exportación",
+      "url": "https://github.com/OsmanJimenez/Ritvena/blob/c4ca1efbba1dd5f8d8c6108843205305156b97c5/src/app/engines/video/mediabunny.engine.ts"
+    },
+    {
+      "title": "Ritvena público: reproductor y vista previa",
+      "url": "https://github.com/OsmanJimenez/Ritvena/blob/c4ca1efbba1dd5f8d8c6108843205305156b97c5/src/app/shared/player/media-player.component.ts"
+    },
+    {
+      "title": "Ritvena público: planificador de exportación",
+      "url": "https://github.com/OsmanJimenez/Ritvena/blob/c4ca1efbba1dd5f8d8c6108843205305156b97c5/src/app/domain/export/export-planner.ts"
+    },
+    {
+      "title": "Ritvena público: validador multimedia",
+      "url": "https://github.com/OsmanJimenez/Ritvena/blob/c4ca1efbba1dd5f8d8c6108843205305156b97c5/src/app/engines/validation/media-validator.service.ts"
+    },
+    {
+      "title": "Ritvena: demostración pública",
+      "url": "https://osmanjimenez.github.io/Ritvena/"
+    },
+    {
+      "title": "Mediabunny: converting media files",
+      "url": "https://mediabunny.dev/guide/converting-media-files"
+    },
+    {
+      "title": "Mediabunny: conversion video options",
+      "url": "https://mediabunny.dev/api/ConversionVideoOptions"
+    }
+  ]
+}
