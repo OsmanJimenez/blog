@@ -1,0 +1,49 @@
+{
+  "id": "java-concurrenthashmap-computeifabsent",
+  "slug": "java-concurrenthashmap-computeifabsent",
+  "title": "Java ConcurrentHashMap: evita cálculos duplicados con computeIfAbsent",
+  "description": "Comprueba con ocho hilos cuándo computeIfAbsent evita recargas duplicadas, qué ocurre con null y excepciones y cómo elegir una caché concurrente segura.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/architecture.json",
+    "tags/developer-tools.json"
+  ],
+  "type": "guide",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-28T02:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Varias cintas transportan llaves hacia una prensa iluminada; una llave ornamentada terminada descansa en la mesa del taller.",
+    "credit": "Ilustración editorial original"
+  },
+  "sources": [
+    {
+      "title": "Oracle Java 21: ConcurrentHashMap",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ConcurrentHashMap.html"
+    },
+    {
+      "title": "Oracle Java 21: Map",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Map.html"
+    },
+    {
+      "title": "Oracle Java 21: ConcurrentMap",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ConcurrentMap.html"
+    },
+    {
+      "title": "Oracle Java 21: CountDownLatch",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CountDownLatch.html"
+    },
+    {
+      "title": "Oracle Java 21: CompletableFuture",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html"
+    },
+    {
+      "title": "Caffeine: políticas de expulsión",
+      "url": "https://github.com/ben-manes/caffeine/wiki/Eviction"
+    }
+  ]
+}

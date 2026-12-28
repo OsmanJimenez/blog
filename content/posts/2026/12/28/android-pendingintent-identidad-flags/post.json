@@ -1,0 +1,50 @@
+{
+  "id": "android-pendingintent-identidad-flags",
+  "slug": "android-pendingintent-identidad-flags",
+  "title": "Android PendingIntent: por qué dos notificaciones abren el mismo detalle",
+  "description": "Distingue la identidad de PendingIntent de sus extras, usa requestCode o URI estable y combina las marcas IMMUTABLE y UPDATE_CURRENT sin colisiones.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/android.json",
+    "tags/security.json",
+    "tags/architecture.json"
+  ],
+  "type": "troubleshooting",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-28T02:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Un mostrador de correos con dos sobres sellados, ranuras de latón y un candado sobre la madera.",
+    "credit": "Ilustración editorial original"
+  },
+  "sources": [
+    {
+      "title": "Android Developers: PendingIntent",
+      "url": "https://developer.android.com/reference/android/app/PendingIntent"
+    },
+    {
+      "title": "Android Developers: Intent.filterEquals",
+      "url": "https://developer.android.com/reference/android/content/Intent#filterEquals(android.content.Intent)"
+    },
+    {
+      "title": "Android Developers: Intents y filtros",
+      "url": "https://developer.android.com/guide/components/intents-filters?hl=es-419"
+    },
+    {
+      "title": "Android Developers: cambios para aplicaciones orientadas a Android 12",
+      "url": "https://developer.android.com/about/versions/12/behavior-changes-12"
+    },
+    {
+      "title": "Android Developers: cambios para aplicaciones orientadas a Android 14",
+      "url": "https://developer.android.com/about/versions/14/behavior-changes-14"
+    },
+    {
+      "title": "Android Developers: crear notificaciones",
+      "url": "https://developer.android.com/develop/ui/compose/notifications/create-notification"
+    }
+  ]
+}
