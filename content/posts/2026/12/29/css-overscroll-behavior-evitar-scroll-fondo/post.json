@@ -1,0 +1,46 @@
+{
+  "id": "css-overscroll-behavior-evitar-scroll-fondo",
+  "slug": "css-overscroll-behavior-evitar-scroll-fondo",
+  "title": "CSS overscroll-behavior: evita que un panel desplace la página al llegar al borde",
+  "description": "Controla la cadena de scroll en paneles, diálogos y listas con overscroll-behavior. Distingue contain, none, bloqueo de fondo y pruebas con rueda real.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/frontend.json",
+    "tags/design-systems.json",
+    "tags/web-performance.json"
+  ],
+  "type": "guide",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-29T05:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "En un jardín japonés, las ondas turquesa de una pequeña piscina quedan contenidas por su borde de piedra, mientras el estanque exterior permanece tranquilo.",
+    "credit": "Ilustración editorial original generada con IA"
+  },
+  "sources": [
+    {
+      "title": "W3C: CSS Overscroll Behavior Module Level 1 (Working Draft)",
+      "url": "https://www.w3.org/TR/css-overscroll-1/"
+    },
+    {
+      "title": "W3C: CSS Overflow Module Level 3 (Working Draft)",
+      "url": "https://www.w3.org/TR/css-overflow-3/"
+    },
+    {
+      "title": "WHATWG HTML: dialog element",
+      "url": "https://html.spec.whatwg.org/multipage/interactive-elements.html#the-dialog-element"
+    },
+    {
+      "title": "W3C: UI Events",
+      "url": "https://www.w3.org/TR/uievents/"
+    },
+    {
+      "title": "Playwright: Mouse API",
+      "url": "https://playwright.dev/docs/api/class-mouse#mouse-wheel"
+    }
+  ]
+}

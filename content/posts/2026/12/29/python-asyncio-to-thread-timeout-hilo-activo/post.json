@@ -1,0 +1,42 @@
+{
+  "id": "python-asyncio-to-thread-timeout-hilo-activo",
+  "slug": "python-asyncio-to-thread-timeout-hilo-activo",
+  "title": "Python asyncio.to_thread: por qué el hilo sigue activo después del timeout",
+  "description": "Distingue cancelar la espera de detener una operación bloqueante: reproduce el problema con asyncio.to_thread y usa cancelación cooperativa con threading.Event.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/architecture.json",
+    "tags/developer-tools.json",
+    "tags/api-design.json"
+  ],
+  "type": "guide",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-29T05:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Un cronómetro con bandera roja está delante de un cristal, mientras al fondo una máquina transporta hojas por una cinta.",
+    "credit": "Ilustración editorial original generada con IA"
+  },
+  "sources": [
+    {
+      "title": "Python 3.12: coroutines and tasks",
+      "url": "https://docs.python.org/3.12/library/asyncio-task.html"
+    },
+    {
+      "title": "Python 3.12: concurrent.futures",
+      "url": "https://docs.python.org/3.12/library/concurrent.futures.html"
+    },
+    {
+      "title": "Python 3.12: threading",
+      "url": "https://docs.python.org/3.12/library/threading.html"
+    },
+    {
+      "title": "Python 3.12: asyncio runners",
+      "url": "https://docs.python.org/3.12/library/asyncio-runner.html"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "id": "angular-tosignal-requiresync-initialvalue-suscripcion",
+  "slug": "angular-tosignal-requiresync-initialvalue-suscripcion",
+  "title": "Angular toSignal: cuándo usar requireSync, initialValue y una sola suscripción",
+  "description": "Aprende a convertir Observables en señales sin ocultar la carga, duplicar peticiones ni perder la limpieza: requireSync, initialValue, errores y contexto de DI.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/frontend.json",
+    "tags/typescript.json",
+    "tags/architecture.json"
+  ],
+  "type": "guide",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-29T05:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "En un invernadero, un chorro de agua llena un recipiente de vidrio con un flotador naranja que indica su nivel; otro recipiente está vacío.",
+    "credit": "Ilustración editorial original generada con IA"
+  },
+  "sources": [
+    {
+      "title": "Angular: RxJS interop with Angular signals",
+      "url": "https://angular.dev/ecosystem/rxjs-interop"
+    },
+    {
+      "title": "Angular: API toSignal",
+      "url": "https://angular.dev/api/core/rxjs-interop/toSignal"
+    },
+    {
+      "title": "Angular: API ToSignalOptions",
+      "url": "https://angular.dev/api/core/rxjs-interop/ToSignalOptions"
+    },
+    {
+      "title": "Angular: Injection context",
+      "url": "https://angular.dev/guide/di/dependency-injection-context"
+    },
+    {
+      "title": "Angular: AsyncPipe",
+      "url": "https://angular.dev/api/common/AsyncPipe"
+    }
+  ]
+}

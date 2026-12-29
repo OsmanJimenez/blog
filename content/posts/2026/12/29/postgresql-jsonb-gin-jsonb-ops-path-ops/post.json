@@ -1,0 +1,50 @@
+{
+  "id": "postgresql-jsonb-gin-jsonb-ops-path-ops",
+  "slug": "postgresql-jsonb-gin-jsonb-ops-path-ops",
+  "title": "PostgreSQL JSONB: elegir el índice GIN jsonb_ops o jsonb_path_ops según tus consultas",
+  "description": "Compara jsonb_ops y jsonb_path_ops con consultas de existencia, contención y rutas JSON. Aprende a detectar cuándo conviene un índice GIN sobre una expresión.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/infrastructure.json",
+  "tags": [
+    "tags/architecture.json",
+    "tags/api-design.json",
+    "tags/developer-tools.json"
+  ],
+  "type": "guide",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-29T05:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "En un archivo de madera, una serie de cajones abiertos conduce hasta una caracola de vidrio turquesa iluminada en el último compartimento.",
+    "credit": "Ilustración editorial original generada con IA"
+  },
+  "sources": [
+    {
+      "title": "PostgreSQL 19: JSON Types",
+      "url": "https://www.postgresql.org/docs/19/datatype-json.html"
+    },
+    {
+      "title": "PostgreSQL 19: GIN Indexes",
+      "url": "https://www.postgresql.org/docs/19/gin.html"
+    },
+    {
+      "title": "PostgreSQL 19: Indexes on Expressions",
+      "url": "https://www.postgresql.org/docs/19/indexes-expressional.html"
+    },
+    {
+      "title": "PostgreSQL 19: Using EXPLAIN",
+      "url": "https://www.postgresql.org/docs/19/using-explain.html"
+    },
+    {
+      "title": "PostgreSQL 19: JSON Functions and Operators",
+      "url": "https://www.postgresql.org/docs/19/functions-json.html"
+    },
+    {
+      "title": "PGlite: PostgreSQL compilado para WASM",
+      "url": "https://pglite.dev/docs/about"
+    }
+  ]
+}
