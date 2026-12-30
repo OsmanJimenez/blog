@@ -1,0 +1,58 @@
+{
+  "id": "angular-form-control-updateon-blur-submit",
+  "slug": "angular-form-control-updateon-blur-submit",
+  "title": "Angular Forms: updateOn change, blur y submit sin perder valores al enviar",
+  "description": "Descubre cómo updateOn aplaza los valores y la validación de Reactive Forms, por qué Enter puede enviar datos anteriores y cómo comprobar el flujo real de envío.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/frontend.json",
+    "tags/typescript.json",
+    "tags/architecture.json"
+  ],
+  "type": "guide",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-30T02:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Una artesana escribe en una tarjeta bajo un pisapapeles y sostiene otra frente a un libro cerrado.",
+    "credit": "Ilustración editorial original generada con IA"
+  },
+  "sources": [
+    {
+      "title": "Angular: FormControlOptions",
+      "url": "https://angular.dev/api/forms/FormControlOptions"
+    },
+    {
+      "title": "Angular: AbstractControl",
+      "url": "https://angular.dev/api/forms/AbstractControl"
+    },
+    {
+      "title": "Angular: FormGroup",
+      "url": "https://angular.dev/api/forms/FormGroup"
+    },
+    {
+      "title": "Angular: Validate form input",
+      "url": "https://angular.dev/guide/forms/form-validation"
+    },
+    {
+      "title": "Angular: Reactive forms",
+      "url": "https://angular.dev/guide/forms/reactive-forms"
+    },
+    {
+      "title": "Angular: integración de eventos de controles (código fuente)",
+      "url": "https://github.com/angular/angular/blob/main/packages/forms/src/directives/shared.ts"
+    },
+    {
+      "title": "Angular: sincronización de FormControl (código fuente)",
+      "url": "https://github.com/angular/angular/blob/main/packages/forms/src/model/form_control.ts"
+    },
+    {
+      "title": "Angular: ControlValueAccessor",
+      "url": "https://angular.dev/api/forms/ControlValueAccessor"
+    }
+  ]
+}

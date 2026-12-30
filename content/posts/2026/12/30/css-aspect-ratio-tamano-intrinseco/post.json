@@ -1,0 +1,50 @@
+{
+  "id": "css-aspect-ratio-tamano-intrinseco",
+  "slug": "css-aspect-ratio-tamano-intrinseco",
+  "title": "CSS aspect-ratio no mantiene la proporción: cómo influyen la altura mínima y el tamaño intrínseco",
+  "description": "Diagnostica por qué aspect-ratio no mantiene la proporción de una tarjeta o imagen, interpreta min-height y box-sizing y verifica el tamaño real en el navegador.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/frontend.json",
+    "tags/design-systems.json",
+    "tags/web-performance.json"
+  ],
+  "type": "guide",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-30T02:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Un cuadro apaisado enmarcado junto a un lienzo floral alto, con calibre, cinta métrica y caballete.",
+    "credit": "Ilustración editorial original generada con IA"
+  },
+  "sources": [
+    {
+      "title": "W3C: CSS Box Sizing Module Level 4",
+      "url": "https://www.w3.org/TR/css-sizing-4/"
+    },
+    {
+      "title": "W3C: CSS Box Sizing Module Level 3",
+      "url": "https://www.w3.org/TR/css-sizing-3/"
+    },
+    {
+      "title": "MDN: aspect-ratio",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/aspect-ratio"
+    },
+    {
+      "title": "MDN: Understanding and setting aspect ratios",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Box_sizing/Aspect_ratios"
+    },
+    {
+      "title": "WHATWG: HTML rendering",
+      "url": "https://html.spec.whatwg.org/multipage/rendering.html"
+    },
+    {
+      "title": "web.dev: Optimize Cumulative Layout Shift",
+      "url": "https://web.dev/articles/optimize-cls/"
+    }
+  ]
+}
