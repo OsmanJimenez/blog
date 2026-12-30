@@ -1,0 +1,55 @@
+{
+  "id": "git-2-98-preparar-sha256-reftable",
+  "slug": "git-2-98-preparar-sha256-reftable",
+  "title": "Git 2.98: prepara tus scripts para SHA-256 y reftable antes de Git 3.0",
+  "description": "Git 2.98 anticipa Git 3.0. Prueba cuatro formatos de repositorio y detecta scripts que dependen de hashes de 40 caracteres o referencias guardadas en archivos.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/developer-tools.json",
+    "tags/architecture.json",
+    "tags/security.json",
+    "tags/open-source.json"
+  ],
+  "type": "guide",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-30T05:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Un archivero compara dos etiquetas con sellos de distinta longitud entre cajones de fichas y un registro encuadernado.",
+    "credit": "Ilustración editorial original generada con IA"
+  },
+  "sources": [
+    {
+      "title": "Git: notas oficiales de v2.98.0",
+      "url": "https://github.com/git/git/blob/v2.98.0/Documentation/RelNotes/2.98.0.adoc"
+    },
+    {
+      "title": "Git: próximos cambios incompatibles (v2.98.0)",
+      "url": "https://github.com/git/git/blob/v2.98.0/Documentation/BreakingChanges.adoc"
+    },
+    {
+      "title": "GitHub: Highlights from Git 2.98 (21 de diciembre de 2026)",
+      "url": "https://blog.github.com/open-source/git/highlights-from-git-2-98/"
+    },
+    {
+      "title": "Git: git-init en v2.98.0",
+      "url": "https://github.com/git/git/blob/v2.98.0/Documentation/git-init.adoc"
+    },
+    {
+      "title": "Git: git-rev-parse en v2.98.0",
+      "url": "https://github.com/git/git/blob/v2.98.0/Documentation/git-rev-parse.adoc"
+    },
+    {
+      "title": "Git: git-show-ref",
+      "url": "https://git-scm.com/docs/git-show-ref"
+    },
+    {
+      "title": "Git: git-for-each-ref",
+      "url": "https://git-scm.com/docs/git-for-each-ref"
+    }
+  ]
+}

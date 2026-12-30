@@ -1,0 +1,47 @@
+{
+  "id": "svelte-package-4-0-0-migracion-dist-src-types",
+  "slug": "svelte-package-4-0-0-migracion-dist-src-types",
+  "title": "svelte-package 4.0: cómo migrar las exportaciones a dist/src y dist/types",
+  "description": "Migra una biblioteca Svelte a svelte-package 4.0 sin romper sus imports: nuevos requisitos, rutas de exportación y comparación reproducible entre las versiones 3 y 4.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/frontend.json",
+    "tags/typescript.json",
+    "tags/developer-tools.json",
+    "tags/design-systems.json"
+  ],
+  "type": "guide",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-30T05:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Piezas arquitectónicas naranjas en una bandeja, sus planos separados en el estante y una maqueta ensamblada sobre la mesa.",
+    "credit": "Ilustración editorial original generada con IA"
+  },
+  "sources": [
+    {
+      "title": "GitHub: @sveltejs/package 4.0.0",
+      "url": "https://github.com/sveltejs/kit/releases/tag/%40sveltejs%2Fpackage%404.0.0"
+    },
+    {
+      "title": "GitHub: @sveltejs/package 4.0.1",
+      "url": "https://github.com/sveltejs/kit/releases/tag/%40sveltejs%2Fpackage%404.0.1"
+    },
+    {
+      "title": "SvelteKit: Packaging",
+      "url": "https://svelte.dev/docs/kit/packaging"
+    },
+    {
+      "title": "Node.js: Packages and conditional exports",
+      "url": "https://nodejs.org/api/packages.html"
+    },
+    {
+      "title": "TypeScript: Modules reference",
+      "url": "https://www.typescriptlang.org/docs/handbook/modules/reference.html"
+    }
+  ]
+}

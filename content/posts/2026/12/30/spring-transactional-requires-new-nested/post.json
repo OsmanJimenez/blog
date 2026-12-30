@@ -1,0 +1,50 @@
+{
+  "id": "spring-transactional-requires-new-nested",
+  "slug": "spring-transactional-requires-new-nested",
+  "title": "Spring @Transactional: REQUIRED, REQUIRES_NEW y NESTED sin sorpresas",
+  "description": "Compara propagaciones de Spring con nueve pruebas JDBC reales: rollback parcial, commits independientes, UnexpectedRollbackException y pool de conexiones.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/architecture.json",
+    "tags/api-design.json",
+    "tags/developer-tools.json"
+  ],
+  "type": "guide",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-30T05:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Una caja fuerte abierta contiene un cofre pequeño; una mano sostiene la llave de otra caja independiente de color azul.",
+    "credit": "Ilustración editorial original generada con IA"
+  },
+  "sources": [
+    {
+      "title": "Spring Framework: Transaction Propagation",
+      "url": "https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/tx-propagation.html"
+    },
+    {
+      "title": "Spring 6.2.8: DataSourceTransactionManager",
+      "url": "https://docs.spring.io/spring-framework/docs/6.2.8/javadoc-api/org/springframework/jdbc/datasource/DataSourceTransactionManager.html"
+    },
+    {
+      "title": "Spring 6.2.8: JpaTransactionManager",
+      "url": "https://docs.spring.io/spring-framework/docs/6.2.8/javadoc-api/org/springframework/orm/jpa/JpaTransactionManager.html"
+    },
+    {
+      "title": "Spring 6.2.8: Propagation",
+      "url": "https://docs.spring.io/spring-framework/docs/6.2.8/javadoc-api/org/springframework/transaction/annotation/Propagation.html"
+    },
+    {
+      "title": "Spring 6.2.8: AbstractPlatformTransactionManager",
+      "url": "https://docs.spring.io/spring-framework/docs/6.2.8/javadoc-api/org/springframework/transaction/support/AbstractPlatformTransactionManager.html"
+    },
+    {
+      "title": "Spring Framework: Programmatic Transaction Management",
+      "url": "https://docs.spring.io/spring-framework/reference/data-access/transaction/programmatic.html"
+    }
+  ]
+}
