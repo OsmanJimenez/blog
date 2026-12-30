@@ -1,0 +1,43 @@
+{
+  "id": "rag-contexto-largo-lost-in-the-middle",
+  "slug": "rag-contexto-largo-lost-in-the-middle",
+  "title": "RAG y Lost in the Middle: cuándo falla un modelo aunque reciba el documento correcto",
+  "description": "Aísla la posición de la evidencia en contextos largos, diseña pruebas contrabalanceadas en Python y compara estrategias de fragmentación, selección y reranking.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/artificial-intelligence.json",
+  "tags": [
+    "tags/llm.json",
+    "tags/local-ai.json",
+    "tags/ai-workflows.json",
+    "tags/architecture.json"
+  ],
+  "type": "guide",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-30T05:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "sources": [
+    {
+      "title": "Liu et al. (2024), Lost in the Middle: How Language Models Use Long Contexts",
+      "url": "https://aclanthology.org/2024.tacl-1.9/"
+    },
+    {
+      "title": "Long-Context LLMs Meet RAG: Overcoming Challenges for Long Inputs in RAG (ICLR 2025)",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/5df5b1f121c915d8bdd00db6aac20827-Abstract-Conference.html"
+    },
+    {
+      "title": "Do RAG Systems Really Suffer From Positional Bias? (EMNLP 2025)",
+      "url": "https://aclanthology.org/2025.emnlp-main.1422/"
+    },
+    {
+      "title": "More Documents, Same Length: Isolating the Challenge of Multiple Documents in RAG (Findings EMNLP 2025)",
+      "url": "https://aclanthology.org/2025.findings-emnlp.1064/"
+    }
+  ],
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Un lector examina una larga secuencia de pliegos cuyo centro oculta un sobre rojo con una llave dorada.",
+    "credit": "Ilustración editorial original generada con IA"
+  }
+}

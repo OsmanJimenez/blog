@@ -1,0 +1,63 @@
+{
+  "id": "photolayra-exportar-webp-transparencia",
+  "slug": "photolayra-exportar-webp-transparencia",
+  "title": "PhotoLayra: exportar WebP con transparencia y verificar el archivo real",
+  "description": "Comparamos PNG, WebP y JPEG con el motor público de PhotoLayra: comprueba dimensiones, transparencia, bytes, MIME real y qué ocurre si Canvas cambia de formato.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/frontend.json",
+    "tags/multimedia.json",
+    "tags/typescript.json",
+    "tags/web-performance.json"
+  ],
+  "type": "guide",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-30T05:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Una mano sostiene una lámina transparente con una mariposa azul frente a otra imagen enmarcada sobre fondo crema.",
+    "credit": "Ilustración editorial original generada con IA"
+  },
+  "sources": [
+    {
+      "title": "PhotoLayra: aplicación pública",
+      "url": "https://osmanjimenez.github.io/PhotoLayra/"
+    },
+    {
+      "title": "PhotoLayra: contrato de formatos y validación de salida",
+      "url": "https://github.com/OsmanJimenez/PhotoLayra/blob/7b3b8070cab741be66d56e036af2056335f62615/src/app/core/export-format.ts"
+    },
+    {
+      "title": "PhotoLayra: renderizador de composición y exportación",
+      "url": "https://github.com/OsmanJimenez/PhotoLayra/blob/7b3b8070cab741be66d56e036af2056335f62615/src/app/core/render.ts"
+    },
+    {
+      "title": "PhotoLayra: prueba de integración del editor",
+      "url": "https://github.com/OsmanJimenez/PhotoLayra/blob/7b3b8070cab741be66d56e036af2056335f62615/src/app/features/editor/editor-smoke.mjs"
+    },
+    {
+      "title": "WHATWG HTML: serialización de bitmaps",
+      "url": "https://html.spec.whatwg.org/multipage/canvas.html#serializing-bitmaps-to-a-file"
+    },
+    {
+      "title": "MDN: HTMLCanvasElement.toBlob()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob"
+    },
+    {
+      "title": "MDN: leer píxeles con getImageData()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/getImageData"
+    },
+    {
+      "title": "Google Developers: especificación del contenedor WebP",
+      "url": "https://developers.google.com/speed/webp/docs/riff_container"
+    },
+    {
+      "title": "Google Developers: WebP y sus modalidades de compresión",
+      "url": "https://developers.google.com/speed/webp/"
+    }
+  ]
+}
