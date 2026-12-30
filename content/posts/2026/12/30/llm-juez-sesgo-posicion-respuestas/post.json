@@ -1,0 +1,42 @@
+{
+  "id": "llm-juez-sesgo-posicion-respuestas",
+  "slug": "llm-juez-sesgo-posicion-respuestas",
+  "title": "LLM como juez: cómo detectar el sesgo de posición al comparar dos respuestas",
+  "description": "Evalúa respuestas en ambos órdenes, distingue empate de contradicción y calibra el acuerdo del juez LLM con humanos mediante un ejemplo reproducible en Python.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/artificial-intelligence.json",
+  "tags": [
+    "tags/llm.json",
+    "tags/ai-workflows.json",
+    "tags/developer-tools.json"
+  ],
+  "type": "guide",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-30T02:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "sources": [
+    {
+      "title": "Zheng et al. (2023), Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/91f18a1287b398d378ef22505bf41832-Abstract-Datasets_and_Benchmarks.html"
+    },
+    {
+      "title": "Wang et al. (2024), Large Language Models are not Fair Evaluators",
+      "url": "https://aclanthology.org/2024.acl-long.511/"
+    },
+    {
+      "title": "Judging the Judges: A Systematic Study of Position Bias in LLM-as-a-Judge (IJCNLP-AACL 2025)",
+      "url": "https://aclanthology.org/2025.ijcnlp-long.18/"
+    },
+    {
+      "title": "Python 3.12: collections.Counter",
+      "url": "https://docs.python.org/3.12/library/collections.html#collections.Counter"
+    }
+  ],
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Balanza de latón con dos sobres de distinto color, reflejados con sus posiciones intercambiadas en un espejo.",
+    "credit": "Ilustración editorial original generada con IA"
+  }
+}
