@@ -1,0 +1,55 @@
+{
+  "id": "http-if-match-etag-412-edicion-concurrente",
+  "slug": "http-if-match-etag-412-edicion-concurrente",
+  "title": "HTTP If-Match y ETag: evita sobrescribir cambios de otro usuario con 412",
+  "description": "Protege ediciones concurrentes con If-Match y ETag fuerte. Reproduce dos escrituras HTTP, distingue 412, 409 y 428 y diseña la recuperación del borrador.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/infrastructure.json",
+  "tags": [
+    "tags/api-design.json",
+    "tags/architecture.json",
+    "tags/frontend.json",
+    "tags/security.json"
+  ],
+  "type": "guide",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-31T02:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Dos manos alcanzan una página con sello verde junto a un libro abierto; otras páginas con sello rojo esperan en una bandeja.",
+    "credit": "Ilustración editorial original generada con IA"
+  },
+  "sources": [
+    {
+      "title": "RFC 9110: ETag y comparación de validadores",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html#section-8.8.3"
+    },
+    {
+      "title": "RFC 9110: If-Match",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.1"
+    },
+    {
+      "title": "RFC 9110: evaluación y precedencia de precondiciones",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html#section-13.2"
+    },
+    {
+      "title": "RFC 9110: semántica PUT",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html#section-9.3.4"
+    },
+    {
+      "title": "RFC 9110: estados 409 y 412",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5"
+    },
+    {
+      "title": "RFC 6585: 428 Precondition Required",
+      "url": "https://www.rfc-editor.org/rfc/rfc6585.html#section-3"
+    },
+    {
+      "title": "WHATWG: Fetch Standard, protocolo CORS",
+      "url": "https://fetch.spec.whatwg.org/#http-cors-protocol"
+    }
+  ]
+}

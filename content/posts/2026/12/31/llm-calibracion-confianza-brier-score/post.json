@@ -1,0 +1,43 @@
+{
+  "id": "llm-calibracion-confianza-brier-score",
+  "slug": "llm-calibracion-confianza-brier-score",
+  "title": "Calibrar la confianza de un LLM con Brier score y diagramas de fiabilidad",
+  "description": "Comprueba si la confianza de un LLM coincide con su tasa de aciertos: Brier score, ECE, diagramas de fiabilidad y calibración con datos separados en Python.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/artificial-intelligence.json",
+  "tags": [
+    "tags/llm.json",
+    "tags/ai-workflows.json",
+    "tags/local-ai.json",
+    "tags/developer-tools.json"
+  ],
+  "type": "guide",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-31T02:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "sources": [
+    {
+      "title": "Guo et al. (2017), On Calibration of Modern Neural Networks",
+      "url": "https://proceedings.mlr.press/v70/guo17a.html"
+    },
+    {
+      "title": "Kadavath et al. (2022), Language Models (Mostly) Know What They Know",
+      "url": "https://arxiv.org/abs/2207.05221"
+    },
+    {
+      "title": "Tian et al. (2023), Just Ask for Calibration",
+      "url": "https://aclanthology.org/2023.emnlp-main.330/"
+    },
+    {
+      "title": "Calibrating Large Language Models Using Their Generations Only (ACL 2024)",
+      "url": "https://aclanthology.org/2024.acl-long.824/"
+    }
+  ],
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Una investigadora compara cuentas doradas y pesas en una balanza, rodeada de medidores analógicos y fichas de distintos colores.",
+    "credit": "Ilustración editorial original generada con IA"
+  }
+}

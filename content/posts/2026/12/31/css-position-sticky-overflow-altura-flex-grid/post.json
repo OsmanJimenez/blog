@@ -1,0 +1,46 @@
+{
+  "id": "css-position-sticky-overflow-altura-flex-grid",
+  "slug": "css-position-sticky-overflow-altura-flex-grid",
+  "title": "CSS position: sticky no funciona: diagnostica overflow, altura disponible, Flexbox y Grid",
+  "description": "Descubre por qué position: sticky no se fija al desplazarte, detecta el contenedor de scroll y los límites de altura, y reproduce once pruebas geométricas.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/frontend.json",
+    "tags/design-systems.json",
+    "tags/web-performance.json"
+  ],
+  "type": "guide",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-31T02:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Una diseñadora mide dos plataformas naranjas suspendidas en guías de acero: una larga y despejada y otra corta con una barra transversal.",
+    "credit": "Ilustración editorial original generada con IA"
+  },
+  "sources": [
+    {
+      "title": "W3C: CSS Positioned Layout Module Level 3",
+      "url": "https://www.w3.org/TR/css-position-3/"
+    },
+    {
+      "title": "W3C: CSS Overflow Module Level 3",
+      "url": "https://www.w3.org/TR/css-overflow-3/"
+    },
+    {
+      "title": "W3C: CSS Flexible Box Layout Module Level 1",
+      "url": "https://www.w3.org/TR/css-flexbox-1/"
+    },
+    {
+      "title": "W3C: CSS Grid Layout Module Level 2",
+      "url": "https://www.w3.org/TR/css-grid-2/"
+    },
+    {
+      "title": "MDN: position",
+      "url": "https://developer.mozilla.org/es/docs/Web/CSS/Reference/Properties/position"
+    }
+  ]
+}
