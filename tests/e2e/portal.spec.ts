@@ -100,6 +100,8 @@ test.describe("Editorial Portal E2E & Accessibility", () => {
       "/",
       "/categories/",
       "/about/",
+      "/rutas/",
+      "/rutas/angular-reactivo/",
       "/posts/",
       "/posts/arquitectura-hexagonal-sitios-estaticos-astro/",
     ];
@@ -249,7 +251,46 @@ test.describe("Editorial Portal E2E & Accessibility", () => {
     await expect(page.locator("h1")).toContainText("Esta página no existe");
   });
 
+  test("reading paths resolve real ordered articles, canonicals, navigation and sitemap", async ({ page, request }) => {
+    test.setTimeout(120_000);
+    await page.goto("/");
+    const discovery = page.getByRole("region", { name: "Rutas de aprendizaje" });
+    await expect(discovery).toBeVisible();
+    await page.getByRole("link", { name: /Explorar las .* rutas/ }).click();
+    await expect(page.locator("h1")).toHaveText("Rutas de aprendizaje");
+    const pathLinks = await page.locator("main h2 a").evaluateAll((links) => links.map((link) => link.getAttribute("href")!));
+    expect(pathLinks.length).toBeGreaterThanOrEqual(8);
+    expect(new Set(pathLinks).size).toBe(pathLinks.length);
+    const sitemap = await (await request.get("/sitemap-0.xml")).text();
+    const llms = await (await request.get("/llms.txt")).text();
+    expect(sitemap).toContain("https://blog.osmanjimenez.dev/rutas/");
+    expect(llms).toContain("## Rutas de aprendizaje");
+    expect(llms).toContain("(https://blog.osmanjimenez.dev/rutas/)");
+    for (const url of pathLinks) {
+      expect(sitemap).toContain(`https://blog.osmanjimenez.dev${url}`);
+      expect(llms).toContain(`(https://blog.osmanjimenez.dev${url})`);
+      await page.goto(url);
+      await expect(page.locator("h1")).toHaveCount(1);
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `https://blog.osmanjimenez.dev${url}`);
+      const steps = page.locator("[data-reading-path-steps] li");
+      expect(await steps.count()).toBeGreaterThanOrEqual(3);
+      const articles = await steps.locator("h3 a").evaluateAll((links) => links.map((link) => link.getAttribute("href")!));
+      expect(new Set(articles).size).toBe(articles.length);
+      const schemas = (await page.locator('script[type="application/ld+json"]').allTextContents()).map((value) => JSON.parse(value));
+      const collection = schemas.find((schema) => schema["@type"] === "CollectionPage");
+      expect(collection?.mainEntity.itemListElement.map((item: { url: string }) => item.url)).toEqual(articles.map((article) => `https://blog.osmanjimenez.dev${article}`));
+      for (const article of articles) expect((await request.get(article)).status()).toBe(200);
+    }
+    await page.goto("/rutas/angular-reactivo/");
+    const firstStep = page.locator("[data-reading-path-steps] li h3 a").first();
+    await firstStep.click();
+    await expect(page.getByRole("region", { name: "Continúa tu ruta de aprendizaje" })).toContainText("Lectura 1 de 5");
+    await page.getByRole("link", { name: /Siguiente:/ }).click();
+    await expect(page.getByRole("region", { name: "Continúa tu ruta de aprendizaje" })).toContainText("Lectura 2 de 5");
+  });
+
   test("key pages pass WCAG 2.2 AA accessibility checks in light and dark modes", async ({ page }) => {
+    test.setTimeout(120_000);
     await page.emulateMedia({ reducedMotion: "reduce" });
     const routesToScan = [
       "/",
@@ -258,6 +299,8 @@ test.describe("Editorial Portal E2E & Accessibility", () => {
       "/categories/",
       "/about/",
       "/search/",
+      "/rutas/",
+      "/rutas/angular-reactivo/",
     ];
 
     for (const route of routesToScan) {

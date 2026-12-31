@@ -1,3 +1,4 @@
+import { findReadingPathMemberships, resolveReadingPaths, type ReadingPathDefinition } from "@domain/reading-paths";
 import { describe, expect, it } from "vitest";
 import {
   buildCanonicalUrl,
@@ -154,5 +155,47 @@ describe("Domain publication rules", () => {
 
     const flatIds = dayA1.flat().map((p) => p.id);
     expect(new Set(flatIds).size).toBe(flatIds.length);
+  });
+});
+
+describe("Editorial reading paths", () => {
+  const definition: ReadingPathDefinition = {
+    slug: "ruta-prueba",
+    topic: "Software",
+    title: "Ruta de prueba",
+    description: "Descripción de ruta.",
+    goal: "Aprender algo.",
+    steps: [
+      { label: "Primero", postSlug: "uno" },
+      { label: "Segundo", postSlug: "dos" },
+      { label: "Tercero", postSlug: "tres" },
+    ],
+  };
+  const posts = [
+    makePost({ id: "tres", slug: "tres", readingMetrics: { minutes: 5, wordCount: 1000 } }),
+    makePost({ id: "uno", slug: "uno" }),
+    makePost({ id: "dos", slug: "dos", readingMetrics: { minutes: 4, wordCount: 800 } }),
+  ];
+
+  it("preserves curated order and calculates reading time rather than duplicating metadata", () => {
+    const paths = resolveReadingPaths([definition], posts);
+    expect(paths[0]?.steps.map(({ post }) => post.slug)).toEqual(["uno", "dos", "tres"]);
+    expect(paths[0]?.readingMinutes).toBe(12);
+    expect(findReadingPathMemberships(paths, "uno")[0]?.next?.post.slug).toBe("dos");
+    expect(findReadingPathMemberships(paths, "tres")[0]?.next).toBeUndefined();
+    expect(findReadingPathMemberships(paths, "cuatro")).toEqual([]);
+  });
+
+  it("omits paths with missing or noindex entries, preventing incomplete paths and dead links", () => {
+    expect(resolveReadingPaths([definition], posts.slice(0, 2))).toEqual([]);
+    const noindex = posts.map((post) => post.slug === "dos" ? { ...post, seo: { noindex: true } } : post);
+    expect(resolveReadingPaths([definition], noindex)).toEqual([]);
+  });
+
+  it("rejects duplicate paths, duplicated steps, invalid slugs and thin paths", () => {
+    expect(() => resolveReadingPaths([definition, definition], posts)).toThrow();
+    expect(() => resolveReadingPaths([{ ...definition, slug: "../bad" }], posts)).toThrow();
+    expect(() => resolveReadingPaths([{ ...definition, steps: definition.steps.slice(0, 2) }], posts)).toThrow();
+    expect(() => resolveReadingPaths([{ ...definition, steps: [{ label: "Duplicado", postSlug: "uno" }, ...definition.steps] }], posts)).toThrow();
   });
 });

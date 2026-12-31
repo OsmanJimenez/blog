@@ -1,0 +1,60 @@
+---
+import { ArrowRight } from "@lucide/astro";
+import { routes } from "@domain/urls";
+import { getReadingPaths } from "@infrastructure/reading-paths";
+import { editorialService } from "@infrastructure/composition";
+import BaseLayout from "@presentation/layouts/BaseLayout.astro";
+import { buildBreadcrumbJsonLd, buildReadingCollectionJsonLd } from "@presentation/seo/json-ld";
+import Container from "@ui/components/Container.astro";
+import Breadcrumbs from "@ui/components/Breadcrumbs.astro";
+
+const site = editorialService.getSiteConfig();
+const paths = await getReadingPaths();
+const title = "Rutas de aprendizaje";
+const description = "Recorridos editoriales de ingeniería de software, datos, IA, infraestructura y herramientas digitales, ordenados para aprender con artículos ya publicados.";
+const breadcrumbs = [{ label: "Inicio", href: routes.home() }, { label: title }];
+const jsonLd = [
+  buildBreadcrumbJsonLd(site, breadcrumbs.map(({ label, href }) => ({ name: label, href }))),
+  buildReadingCollectionJsonLd(site, title, description, routes.readingPaths(),
+    paths.map((path) => ({ name: path.title, href: routes.readingPath(path.slug) }))),
+];
+---
+
+<BaseLayout title={title} description={description} jsonLd={jsonLd} noindex={paths.length === 0}>
+  <Container class="space-y-8 py-7 sm:py-10">
+    <Breadcrumbs items={breadcrumbs} />
+    <header class="max-w-3xl space-y-3">
+      <h1 class="font-heading text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">{title}</h1>
+      <p class="text-base sm:text-lg leading-relaxed text-muted">{description}</p>
+      <p class="text-sm text-muted">
+        Selecciones temáticas, no rankings de popularidad. Puedes leer a tu ritmo o seguir el orden propuesto.
+      </p>
+    </header>
+    {paths.length > 0 ? (
+      <ul class="border-y border-border divide-y divide-border">
+        {paths.map((path) => (
+          <li class="grid min-w-0 gap-3 py-5 sm:py-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-8">
+            <div class="space-y-2 min-w-0">
+              <p class="text-xs font-semibold text-primary">{path.topic}</p>
+              <h2 class="font-heading text-xl font-bold leading-snug text-foreground">
+                <a href={routes.readingPath(path.slug)} class="inline-flex items-start gap-2 hover:underline underline-offset-4"><span>{path.title}</span><ArrowRight class="mt-1 h-4 w-4 shrink-0 text-primary" aria-hidden="true" /></a>
+              </h2>
+              <p class="text-xs text-muted">{path.steps.length} lecturas · {path.readingMinutes} min estimados</p>
+            </div>
+            <div class="space-y-2 min-w-0">
+              <p class="text-sm sm:text-base leading-relaxed text-muted">{path.description}</p>
+              <p class="text-sm text-foreground leading-relaxed"><strong>Objetivo:</strong> {path.goal}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="text-muted">Todavía no hay rutas completas disponibles. Puedes consultar el archivo de artículos.</p>
+    )}
+    <nav aria-label="Otras formas de descubrir contenido" class="flex flex-wrap gap-4 text-sm font-semibold text-primary">
+      <a href={routes.posts()} class="inline-flex min-h-10 items-center hover:underline">Archivo de artículos</a>
+      <a href={routes.categories()} class="inline-flex min-h-10 items-center hover:underline">Categorías y etiquetas</a>
+      {site.features.search && <a href={routes.search()} class="inline-flex min-h-10 items-center hover:underline">Búsqueda avanzada</a>}
+    </nav>
+  </Container>
+</BaseLayout>

@@ -1,0 +1,114 @@
+[
+  {
+    "slug": "angular-reactivo",
+    "topic": "Frontend",
+    "title": "Angular reactivo, de las señales a la red",
+    "description": "Conecta el estado derivado, la selección editable y las peticiones asíncronas sin perpetuar datos obsoletos ni solicitudes duplicadas.",
+    "goal": "Modelar un flujo reactivo y verificar sus cambios de estado, cancelaciones y condiciones de carrera.",
+    "steps": [
+      { "label": "Comprender las dependencias", "postSlug": "angular-computed-dependencias-dinamicas-untracked" },
+      { "label": "Conservar la identidad del estado", "postSlug": "angular-linkedsignal-conservar-seleccion" },
+      { "label": "Conectar Observables y señales", "postSlug": "angular-tosignal-requiresync-initialvalue-suscripcion" },
+      { "label": "Cancelar búsquedas obsoletas", "postSlug": "angular-signals-rxjs-busqueda-remota-switchmap" },
+      { "label": "Gestionar el ciclo de una petición", "postSlug": "angular-resource-cancelacion-abortsignal-estados" }
+    ]
+  },
+  {
+    "slug": "postgresql-concurrencia",
+    "topic": "Datos y backend",
+    "title": "PostgreSQL: consistencia bajo concurrencia",
+    "description": "Recorre las restricciones, el control de versiones, los bloqueos y los reintentos para proteger datos cuando varias operaciones compiten.",
+    "goal": "Reconocer qué garantía necesita cada operación y distinguir restricciones, bloqueos e idempotencia.",
+    "steps": [
+      { "label": "Proteger las claves de negocio", "postSlug": "postgresql-unique-nulls-not-distinct" },
+      { "label": "Evitar actualizaciones perdidas", "postSlug": "postgresql-bloqueo-optimista-version-update" },
+      { "label": "Coordinar trabajo por clave", "postSlug": "postgresql-advisory-locks-transaccion-fila" },
+      { "label": "Reintentar transacciones completas", "postSlug": "postgresql-serializable-reintentar-40001" },
+      { "label": "Llevar las garantías a una API", "postSlug": "idempotencia-http-post-spring-postgresql" }
+    ]
+  },
+  {
+    "slug": "evaluacion-agentes-ia",
+    "topic": "Inteligencia artificial",
+    "title": "Evaluar agentes de IA antes de confiar en ellos",
+    "description": "Pasa de medir aciertos aislados a comprobar herramientas, abstención, regresiones y coste por tarea aceptada.",
+    "goal": "Diseñar una evaluación reproducible que separe éxito, fiabilidad, riesgo y coste.",
+    "steps": [
+      { "label": "Elegir la métrica de fiabilidad", "postSlug": "ia-pass-k-vs-pass-todas-fiabilidad" },
+      { "label": "Verificar decisiones de herramientas", "postSlug": "evaluar-tool-calling-agentes-herramienta-argumentos" },
+      { "label": "Medir respuestas y abstenciones", "postSlug": "ia-abstencion-cobertura-riesgo-evaluacion" },
+      { "label": "Comparar versiones por tarea", "postSlug": "ia-regresion-agentes-pruebas-pareadas-mcnemar" },
+      { "label": "Incluir el presupuesto en la evaluación", "postSlug": "ia-evaluar-agentes-coste-exito-presupuesto" }
+    ]
+  },
+  {
+    "slug": "web-offline",
+    "topic": "Arquitectura web",
+    "title": "Aplicaciones web que resisten la desconexión",
+    "description": "Diseña persistencia local, protección de borradores, coordinación entre pestañas y una cola que pueda sincronizar sin duplicados.",
+    "goal": "Distinguir guardado local confirmado de sincronización remota y tratar los fallos sin borrar el trabajo del usuario.",
+    "steps": [
+      { "label": "Construir la base local", "postSlug": "indexeddb-arquitectura-offline-first-sin-internet" },
+      { "label": "Proteger el trabajo en curso", "postSlug": "guardar-borrador-web-visibilitychange-pagehide" },
+      { "label": "Responder a límites de almacenamiento", "postSlug": "pwa-quota-exceeded-indexeddb" },
+      { "label": "Coordinar pestañas abiertas", "postSlug": "web-locks-sincronizar-varias-pestanas" },
+      { "label": "Sincronizar la cola y sus conflictos", "postSlug": "sincronizacion-offline-pwa-outbox-indexeddb" }
+    ]
+  },
+  {
+    "slug": "interfaces-accesibles",
+    "topic": "CSS y accesibilidad",
+    "title": "Interfaces adaptables que también funcionan con teclado",
+    "description": "Parte de una composición que no desborda, adapta componentes a su contenedor y verifica foco, diálogos y nombres accesibles.",
+    "goal": "Probar el comportamiento de una interfaz más allá de una captura visual, en distintos anchos y modalidades de interacción.",
+    "steps": [
+      { "label": "Diagnosticar desbordamientos", "postSlug": "css-flex-min-width-cero-texto-desborda" },
+      { "label": "Adaptar componentes al espacio", "postSlug": "css-container-queries-tarjeta-reutilizable" },
+      { "label": "Hacer visible el foco", "postSlug": "css-focus-visible-vs-focus-teclado" },
+      { "label": "Controlar la interacción en diálogos", "postSlug": "html-inert-vs-aria-hidden-dialogos" },
+      { "label": "Comprobar nombres y alternativas", "postSlug": "html-alt-vacio-imagen-decorativa-boton" }
+    ]
+  },
+  {
+    "slug": "http-fiable",
+    "topic": "HTTP e infraestructura",
+    "title": "HTTP fiable: caché, variantes y reintentos",
+    "description": "Comprende cómo las respuestas se almacenan, validan y diferencian antes de diseñar reintentos y escrituras concurrentes.",
+    "goal": "Interpretar cabeceras y códigos HTTP desde la perspectiva del caché, el cliente y el servidor.",
+    "steps": [
+      { "label": "Definir qué puede almacenarse", "postSlug": "http-cache-control-private-no-cache-no-store" },
+      { "label": "Revalidar sin transferir de más", "postSlug": "http-etag-304-cache-revalidacion" },
+      { "label": "Separar representaciones distintas", "postSlug": "http-vary-variantes-clave-cache" },
+      { "label": "Reintentar dentro de un presupuesto", "postSlug": "http-retry-after-429-503-segundos-fecha" },
+      { "label": "Proteger escrituras concurrentes", "postSlug": "http-if-match-etag-412-edicion-concurrente" }
+    ]
+  },
+  {
+    "slug": "mcp-integraciones",
+    "topic": "Agentes y protocolos",
+    "title": "Integrar herramientas MCP de forma robusta",
+    "description": "Sigue el ciclo de vida de una integración: negociación, descubrimiento, contratos, progreso e invalidación del catálogo.",
+    "goal": "Comprobar que un cliente MCP entiende el servidor, descubre todas sus herramientas y maneja los cambios durante la sesión.",
+    "steps": [
+      { "label": "Negociar la sesión", "postSlug": "mcp-initialize-version-capabilities" },
+      { "label": "Descubrir el catálogo completo", "postSlug": "mcp-paginacion-tools-list-nextcursor" },
+      { "label": "Validar el contrato de salida", "postSlug": "mcp-outputschema-structuredcontent-errores" },
+      { "label": "Distinguir progreso de resultado", "postSlug": "mcp-progreso-progress-token-cancelacion" },
+      { "label": "Invalidar herramientas obsoletas", "postSlug": "mcp-notifications-tools-list-changed-cache" }
+    ]
+  },
+  {
+    "slug": "documentos-multimedia-local",
+    "topic": "Herramientas digitales",
+    "title": "Procesar documentos e imágenes sin subirlos",
+    "description": "Explora capacidades del navegador y casos concretos de PDF, imágenes con transparencia y vídeo procesado localmente.",
+    "goal": "Identificar límites de memoria y comprobar el archivo final en lugar de confiar solamente en una vista previa.",
+    "steps": [
+      { "label": "Entender las capacidades locales", "postSlug": "procesar-pdf-imagenes-videos-navegador-limites" },
+      { "label": "Acotar el renderizado de PDF", "postSlug": "pdfjs-renderizar-pdf-grandes-canvas-virtualizacion" },
+      { "label": "Comprobar una redacción real", "postSlug": "censurar-pdf-eliminar-texto-oculto" },
+      { "label": "Verificar el formato exportado", "postSlug": "photolayra-exportar-webp-transparencia" },
+      { "label": "Comparar encuadre y exportación", "postSlug": "ritvena-encuadre-vertical-fit-fill" }
+    ]
+  }
+]

@@ -15,6 +15,8 @@ import PostMetadata from "@presentation/features/posts/PostMetadata.astro";
 import TableOfContents from "@presentation/features/posts/TableOfContents.astro";
 import ShareActions from "@presentation/features/posts/ShareActions.astro";
 import RelatedPosts from "@presentation/features/posts/RelatedPosts.astro";
+import { getReadingPaths } from "@infrastructure/reading-paths";
+import ReadingPathMemberships from "@presentation/features/reading-paths/ReadingPathMemberships.astro";
 import AuthorCard from "@presentation/features/authors/AuthorCard.astro";
 
 export async function getStaticPaths() {
@@ -35,6 +37,8 @@ if (!post) {
 const relatedPosts = site.features.relatedPosts
   ? await editorialService.getRelatedPosts(post)
   : [];
+
+const readingPaths = await getReadingPaths();
 
 const canonicalUrl = post.seo?.canonicalUrl ?? buildCanonicalUrl(site.url, routes.post(post.slug));
 const resolvedOgImage = post.cover?.src ?? routes.ogImage(post.slug);
@@ -183,6 +187,8 @@ const jsonLd = [
         {site.features.tableOfContents && <TableOfContents headings={post.headings} mode="mobile" />}
 
         <div class="editorial-prose" set:html={post.html} />
+
+          <ReadingPathMemberships paths={readingPaths} postSlug={post.slug} />
 
           <AdSlot placement="articleEnd" advertising={site.integrations.advertising} />
 

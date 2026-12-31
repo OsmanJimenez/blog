@@ -1,0 +1,33 @@
+---
+import { ArrowRight } from "@lucide/astro";
+import type { ReadingPath } from "@domain/reading-paths";
+import { findReadingPathMemberships } from "@domain/reading-paths";
+import { routes } from "@domain/urls";
+
+interface Props {
+  paths: readonly ReadingPath[];
+  postSlug: string;
+}
+const { paths, postSlug } = Astro.props;
+const memberships = findReadingPathMemberships(paths, postSlug);
+---
+
+{memberships.length > 0 && (
+  <section data-pagefind-ignore aria-labelledby="reading-path-memberships-heading" class="rounded-xl border border-border bg-surface p-4 sm:p-5 space-y-3">
+    <h2 id="reading-path-memberships-heading" class="font-heading font-bold text-foreground text-lg">Continúa tu ruta de aprendizaje</h2>
+    <ul class="divide-y divide-border">
+      {memberships.map(({ path, stepIndex, next }) => (
+        <li class="py-3 first:pt-0 last:pb-0 space-y-2">
+          <p class="text-xs text-muted">Lectura {stepIndex + 1} de {path.steps.length}</p>
+          <a href={routes.readingPath(path.slug)} class="font-semibold text-primary text-sm leading-snug hover:underline underline-offset-4">{path.title}</a>
+          {next ? (
+            <a href={routes.post(next.post.slug)} class="flex min-h-10 items-center gap-2 text-sm text-foreground hover:text-primary hover:underline underline-offset-4">
+              <ArrowRight class="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+              <span><strong>Siguiente:</strong> {next.post.title}</span>
+            </a>
+          ) : <p class="text-sm text-muted">Última lectura de este recorrido. Puedes volver a consultar todas las etapas.</p>}
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
