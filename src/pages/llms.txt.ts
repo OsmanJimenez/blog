@@ -1,6 +1,7 @@
 import type { APIRoute } from "astro";
 import { buildCanonicalUrl, routes } from "@domain/urls";
 import { editorialService } from "@infrastructure/composition";
+import { getReadingPaths } from "@infrastructure/reading-paths";
 
 // Keep link labels and descriptions on one line and escape Markdown metacharacters.
 function markdownText(value: string): string {
@@ -52,6 +53,17 @@ export const GET: APIRoute = async () => {
       "",
       link(category.name, routes.category(category.slug), category.description),
       ...recent.map((post) => link(post.title, routes.post(post.slug), post.description)),
+      "",
+    );
+  }
+
+  const readingPaths = await getReadingPaths(eligible);
+  if (readingPaths.length) {
+    lines.push(
+      "## Rutas de aprendizaje",
+      "",
+      link("Todas las rutas", routes.readingPaths(), "Recorridos editoriales ordenados a partir de artículos publicados."),
+      ...readingPaths.map((path) => link(path.title, routes.readingPath(path.slug), path.description)),
       "",
     );
   }

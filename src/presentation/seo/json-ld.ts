@@ -2,6 +2,7 @@ import type {
   Article,
   BlogPosting,
   BreadcrumbList,
+  CollectionPage,
   ImageObject,
   NewsArticle,
   Person,
@@ -164,5 +165,34 @@ export function buildAuthorJsonLd(
     inLanguage: site.language,
     ...(options?.lastModified ? { dateModified: options.lastModified } : {}),
     mainEntity: person,
+  };
+}
+
+/** An ordered collection of already-public documents, not duplicated article bodies. */
+export function buildReadingCollectionJsonLd(
+  site: SiteConfig,
+  name: string,
+  description: string,
+  pathname: string,
+  items: readonly { name: string; href: string }[]
+): WithContext<CollectionPage> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name,
+    description,
+    url: buildCanonicalUrl(site.url, pathname),
+    inLanguage: site.language,
+    mainEntity: {
+      "@type": "ItemList",
+      itemListOrder: "https://schema.org/ItemListOrderAscending",
+      numberOfItems: items.length,
+      itemListElement: items.map((item, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: item.name,
+        url: buildCanonicalUrl(site.url, item.href),
+      })),
+    },
   };
 }

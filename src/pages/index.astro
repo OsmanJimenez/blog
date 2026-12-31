@@ -16,6 +16,8 @@ import SurpriseMeWidget from "@presentation/features/home/widgets/SurpriseMeWidg
 import QuickReadsWidget from "@presentation/features/home/widgets/QuickReadsWidget.astro";
 import DiscoverTagsWidget from "@presentation/features/home/widgets/DiscoverTagsWidget.astro";
 import ResourcesWidget from "@presentation/features/home/widgets/ResourcesWidget.astro";
+import { getReadingPaths } from "@infrastructure/reading-paths";
+import ReadingPathDiscovery from "@presentation/features/reading-paths/ReadingPathDiscovery.astro";
 import EditorialFormatTabs from "@presentation/features/home/EditorialFormatTabs.astro";
 import CategoryShowcase, { type CategoryBlock } from "@presentation/features/home/CategoryShowcase.astro";
 
@@ -25,6 +27,8 @@ const [allPublicPosts, categories, tags] = await Promise.all([
   editorialService.getCategoriesWithCounts(false),
   editorialService.getTagsWithCounts(false),
 ]);
+
+const readingPaths = await getReadingPaths(allPublicPosts);
 
 const featuredSlides = selectFeaturedRotations(allPublicPosts, new Date(), {
   slides: 5,
@@ -196,11 +200,17 @@ const validSlugs = allPublicPosts.map((p) => p.slug);
     {
       initialLead ? (
         <section
-          aria-label="Destacados"
+          aria-labelledby="featured-heading"
           data-home-featured
           data-featured-rotator
           class="space-y-3 animate-soft-enter stagger-1"
         >
+          <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <h2 id="featured-heading" class="font-heading text-lg sm:text-xl font-bold tracking-tight text-foreground">
+              Lecturas destacadas
+            </h2>
+            <span class="text-xs text-muted">Selección rotativa del archivo</span>
+          </div>
           <div data-featured-stage class="grid grid-cols-1 gap-5 xl:grid-cols-12 items-stretch">
             <div data-featured-lead-slot class={initialSecondary.length > 0 ? "min-w-0 xl:col-span-8" : "min-w-0 xl:col-span-12"}>
               <PostCard post={initialLead} site={site} variant="featured" priority />
@@ -317,6 +327,8 @@ const validSlugs = allPublicPosts.map((p) => p.slug);
         <QuickReadsWidget posts={allPublicPosts} />
       </aside>
     </div>
+
+    <ReadingPathDiscovery paths={readingPaths} />
 
     <!-- Editorial Discovery by Format (Tutorials, Comparisons, Troubleshooting, Guides, Research) -->
     <EditorialFormatTabs posts={allPublicPosts} site={site} excludeIds={usedInTop} />

@@ -12,6 +12,8 @@ export const routes = {
       ? `/tags/${encodeURIComponent(slug)}/page/${page}/`
       : `/tags/${encodeURIComponent(slug)}/`,
   author: (slug: string) => `/authors/${encodeURIComponent(slug)}/`,
+  readingPaths: () => "/rutas/",
+  readingPath: (slug: string) => `/rutas/${encodeURIComponent(slug)}/`,
   search: () => "/search/",
   page: (slug: string) => `/${encodeURIComponent(slug)}/`,
   rss: () => "/rss.xml",

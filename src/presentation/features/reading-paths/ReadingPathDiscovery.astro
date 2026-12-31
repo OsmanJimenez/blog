@@ -1,0 +1,42 @@
+---
+import { ArrowRight, Route } from "@lucide/astro";
+import type { ReadingPath } from "@domain/reading-paths";
+import { routes } from "@domain/urls";
+
+interface Props {
+  paths: readonly ReadingPath[];
+}
+
+const { paths } = Astro.props;
+const selections = paths.slice(0, 3);
+---
+
+{selections.length > 0 && (
+  <section data-home-editorial-section aria-labelledby="reading-paths-heading" class="grid gap-5 rounded-2xl border border-border bg-surface p-5 sm:p-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-8">
+    <div class="space-y-3">
+      <Route class="h-6 w-6 text-primary" aria-hidden="true" />
+      <h2 id="reading-paths-heading" class="font-heading text-xl sm:text-2xl font-extrabold tracking-tight text-foreground">
+        Rutas de aprendizaje
+      </h2>
+      <p class="max-w-xl text-sm leading-relaxed text-muted">
+        No hace falta comenzar por el último artículo. Sigue una selección editorial ordenada para avanzar de una pregunta técnica a la siguiente.
+      </p>
+      <a href={routes.readingPaths()} class="inline-flex min-h-10 items-center gap-2 font-semibold text-sm text-primary hover:underline underline-offset-4">
+        Explorar las {paths.length} rutas <ArrowRight class="h-4 w-4 shrink-0" aria-hidden="true" />
+      </a>
+    </div>
+    <ul class="min-w-0 divide-y divide-border">
+      {selections.map((path) => (
+        <li>
+          <a href={routes.readingPath(path.slug)} class="group flex items-center justify-between gap-3 py-3 first:pt-2 min-h-12">
+            <div class="min-w-0">
+              <p class="font-semibold text-foreground leading-snug group-hover:text-primary">{path.title}</p>
+              <p class="mt-1 text-xs text-muted">{path.topic} · {path.steps.length} lecturas · {path.readingMinutes} min</p>
+            </div>
+            <ArrowRight class="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
