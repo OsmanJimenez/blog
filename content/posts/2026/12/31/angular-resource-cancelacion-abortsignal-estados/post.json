@@ -1,0 +1,58 @@
+{
+  "id": "angular-resource-cancelacion-abortsignal-estados",
+  "slug": "angular-resource-cancelacion-abortsignal-estados",
+  "title": "Angular resource: cancelar cargas anteriores y manejar loading, reloading y error",
+  "description": "Comprueba cómo resource de Angular 22 usa AbortSignal cuando cambian params, descarta respuestas tardías y distingue entre cargar, recargar y recuperar un error.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/frontend.json",
+    "tags/typescript.json",
+    "tags/architecture.json"
+  ],
+  "type": "guide",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-31T02:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Dos cápsulas de documentos viajan por conductos neumáticos de cristal: una se detiene ante una válvula roja y la otra llega al escritorio iluminado.",
+    "credit": "Ilustración editorial original generada con IA"
+  },
+  "sources": [
+    {
+      "title": "Angular: API resource",
+      "url": "https://angular.dev/api/core/resource"
+    },
+    {
+      "title": "Angular: reactividad asíncrona con recursos",
+      "url": "https://angular.dev/guide/signals/resource"
+    },
+    {
+      "title": "Angular: ResourceStatus",
+      "url": "https://angular.dev/api/core/ResourceStatus"
+    },
+    {
+      "title": "Angular: ResourceLoaderParams",
+      "url": "https://angular.dev/api/core/ResourceLoaderParams"
+    },
+    {
+      "title": "Angular: ResourceRef",
+      "url": "https://angular.dev/api/core/ResourceRef"
+    },
+    {
+      "title": "Angular: HTTP reactivo con httpResource",
+      "url": "https://angular.dev/guide/http/http-resource"
+    },
+    {
+      "title": "Angular: interoperabilidad con RxJS",
+      "url": "https://angular.dev/ecosystem/rxjs-interop"
+    },
+    {
+      "title": "MDN: AbortSignal",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal"
+    }
+  ]
+}
