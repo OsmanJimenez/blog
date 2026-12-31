@@ -1,0 +1,46 @@
+{
+  "id": "css-color-scheme-vs-prefers-color-scheme",
+  "slug": "css-color-scheme-vs-prefers-color-scheme",
+  "title": "CSS color-scheme vs prefers-color-scheme: cómo sincronizar el tema y los controles nativos",
+  "description": "Distingue color-scheme de prefers-color-scheme, corrige formularios que no siguen el tema claro u oscuro y verifica la selección manual con 17 pruebas reales.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/frontend.json",
+    "tags/design-systems.json",
+    "tags/web-performance.json"
+  ],
+  "type": "guide",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-31T05:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Un artesano acciona una palanca entre dos paneles de controles, uno iluminado por el día y otro por la luz azul nocturna.",
+    "credit": "Ilustración editorial original generada con IA"
+  },
+  "sources": [
+    {
+      "title": "W3C: CSS Color Adjustment Module Level 1",
+      "url": "https://www.w3.org/TR/css-color-adjust-1/"
+    },
+    {
+      "title": "W3C: Media Queries Level 5",
+      "url": "https://www.w3.org/TR/mediaqueries-5/"
+    },
+    {
+      "title": "WHATWG: HTML meta color-scheme",
+      "url": "https://html.spec.whatwg.org/multipage/semantics.html#meta-color-scheme"
+    },
+    {
+      "title": "MDN: color-scheme",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/color-scheme"
+    },
+    {
+      "title": "Chrome for Developers: styling dark mode with color-scheme",
+      "url": "https://web.dev/articles/color-scheme?hl=es-419"
+    }
+  ]
+}

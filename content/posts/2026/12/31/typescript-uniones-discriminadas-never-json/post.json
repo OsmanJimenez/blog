@@ -1,0 +1,55 @@
+{
+  "id": "typescript-uniones-discriminadas-never-json",
+  "slug": "typescript-uniones-discriminadas-never-json",
+  "title": "TypeScript: uniones discriminadas y never al procesar JSON externo",
+  "description": "Combina uniones discriminadas, narrowing y never con un decodificador de JSON: detecta variantes omitidas al compilar y estados inesperados al ejecutar.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/typescript.json",
+    "tags/frontend.json",
+    "tags/api-design.json",
+    "tags/architecture.json"
+  ],
+  "type": "guide",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-31T05:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Una clasificación de correo separa sobres verdes, violetas y azules; una trabajadora guía un sobre coral hacia una bandeja ámbar.",
+    "credit": "Ilustración editorial original generada con IA"
+  },
+  "sources": [
+    {
+      "title": "TypeScript Handbook: Narrowing y comprobación exhaustiva",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+    },
+    {
+      "title": "TypeScript Handbook: Everyday Types y aserciones",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+    },
+    {
+      "title": "TypeScript 3.0: introducción de unknown",
+      "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-0.html"
+    },
+    {
+      "title": "TypeScript 5.5: predicados de tipo",
+      "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-5.html"
+    },
+    {
+      "title": "TypeScript: ejemplo oficial en español de tipos discriminantes",
+      "url": "https://www.typescriptlang.org/es/play/typescript/meta-types/discriminate-types.ts.html"
+    },
+    {
+      "title": "TypeScript: referencia de opciones de compilación",
+      "url": "https://www.typescriptlang.org/tsconfig/"
+    },
+    {
+      "title": "MDN: JSON.parse()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse"
+    }
+  ]
+}
