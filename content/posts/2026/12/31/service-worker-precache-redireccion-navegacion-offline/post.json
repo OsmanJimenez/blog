@@ -1,0 +1,59 @@
+{
+  "id": "service-worker-precache-redireccion-navegacion-offline",
+  "slug": "service-worker-precache-redireccion-navegacion-offline",
+  "title": "Service worker: cuando redirigir index.html rompe la navegación offline",
+  "description": "Reproduce en Chromium un precache que falla tras redirigir index.html con 301 o 308. Corrige la navegación offline y migra el service worker sin borrar datos.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/pwa.json",
+    "tags/offline-first.json",
+    "tags/frontend.json",
+    "tags/architecture.json"
+  ],
+  "type": "guide",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2026-12-31T05:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Una viajera con un mapa llega a una entrada cerrada bajo la lluvia; una señal apunta hacia la puerta iluminada de una biblioteca.",
+    "credit": "Ilustración editorial original generada con IA"
+  },
+  "sources": [
+    {
+      "title": "W3C: Service Workers, Candidate Recommendation Draft",
+      "url": "https://www.w3.org/TR/2026/CRD-service-workers-20261207/"
+    },
+    {
+      "title": "WHATWG: Fetch Standard, HTTP fetch",
+      "url": "https://fetch.spec.whatwg.org/#http-fetch"
+    },
+    {
+      "title": "MDN: Cache.addAll()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Cache/addAll"
+    },
+    {
+      "title": "MDN: Response.redirected",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Response/redirected"
+    },
+    {
+      "title": "MDN: FetchEvent.respondWith()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/FetchEvent/respondWith"
+    },
+    {
+      "title": "Chrome for Developers: A service worker's life",
+      "url": "https://developer.chrome.com/docs/workbox/service-worker-lifecycle/"
+    },
+    {
+      "title": "Chrome for Developers: Workbox precaching",
+      "url": "https://developer.chrome.com/docs/workbox/modules/workbox-precaching"
+    },
+    {
+      "title": "RFC 9110: HTTP Semantics, redirection",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html#section-15.4"
+    }
+  ]
+}
