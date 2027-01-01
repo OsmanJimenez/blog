@@ -1,0 +1,56 @@
+[
+  {
+    "slug": "frontend-interfaces",
+    "title": "Frontend e interfaces",
+    "description": "Explora componentes, diseño de interfaces, CSS, rendimiento web y la relación entre el estado de la aplicación y lo que ve el usuario.",
+    "goal": "Construir interfaces que respondan correctamente al contenido, las interacciones y las limitaciones reales del navegador.",
+    "tagIds": ["frontend", "design-systems", "web-performance", "astro", "tailwind-css"],
+    "curatedPostSlugs": ["angular-computed-dependencias-dinamicas-untracked", "css-flex-min-width-cero-texto-desborda", "disenar-libreria-componentes-sin-convertirla-en-carga"],
+    "readingPathSlugs": ["angular-reactivo", "interfaces-accesibles"]
+  },
+  {
+    "slug": "arquitectura-apis-datos",
+    "title": "Arquitectura, APIs y datos",
+    "description": "Contratos de API, decisiones de arquitectura, tipos, consistencia de datos y concurrencia, desde el frontend hasta el servidor.",
+    "goal": "Distinguir responsabilidades y garantías en un sistema, sin confundir la forma de una interfaz con el comportamiento del dominio.",
+    "tagIds": ["architecture", "api-design", "typescript", "microfrontends"],
+    "curatedPostSlugs": ["arquitectura-hexagonal-frontend-sin-sobreingenieria", "postgresql-serializable-reintentar-40001", "idempotencia-http-post-spring-postgresql"],
+    "readingPathSlugs": ["postgresql-concurrencia", "http-fiable"]
+  },
+  {
+    "slug": "ia-agentes",
+    "title": "IA y agentes",
+    "description": "Modelos de lenguaje, IA local, flujos con agentes y evaluación de sus integraciones: herramientas, resultados y límites.",
+    "goal": "Evaluar una integración de IA por lo que realmente hace y por las condiciones en que falla.",
+    "tagIds": ["ai-workflows", "llm", "local-ai"],
+    "curatedPostSlugs": ["ejecutar-ia-local-ollama-lm-studio-windows", "ia-pass-k-vs-pass-todas-fiabilidad", "mcp-outputschema-structuredcontent-errores"],
+    "readingPathSlugs": ["evaluacion-agentes-ia", "mcp-integraciones"]
+  },
+  {
+    "slug": "infraestructura-seguridad",
+    "title": "Infraestructura web y seguridad",
+    "description": "Despliegue estático, dominios, certificados, seguridad de aplicaciones y decisiones técnicas que afectan al acceso a un servicio.",
+    "goal": "Diagnosticar problemas de conectividad y despliegue a partir de las señales observables, distinguiendo DNS, HTTP y TLS.",
+    "tagIds": ["cloudflare", "github-pages", "dns", "security", "seo"],
+    "curatedPostSlugs": ["configurar-dominio-personalizado-cloudflare-github-pages", "solucionar-error-522-errores-frecuentes-cloudflare", "solucionar-err-cert-authority-invalid-certificados-ssl"],
+    "readingPathSlugs": ["http-fiable"]
+  },
+  {
+    "slug": "offline-movil-privacidad",
+    "title": "Offline, móvil y privacidad",
+    "description": "Persistencia local, PWA, Android y manejo de datos privados, con atención a lo que sucede al cerrar la aplicación o perder la conexión.",
+    "goal": "Entender cuándo el trabajo está realmente guardado, qué depende de una red y qué controla el usuario.",
+    "tagIds": ["offline-first", "pwa", "android", "privacy"],
+    "curatedPostSlugs": ["indexeddb-arquitectura-offline-first-sin-internet", "sincronizacion-offline-pwa-outbox-indexeddb", "instalar-actualizar-apk-github-automaticamente-android-obtainium"],
+    "readingPathSlugs": ["web-offline"]
+  },
+  {
+    "slug": "documentos-multimedia",
+    "title": "Documentos y multimedia",
+    "description": "PDF, imágenes, vídeo, diagramas y procesamiento local de archivos, con ejemplos de herramientas y de sus límites.",
+    "goal": "Elegir el formato y el flujo de procesamiento según el archivo de entrada y verificar que el resultado conserva lo que importa.",
+    "tagIds": ["pdf", "multimedia", "diagrams", "webassembly"],
+    "curatedPostSlugs": ["procesar-pdf-imagenes-videos-navegador-limites", "photolayra-exportar-webp-transparencia", "ritvena-encuadre-vertical-fit-fill"],
+    "readingPathSlugs": ["documentos-multimedia-local"]
+  }
+]

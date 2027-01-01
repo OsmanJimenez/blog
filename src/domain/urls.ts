@@ -12,6 +12,9 @@ export const routes = {
       ? `/tags/${encodeURIComponent(slug)}/page/${page}/`
       : `/tags/${encodeURIComponent(slug)}/`,
   author: (slug: string) => `/authors/${encodeURIComponent(slug)}/`,
+  explore: () => "/explorar/",
+  discoveryHub: (kind: "tema" | "formato", slug: string, page?: number) =>
+    `/explorar/${kind}/${encodeURIComponent(slug)}/${page && page > 1 ? `page/${page}/` : ""}`,
   readingPaths: () => "/rutas/",
   readingPath: (slug: string) => `/rutas/${encodeURIComponent(slug)}/`,
   search: () => "/search/",

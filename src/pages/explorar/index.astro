@@ -1,0 +1,115 @@
+---
+import { ArrowRight, BookOpen, Compass, Route } from "@lucide/astro";
+import { routes } from "@domain/urls";
+import { getDiscoveryHubs } from "@infrastructure/discovery-hubs";
+import { getReadingPaths } from "@infrastructure/reading-paths";
+import { editorialService } from "@infrastructure/composition";
+import BaseLayout from "@presentation/layouts/BaseLayout.astro";
+import { buildBreadcrumbJsonLd, buildReadingCollectionJsonLd } from "@presentation/seo/json-ld";
+import Container from "@ui/components/Container.astro";
+import Breadcrumbs from "@ui/components/Breadcrumbs.astro";
+
+const site = editorialService.getSiteConfig();
+const posts = await editorialService.getPublicPosts();
+const [{ themes, formats, smallFormats }, readingPaths] = await Promise.all([
+  getDiscoveryHubs(posts), getReadingPaths(posts),
+]);
+const title = "Explorar conocimiento";
+const description = "Elige un área de interés, un formato editorial o una ruta de aprendizaje para encontrar lecturas de ingeniería ya publicadas.";
+const crumbs = [{ label: "Inicio", href: routes.home() }, { label: title }];
+const jsonLd = [
+  buildBreadcrumbJsonLd(site, crumbs.map(({ label, href }) => ({ name: label, href }))),
+  buildReadingCollectionJsonLd(site, title, description, routes.explore(), [
+    ...themes.map((h) => ({ name: h.title, href: routes.discoveryHub(h.kind, h.slug) })),
+    ...formats.map((h) => ({ name: h.title, href: routes.discoveryHub(h.kind, h.slug) })),
+    ...smallFormats.flatMap((f) => f.posts.map((p) => ({ name: p.title, href: routes.post(p.slug) }))),
+    ...readingPaths.map((path) => ({ name: path.title, href: routes.readingPath(path.slug) })),
+  ]),
+];
+---
+<BaseLayout title={title} description={description} jsonLd={jsonLd}>
+  <Container class="py-7 sm:py-10 space-y-9 [overflow-wrap:anywhere]">
+    <Breadcrumbs items={crumbs} />
+    <header class="max-w-3xl space-y-3">
+      <p class="text-sm font-semibold text-primary">Mapa del portal</p>
+      <h1 class="font-heading text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">{title}</h1>
+      <p class="text-base sm:text-lg leading-relaxed text-muted">{description}</p>
+      <nav aria-label="Secciones del explorador" class="flex flex-wrap gap-2">
+        {themes.length > 0 && <a href="#temas" class="inline-flex min-h-10 items-center gap-2 rounded-xl border border-border bg-surface px-3 text-sm font-semibold text-foreground hover:text-primary"><Compass class="h-4 w-4 text-primary" aria-hidden="true" /> Por tema</a>}
+        {formats.length > 0 && <a href="#formatos" class="inline-flex min-h-10 items-center gap-2 rounded-xl border border-border bg-surface px-3 text-sm font-semibold text-foreground hover:text-primary"><BookOpen class="h-4 w-4 text-primary" aria-hidden="true" /> Por formato</a>}
+        {readingPaths.length > 0 && <a href="#rutas" class="inline-flex min-h-10 items-center gap-2 rounded-xl border border-border bg-surface px-3 text-sm font-semibold text-foreground hover:text-primary"><Route class="h-4 w-4 text-primary" aria-hidden="true" /> Por objetivo</a>}
+      </nav>
+    </header>
+
+    {themes.length > 0 && <section id="temas" aria-labelledby="topics-heading" class="space-y-4 scroll-mt-24">
+      <div class="space-y-1">
+        <h2 id="topics-heading" class="font-heading text-2xl font-extrabold text-foreground tracking-tight">Áreas de interés</h2>
+        <p class="text-sm text-muted leading-relaxed">Cruzan etiquetas y categorías reales. Una lectura puede pertenecer a varias áreas; no son rankings de popularidad.</p>
+      </div>
+      <ul class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        {themes.map((hub) => (
+          <li class="surface-card rounded-2xl p-5 min-w-0 space-y-3">
+            <h3 class="font-heading text-lg font-bold leading-snug text-foreground">
+              <a class="group flex gap-3 items-start justify-between hover:text-primary underline-offset-4 hover:underline" href={routes.discoveryHub(hub.kind, hub.slug)}><span>{hub.title}</span><ArrowRight class="mt-1 h-4 w-4 shrink-0 text-primary" aria-hidden="true" /></a>
+            </h3>
+            <p class="text-sm leading-relaxed text-muted">{hub.description}</p>
+            <p class="text-xs font-semibold text-primary">{hub.posts.length} lecturas</p>
+            {hub.curated[0] && <div class="border-t border-border pt-3">
+              <p class="text-xs text-muted mb-1">Una lectura para empezar</p>
+              <a class="text-sm font-medium text-foreground hover:text-primary hover:underline underline-offset-4" href={routes.post(hub.curated[0].slug)}>{hub.curated[0].title}</a>
+            </div>}
+          </li>
+        ))}
+      </ul>
+    </section>}
+
+    {(formats.length > 0 || smallFormats.length > 0) && <section id="formatos" aria-labelledby="formats-heading" class="space-y-4 scroll-mt-24">
+      <div class="space-y-1">
+        <h2 id="formats-heading" class="font-heading text-2xl font-extrabold text-foreground tracking-tight">Formatos editoriales</h2>
+        <p class="text-sm text-muted leading-relaxed">Cada sección utiliza exclusivamente el tipo declarado en la ficha del artículo. Las publicaciones con tipos poco frecuentes se enlazan directamente.</p>
+      </div>
+      <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {formats.map((hub) => (
+          <li class="rounded-xl border border-border bg-surface p-4 min-w-0 space-y-2">
+            <h3 class="font-heading font-bold text-foreground">
+              <a href={routes.discoveryHub(hub.kind, hub.slug)} class="group flex items-center justify-between gap-2 hover:text-primary hover:underline underline-offset-4">{hub.title}<ArrowRight class="h-4 w-4 shrink-0 text-primary" aria-hidden="true" /></a>
+            </h3>
+            <p class="text-sm leading-relaxed text-muted">{hub.description}</p>
+            <p class="text-xs font-semibold text-primary">{hub.posts.length} publicaciones</p>
+          </li>
+        ))}
+      </ul>
+      {smallFormats.length > 0 && <div class="rounded-xl border border-border p-4 bg-surface-subtle space-y-3">
+        <h3 class="font-heading text-base font-bold text-foreground">Otros formatos publicados</h3>
+        <ul class="space-y-2">
+          {smallFormats.flatMap((format) => format.posts.map((post) => <li class="text-sm leading-relaxed"><span class="font-semibold text-muted">{format.label}: </span><a class="text-foreground hover:text-primary underline underline-offset-4" href={routes.post(post.slug)}>{post.title}</a></li>))}
+        </ul>
+      </div>}
+    </section>}
+
+    {readingPaths.length > 0 && <section id="rutas" aria-labelledby="goals-heading" class="space-y-4 scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div class="space-y-1">
+          <h2 id="goals-heading" class="font-heading text-2xl font-extrabold text-foreground tracking-tight">Rutas para un objetivo</h2>
+          <p class="text-sm text-muted">Recorre lecturas en un orden propuesto para aprender algo concreto.</p>
+        </div>
+        <a href={routes.readingPaths()} class="inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-primary hover:underline shrink-0">Todas las rutas <ArrowRight class="h-4 w-4" aria-hidden="true" /></a>
+      </div>
+      <ul class="grid gap-3 sm:grid-cols-2">
+        {readingPaths.map((path) => (
+          <li class="rounded-xl border border-border bg-surface-subtle p-4 space-y-2 min-w-0">
+            <p class="text-xs font-semibold text-primary">{path.topic} · {path.steps.length} lecturas</p>
+            <h3 class="font-heading font-bold text-foreground"><a href={routes.readingPath(path.slug)} class="hover:text-primary hover:underline underline-offset-4">{path.title}</a></h3>
+            <p class="text-sm leading-relaxed text-muted">{path.goal}</p>
+          </li>
+        ))}
+      </ul>
+    </section>}
+
+    <nav aria-label="Archivo y herramientas" class="flex flex-wrap gap-4 border-t border-border pt-4 text-sm font-semibold text-primary">
+      <a href={routes.posts()} class="inline-flex min-h-10 items-center hover:underline">Todos los artículos</a>
+      <a href={routes.categories()} class="inline-flex min-h-10 items-center hover:underline">Categorías y etiquetas</a>
+      {site.features.search && <a href={routes.search()} class="inline-flex min-h-10 items-center hover:underline">Buscar en el portal</a>}
+    </nav>
+  </Container>
+</BaseLayout>

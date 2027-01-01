@@ -52,6 +52,7 @@ const jsonLd = [
       <p class="text-muted">Todavía no hay rutas completas disponibles. Puedes consultar el archivo de artículos.</p>
     )}
     <nav aria-label="Otras formas de descubrir contenido" class="flex flex-wrap gap-4 text-sm font-semibold text-primary">
+      <a href={routes.explore()} class="inline-flex min-h-10 items-center hover:underline">Explorador de temas y formatos</a>
       <a href={routes.posts()} class="inline-flex min-h-10 items-center hover:underline">Archivo de artículos</a>
       <a href={routes.categories()} class="inline-flex min-h-10 items-center hover:underline">Categorías y etiquetas</a>
       {site.features.search && <a href={routes.search()} class="inline-flex min-h-10 items-center hover:underline">Búsqueda avanzada</a>}
