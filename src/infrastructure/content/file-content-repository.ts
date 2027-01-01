@@ -1,6 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
-import type { ContentRepository } from "@application/ports";
+import type { ContentRepository, PostRenderOptions } from "@application/ports";
 import type { Author, Category, Post, PostCover, PostSummary, StaticPage, Tag } from "@domain/entities";
 import { calculateReadingMetrics, isPostPublic } from "@domain/publication-rules";
 import {
@@ -231,9 +231,10 @@ export class FileContentRepository implements ContentRepository {
     return index.postSummaries;
   }
 
-  async getPostBySlug(slug: string): Promise<Post | null> {
+  async getPostBySlug(slug: string, options?: PostRenderOptions): Promise<Post | null> {
+    const cacheKey = options?.feedBaseUrl ? JSON.stringify([slug, options.feedBaseUrl]) : slug;
     if (this.useCache) {
-      const cached = this.renderedPostCache.get(slug);
+      const cached = this.renderedPostCache.get(cacheKey);
       if (cached) return cached;
     }
 
@@ -244,6 +245,7 @@ export class FileContentRepository implements ContentRepository {
     const postIsPublic = isPostPublic(entry.summary, this.referenceDate);
 
     const processed = await processMarkdown(entry.rawMarkdown, {
+      feedBaseUrl: options?.feedBaseUrl,
       resolveImage: postIsPublic
         ? (relativeSrc) => optimizePostImage(entry.postDir, entry.summary.slug, relativeSrc, this.publicDir)
         : undefined,
@@ -256,7 +258,7 @@ export class FileContentRepository implements ContentRepository {
     };
 
     if (this.useCache) {
-      this.renderedPostCache.set(slug, post);
+      this.renderedPostCache.set(cacheKey, post);
     }
     return post;
   }

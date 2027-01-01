@@ -176,7 +176,47 @@ test.describe("Editorial Portal E2E & Accessibility", () => {
 
     const catRssRes = await request.get("/categories/desarrollo-de-software/rss.xml");
     expect(catRssRes.status()).toBe(200);
-    expect(await catRssRes.text()).toContain("arquitectura-hexagonal-sitios-estaticos-astro");
+    const catRssXml = await catRssRes.text();
+    expect(catRssXml).toContain("arquitectura-hexagonal-sitios-estaticos-astro");
+
+    // Parse the actual XML served by Astro, including encoded HTML and
+    // category subset identity. Never depend on the current post count.
+    const rssCheck = await page.evaluate(({ rssXml, catRssXml }) => {
+      const ns = "http://purl.org/rss/1.0/modules/content/";
+      const dc = "http://purl.org/dc/elements/1.1/";
+      const parser = new DOMParser();
+      const read = (xml: string) => parser.parseFromString(xml, "application/xml");
+      const all = read(rssXml);
+      const category = read(catRssXml);
+      const errors: string[] = [];
+      if (all.querySelector("parsererror") || category.querySelector("parsererror")) errors.push("XML parse failure");
+      const items = new Map<string, string>();
+      let codeblocks = 0;
+      for (const item of all.querySelectorAll("channel > item")) {
+        const link = item.querySelector("link")?.textContent ?? "";
+        const summary = item.querySelector("description")?.textContent ?? "";
+        const content = item.getElementsByTagNameNS(ns, "encoded")[0]?.textContent ?? "";
+        if (!link || item.querySelector("guid")?.textContent !== link || items.has(link)) errors.push("identity: " + link);
+        if (!summary || content.length <= summary.length || !item.getElementsByTagNameNS(dc, "creator")[0]?.textContent) errors.push("incomplete: " + link);
+        const body = parser.parseFromString(content, "text/html");
+        if (body.querySelector("script, style, iframe, button, input")) errors.push("unsafe/nonportable: " + link);
+        if ([...body.querySelectorAll("[href], [src]")].some((element) => {
+          const value = element.getAttribute("href") ?? element.getAttribute("src") ?? "";
+          return !/^(https?:|mailto:)/.test(value);
+        })) errors.push("relative URI: " + link);
+        codeblocks += body.querySelectorAll("pre > code").length;
+        items.set(link, content);
+      }
+      for (const item of category.querySelectorAll("channel > item")) {
+        const link = item.querySelector("link")?.textContent ?? "";
+        if (items.get(link) !== item.getElementsByTagNameNS(ns, "encoded")[0]?.textContent) errors.push("category body mismatch: " + link);
+      }
+      return { errors, items: items.size, categoryItems: category.querySelectorAll("channel > item").length, codeblocks };
+    }, { rssXml, catRssXml });
+    expect(rssCheck.errors).toEqual([]);
+    expect(rssCheck.items).toBeGreaterThan(0);
+    expect(rssCheck.categoryItems).toBeGreaterThan(0);
+    expect(rssCheck.codeblocks).toBeGreaterThan(0);
 
     const newsSitemapRes = await request.get("/news-sitemap.xml");
     expect(newsSitemapRes.status()).toBe(200);
