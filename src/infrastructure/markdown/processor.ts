@@ -37,6 +37,8 @@ import type { OptimizedAsset } from "@infrastructure/content/media-optimizer";
 
 export interface MarkdownProcessOptions {
   resolveImage?: (relativeSrc: string) => Promise<OptimizedAsset | null>;
+  /** Portable feed output uses the same sanitized AST with absolute URLs, not interactive code chrome. */
+  feedBaseUrl?: string;
 }
 
 export interface MarkdownProcessResult {
@@ -194,6 +196,62 @@ function rehypeResolveImages(resolveImage?: MarkdownProcessOptions["resolveImage
   };
 }
 
+/**
+ * RSS clients render without the site's CSS or JavaScript. Retain the actual
+ * code and language plus any real title, with no copy buttons, scripts or
+ * per-post theme styles. Resolve links at the article URL, not at /rss.xml.
+ */
+function rehypePortableFeed(baseUrl: string) {
+  return (tree: HastRoot) => {
+    visit(tree, "element", (node: HastElement, index, parent: HastNode | undefined) => {
+      const attr = node.tagName === "a" ? "href" : node.tagName === "img" ? "src" : null;
+      if (attr && typeof node.properties?.[attr] === "string") {
+        try {
+          const url = new URL(node.properties[attr], baseUrl);
+          if (["https:", "http:"].includes(url.protocol) || (attr === "href" && url.protocol === "mailto:")) {
+            if (!/^(https?:\/\/|mailto:)/i.test(node.properties[attr])) {
+              node.properties[attr] = url.href;
+            }
+          } else {
+            delete node.properties[attr];
+          }
+        } catch {
+          delete node.properties[attr];
+        }
+      }
+
+      if (node.tagName === "pre" && parent?.children && typeof index === "number") {
+        const code = node.children.find((child) => child.tagName === "code");
+        const meta = code?.data?.meta;
+        if (typeof meta === "string") {
+          const match = meta.match(/(?:^|\s)title=(?:"([^"]*)"|'([^']*)'|([^\s]+))/);
+          const title = match?.[1] ?? match?.[2] ?? match?.[3];
+          if (title) {
+            parent.children[index] = {
+              type: "element", tagName: "figure", properties: {}, children: [
+                { type: "element", tagName: "figcaption", properties: {}, children: [{ type: "text", value: title }] },
+                node,
+              ],
+            };
+          }
+        }
+      }
+
+      // Portable, textual representation for task-list checkboxes. Some RSS
+      // clients strip form elements, so retain the status in visible text.
+      if (node.tagName === "input" && node.properties?.type === "checkbox" &&
+          parent?.children && typeof index === "number") {
+        const checked = node.properties.checked === true;
+        parent.children[index] = {
+          type: "element", tagName: "span",
+          properties: { ariaLabel: checked ? "Elemento completado" : "Elemento pendiente" },
+          children: [{ type: "text", value: checked ? "☑" : "☐" }],
+        };
+      }
+    });
+  };
+}
+
 const sanitizeSchema = {
   ...defaultSchema,
   clobberPrefix: "",
@@ -249,18 +307,22 @@ export async function processMarkdown(
       },
     })
     .use(rehypeResolveImages, options.resolveImage)
-    .use(rehypeEnhanceLinksAndTables)
-    .use(rehypeExpressiveCode, {
+    .use(rehypeEnhanceLinksAndTables);
+
+  if (options.feedBaseUrl) {
+    processor.use(rehypePortableFeed, options.feedBaseUrl);
+  } else {
+    processor.use(rehypeExpressiveCode, {
       themes: ["github-light", "github-dark-dimmed"],
       themeCssSelector: (theme) => `[data-theme='${theme.type}']`,
       styleOverrides: {
         borderRadius: "0.5rem",
         codeFontFamily: "var(--font-code)",
       },
-    })
-    .use(rehypeStringify);
+    });
+  }
 
-  const file = await processor.process(markdown);
+  const file = await processor.use(rehypeStringify).process(markdown);
 
   return {
     html: String(file),

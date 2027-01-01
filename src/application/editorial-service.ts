@@ -12,7 +12,7 @@ import type {
   ThemeConfig,
 } from "@domain/entities";
 import { findRelatedPosts, isPostPublic, sortPostsByDateDesc } from "@domain/publication-rules";
-import type { ConfigRepository, ContentRepository } from "./ports";
+import type { ConfigRepository, ContentRepository, PostRenderOptions } from "./ports";
 
 export interface PaginatedResult<T> {
   readonly items: readonly T[];
@@ -64,8 +64,8 @@ export class EditorialService {
     return filtered.slice(0, effectiveLimit);
   }
 
-  async getPublicPostBySlug(slug: string): Promise<Post | null> {
-    const post = await this.contentRepo.getPostBySlug(slug);
+  async getPublicPostBySlug(slug: string, options?: PostRenderOptions): Promise<Post | null> {
+    const post = await this.contentRepo.getPostBySlug(slug, options);
     if (!post || !isPostPublic(post, this.referenceDate)) {
       return null;
     }
