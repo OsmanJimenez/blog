@@ -1,0 +1,68 @@
+{
+  "id": "opfs-indexeddb-archivos-grandes-navegador",
+  "slug": "opfs-indexeddb-archivos-grandes-navegador",
+  "title": "OPFS frente a IndexedDB: cómo guardar archivos grandes en el navegador",
+  "description": "Elige OPFS o IndexedDB según el acceso a los bytes. Prueba escritura por bloques, cuota y recuperación con Chromium, sin prometer persistencia absoluta.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/frontend.json",
+    "tags/offline-first.json",
+    "tags/architecture.json",
+    "tags/pwa.json",
+    "tags/privacy.json"
+  ],
+  "type": "guide",
+  "content": "./content.md",
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Grandes bobinas de película en una caja abierta, una tira hacia la mesa de inspección y un pequeño fichero de tarjetas ante estanterías metálicas.",
+    "credit": "Ilustración editorial original generada con IA"
+  },
+  "status": "published",
+  "publishedAt": "2027-01-01T05:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "sources": [
+    {
+      "title": "WHATWG: File System Standard",
+      "url": "https://fs.spec.whatwg.org/"
+    },
+    {
+      "title": "WHATWG: Storage Standard",
+      "url": "https://storage.spec.whatwg.org/"
+    },
+    {
+      "title": "W3C: Indexed Database API 3.0",
+      "url": "https://w3c.github.io/IndexedDB/"
+    },
+    {
+      "title": "W3C: File API",
+      "url": "https://www.w3.org/TR/FileAPI/"
+    },
+    {
+      "title": "Chrome for Developers: The File System Access API",
+      "url": "https://developer.chrome.com/docs/capabilities/web-apis/file-system-access/"
+    },
+    {
+      "title": "MDN: Origin private file system",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/File_System_API/Origin_private_file_system"
+    },
+    {
+      "title": "MDN: FileSystemSyncAccessHandle",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/FileSystemSyncAccessHandle"
+    },
+    {
+      "title": "MDN: Storage quotas and eviction criteria",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria"
+    },
+    {
+      "title": "MDN: SubtleCrypto.digest()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/digest"
+    },
+    {
+      "title": "Chrome DevTools Protocol: Storage.overrideQuotaForOrigin",
+      "url": "https://chromedevtools.github.io/devtools-protocol/tot/Storage/#method-overrideQuotaForOrigin"
+    }
+  ]
+}

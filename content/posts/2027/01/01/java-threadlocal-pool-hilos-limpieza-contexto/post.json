@@ -1,0 +1,58 @@
+{
+  "id": "java-threadlocal-pool-hilos-limpieza-contexto",
+  "slug": "java-threadlocal-pool-hilos-limpieza-contexto",
+  "title": "Java ThreadLocal en pools: cómo evitar que una solicitud contamine otra",
+  "description": "Reproduce una fuga de contexto entre tareas Java del mismo hilo, corrígela con remove en finally y distingue InheritableThreadLocal de ScopedValue.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/architecture.json",
+    "tags/api-design.json",
+    "tags/developer-tools.json"
+  ],
+  "type": "guide",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2027-01-01T05:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Manos enguantadas retiran con pinzas un residuo azul de un recipiente metálico, junto a una tela teñida y otra blanca.",
+    "credit": "Imagen editorial conceptual generada con IA"
+  },
+  "sources": [
+    {
+      "title": "Java SE 21: ThreadLocal",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/ThreadLocal.html"
+    },
+    {
+      "title": "Java SE 21: Thread-Local Variables developer guide",
+      "url": "https://docs.oracle.com/en/java/javase/21/core/thread-local-variables.html"
+    },
+    {
+      "title": "Java SE 21: Executors",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Executors.html"
+    },
+    {
+      "title": "Java SE 21: ExecutorService",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html"
+    },
+    {
+      "title": "Java SE 21: InheritableThreadLocal",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/InheritableThreadLocal.html"
+    },
+    {
+      "title": "Java SE 21: Thread",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html"
+    },
+    {
+      "title": "Java SE 21: ScopedValue (preview)",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/ScopedValue.html"
+    },
+    {
+      "title": "Java SE 25: ScopedValue",
+      "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/ScopedValue.html"
+    }
+  ]
+}

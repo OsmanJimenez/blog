@@ -1,0 +1,75 @@
+{
+  "id": "angular-http-transfer-cache-hidratacion-ssr",
+  "slug": "angular-http-transfer-cache-hidratacion-ssr",
+  "title": "Angular SSR: evita solicitudes HTTP duplicadas con transfer cache durante la hidratación",
+  "description": "Comprueba cuándo Angular reutiliza respuestas HTTP de SSR al hidratar, qué métodos y cabeceras admite y cuándo excluir consultas con un laboratorio real.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/frontend.json",
+    "tags/architecture.json",
+    "tags/web-performance.json",
+    "tags/api-design.json"
+  ],
+  "type": "guide",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2027-01-01T05:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "En un taller de cerámica, un artesano entrega una bandeja de materiales preparados a otra artesana que pinta un cuenco.",
+    "credit": "Ilustración editorial original generada con IA"
+  },
+  "sources": [
+    {
+      "title": "Angular: SSR y configuración de HTTP transfer cache",
+      "url": "https://angular.dev/guide/ssr"
+    },
+    {
+      "title": "Angular: provideClientHydration",
+      "url": "https://angular.dev/api/platform-browser/provideClientHydration"
+    },
+    {
+      "title": "Angular: HttpTransferCacheOptions",
+      "url": "https://angular.dev/api/common/http/HttpTransferCacheOptions"
+    },
+    {
+      "title": "Angular: withHttpTransferCacheOptions",
+      "url": "https://angular.dev/api/platform-browser/withHttpTransferCacheOptions"
+    },
+    {
+      "title": "Angular: withNoHttpTransferCache",
+      "url": "https://angular.dev/api/platform-browser/withNoHttpTransferCache"
+    },
+    {
+      "title": "Angular: HTTP_TRANSFER_CACHE_ORIGIN_MAP",
+      "url": "https://angular.dev/api/common/http/HTTP_TRANSFER_CACHE_ORIGIN_MAP"
+    },
+    {
+      "title": "Angular: TransferState",
+      "url": "https://angular.dev/api/core/TransferState"
+    },
+    {
+      "title": "Angular: makeStateKey",
+      "url": "https://angular.dev/api/core/makeStateKey"
+    },
+    {
+      "title": "Angular: opciones de solicitud HTTP",
+      "url": "https://angular.dev/api/common/http/HttpRequestOptions"
+    },
+    {
+      "title": "Angular: NG02802, cabeceras no transferidas",
+      "url": "https://angular.dev/errors/NG02802"
+    },
+    {
+      "title": "Angular: artefacto @angular/common 22.3.4 en el registro npm",
+      "url": "https://registry.npmjs.org/@angular/common/22.3.4"
+    },
+    {
+      "title": "Angular: implementación del interceptor de transferencia, revisión 9626413",
+      "url": "https://github.com/angular/angular/blob/9626413/packages/common/http/src/transfer_cache.ts"
+    }
+  ]
+}
