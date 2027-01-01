@@ -1,0 +1,77 @@
+{
+  "id": "lector-rss-atom-navegador-cors-xml",
+  "slug": "lector-rss-atom-navegador-cors-xml",
+  "title": "Lector RSS y Atom en el navegador: XML seguro, CORS y enlaces fiables",
+  "description": "Construye un lector RSS y Atom sin backend: valida XML, fechas, identidad y enlaces, distingue errores CORS y comprueba la seguridad con Chromium real.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/frontend.json",
+    "tags/security.json",
+    "tags/api-design.json",
+    "tags/architecture.json",
+    "tags/privacy.json",
+    "tags/offline-first.json"
+  ],
+  "type": "guide",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2027-01-01T05:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Una editora revisa periódicos de papel con una lupa ante dos ventanillas de entrega, una abierta y otra cerrada.",
+    "credit": "Ilustración editorial original generada con IA"
+  },
+  "sources": [
+    {
+      "title": "RSS Advisory Board: RSS 2.0 Specification (2.0.11)",
+      "url": "https://www.rssboard.org/rss-specification"
+    },
+    {
+      "title": "RFC 4287: The Atom Syndication Format",
+      "url": "https://www.rfc-editor.org/rfc/rfc4287.html"
+    },
+    {
+      "title": "RFC 3339: Date and Time on the Internet",
+      "url": "https://www.rfc-editor.org/rfc/rfc3339.html"
+    },
+    {
+      "title": "RFC 822: Date and time specification",
+      "url": "https://www.rfc-editor.org/rfc/rfc822.txt"
+    },
+    {
+      "title": "W3C: XML 1.0, Fifth Edition",
+      "url": "https://www.w3.org/TR/xml/"
+    },
+    {
+      "title": "W3C: XML Base, Second Edition",
+      "url": "https://www.w3.org/TR/xmlbase/"
+    },
+    {
+      "title": "WHATWG: HTML Standard, DOMParser",
+      "url": "https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html"
+    },
+    {
+      "title": "WHATWG: URL Standard",
+      "url": "https://url.spec.whatwg.org/"
+    },
+    {
+      "title": "WHATWG: Encoding Standard, TextDecoder",
+      "url": "https://encoding.spec.whatwg.org/#interface-textdecoder"
+    },
+    {
+      "title": "WHATWG: Fetch Standard, CORS protocol",
+      "url": "https://fetch.spec.whatwg.org/"
+    },
+    {
+      "title": "WHATWG: DOM Standard, textContent",
+      "url": "https://dom.spec.whatwg.org/"
+    },
+    {
+      "title": "Playwright Docs: Browser API",
+      "url": "https://playwright.dev/docs/api/class-browser"
+    }
+  ]
+}

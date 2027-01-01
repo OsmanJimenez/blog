@@ -1,0 +1,74 @@
+{
+  "id": "ia-local-navegador-modelo-pequeno-wasm-webgpu",
+  "slug": "ia-local-navegador-modelo-pequeno-wasm-webgpu",
+  "title": "IA local en el navegador: elegir modelos pequeños con WASM y WebGPU sin backend",
+  "description": "Decide entre Fuse.js, embeddings y generación local; mide un grafo ONNX con WASM, comprueba WebGPU y diseña una carga de modelos sin servidor de inferencia.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/artificial-intelligence.json",
+  "tags": [
+    "tags/local-ai.json",
+    "tags/llm.json",
+    "tags/frontend.json",
+    "tags/webassembly.json",
+    "tags/privacy.json",
+    "tags/web-performance.json",
+    "tags/offline-first.json"
+  ],
+  "content": "./content.md",
+  "type": "guide",
+  "status": "published",
+  "publishedAt": "2027-01-01T05:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Una máquina diminuta de engranajes y circuitos iluminados bajo una cúpula de vidrio, junto a una ventana lluviosa y una estantería de libros.",
+    "credit": "Ilustración editorial original generada con IA"
+  },
+  "sources": [
+    {
+      "title": "Fuse.js: Getting Started",
+      "url": "https://www.fusejs.io/getting-started.html"
+    },
+    {
+      "title": "ONNX Runtime: Web",
+      "url": "https://onnxruntime.ai/docs/tutorials/web/"
+    },
+    {
+      "title": "Hugging Face: Transformers.js",
+      "url": "https://huggingface.co/docs/transformers.js/index"
+    },
+    {
+      "title": "W3C WebGPU Candidate Recommendation Draft, 20 agosto 2026",
+      "url": "https://www.w3.org/TR/2026/CRD-webgpu-20260820/"
+    },
+    {
+      "title": "ONNX Runtime: env flags and session options",
+      "url": "https://onnxruntime.ai/docs/tutorials/web/env-flags-and-session-options.html"
+    },
+    {
+      "title": "Hugging Face: Using quantized models (dtypes)",
+      "url": "https://huggingface.co/docs/transformers.js/en/guides/dtypes"
+    },
+    {
+      "title": "Hugging Face Transformers: Cache strategies",
+      "url": "https://huggingface.co/docs/transformers/kv_cache"
+    },
+    {
+      "title": "ONNX Runtime: Deploying ONNX Runtime Web",
+      "url": "https://onnxruntime.ai/docs/tutorials/web/deploy.html"
+    },
+    {
+      "title": "NVIDIA NIM Benchmarking: LLM Metrics",
+      "url": "https://docs.nvidia.com/nim/benchmarking/llm/metrics"
+    },
+    {
+      "title": "Hugging Face Transformers.js: custom models",
+      "url": "https://huggingface.co/docs/transformers.js/en/custom_usage"
+    },
+    {
+      "title": "WHATWG: Storage Standard",
+      "url": "https://storage.spec.whatwg.org/"
+    }
+  ]
+}
