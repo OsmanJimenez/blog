@@ -2,15 +2,17 @@
 import { ArrowRight, BookOpen, Compass, FlaskConical, Scale, Wrench } from "@lucide/astro";
 import { POST_TYPE_LABELS, type PostSummary, type PostType, type SiteConfig } from "@domain/entities";
 import { routes } from "@domain/urls";
+import type { DiscoveryHub } from "@domain/discovery-hubs";
 import PostCard from "@presentation/features/posts/PostCard.astro";
 
 export interface Props {
   posts: readonly PostSummary[];
   site: SiteConfig;
   excludeIds?: ReadonlySet<string>;
+  hubs: readonly DiscoveryHub[];
 }
 
-const { posts, site, excludeIds = new Set<string>() } = Astro.props;
+const { posts, site, excludeIds = new Set<string>(), hubs } = Astro.props;
 
 const FORMAT_ORDER: readonly PostType[] = [
   "tutorial",
@@ -29,6 +31,7 @@ const formatGroups = FORMAT_ORDER.map((type) => {
     label: POST_TYPE_LABELS[type],
     total: allOfType.length,
     items: picked,
+    hub: hubs.find((hub) => hub.postType === type),
   };
 }).filter((group) => group.total >= 2);
 ---
@@ -110,15 +113,16 @@ const formatGroups = FORMAT_ORDER.map((type) => {
           {group.items.map((post) => (
             <PostCard post={post} site={site} variant="compact" />
           ))}
+          {group.hub && <a href={routes.discoveryHub(group.hub.kind, group.hub.slug)} class="md:col-span-2 inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-primary hover:underline">Ver {group.hub.title.toLocaleLowerCase("es")} ({group.hub.posts.length}) <ArrowRight class="h-4 w-4" aria-hidden="true" /></a>}
         </div>
       ))}
 
       <div class="flex justify-end pt-1">
         <a
-          href={routes.posts()}
+          href={routes.explore()}
           class="group inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-primary hover:opacity-85 transition-opacity"
         >
-          <span>Explorar catálogo completo</span>
+          <span>Explorar todos los formatos</span>
           <ArrowRight class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
         </a>
       </div>

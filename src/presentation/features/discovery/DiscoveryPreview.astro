@@ -1,0 +1,36 @@
+---
+import { ArrowRight, Compass } from "@lucide/astro";
+import type { DiscoveryHub } from "@domain/discovery-hubs";
+import { routes } from "@domain/urls";
+
+interface Props {
+  themes: readonly DiscoveryHub[];
+}
+const { themes } = Astro.props;
+---
+{themes.length > 0 && (
+  <section data-home-editorial-section aria-labelledby="discover-topics-heading" class="surface-card rounded-3xl p-4 sm:p-6 space-y-5 min-w-0">
+    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+      <div class="space-y-1">
+        <div class="flex items-center gap-2 text-primary"><Compass class="h-5 w-5" aria-hidden="true" /><span class="text-xs font-semibold">Mapa del portal</span></div>
+        <h2 id="discover-topics-heading" class="font-heading text-xl sm:text-2xl font-extrabold tracking-tight text-foreground">Descubre por áreas de interés</h2>
+        <p class="text-sm text-muted">Combina temas de ingeniería y lecturas seleccionadas, más allá de las categorías.</p>
+      </div>
+      <a href={routes.explore()} class="inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-primary hover:underline underline-offset-4 shrink-0">Abrir explorador <ArrowRight class="h-4 w-4" aria-hidden="true" /></a>
+    </div>
+    <ul class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+      {themes.map((hub) => (
+        <li class="min-w-0 rounded-xl border border-border bg-surface-subtle">
+          <a href={routes.discoveryHub(hub.kind, hub.slug)} class="group grid gap-2 p-4 h-full hover:text-primary">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="font-heading font-bold text-foreground leading-snug group-hover:text-primary">{hub.title}</h3>
+              <ArrowRight class="h-4 w-4 shrink-0 mt-1 text-primary" aria-hidden="true" />
+            </div>
+            <p class="text-xs leading-relaxed text-muted">{hub.description}</p>
+            <p class="text-xs font-semibold text-primary">{hub.posts.length} lecturas</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

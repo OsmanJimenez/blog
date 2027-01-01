@@ -20,6 +20,8 @@ import { getReadingPaths } from "@infrastructure/reading-paths";
 import ReadingPathDiscovery from "@presentation/features/reading-paths/ReadingPathDiscovery.astro";
 import EditorialFormatTabs from "@presentation/features/home/EditorialFormatTabs.astro";
 import CategoryShowcase, { type CategoryBlock } from "@presentation/features/home/CategoryShowcase.astro";
+import DiscoveryPreview from "@presentation/features/discovery/DiscoveryPreview.astro";
+import { getDiscoveryHubs } from "@infrastructure/discovery-hubs";
 
 const site = editorialService.getSiteConfig();
 const [allPublicPosts, categories, tags] = await Promise.all([
@@ -28,7 +30,7 @@ const [allPublicPosts, categories, tags] = await Promise.all([
   editorialService.getTagsWithCounts(false),
 ]);
 
-const readingPaths = await getReadingPaths(allPublicPosts);
+const [readingPaths, discovery] = await Promise.all([getReadingPaths(allPublicPosts), getDiscoveryHubs(allPublicPosts)]);
 
 const featuredSlides = selectFeaturedRotations(allPublicPosts, new Date(), {
   slides: 5,
@@ -328,10 +330,12 @@ const validSlugs = allPublicPosts.map((p) => p.slug);
       </aside>
     </div>
 
+    <DiscoveryPreview themes={discovery.themes} />
+
     <ReadingPathDiscovery paths={readingPaths} />
 
     <!-- Editorial Discovery by Format (Tutorials, Comparisons, Troubleshooting, Guides, Research) -->
-    <EditorialFormatTabs posts={allPublicPosts} site={site} excludeIds={usedInTop} />
+    <EditorialFormatTabs posts={allPublicPosts} site={site} excludeIds={usedInTop} hubs={discovery.formats} />
 
     <!-- Category Editorial Showcases (Varied Rhythms: Asymmetric Spotlight, Dual Columns, 4-Col Strip) -->
     <CategoryShowcase blocks={categoryBlocks} site={site} />

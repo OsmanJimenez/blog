@@ -1,3 +1,4 @@
+import { hubArchive, hubPageCount, resolveDiscoveryHubs } from "@domain/discovery-hubs";
 import { findReadingPathMemberships, resolveReadingPaths, type ReadingPathDefinition } from "@domain/reading-paths";
 import { describe, expect, it } from "vitest";
 import {
@@ -197,5 +198,52 @@ describe("Editorial reading paths", () => {
     expect(() => resolveReadingPaths([{ ...definition, slug: "../bad" }], posts)).toThrow();
     expect(() => resolveReadingPaths([{ ...definition, steps: definition.steps.slice(0, 2) }], posts)).toThrow();
     expect(() => resolveReadingPaths([{ ...definition, steps: [{ label: "Duplicado", postSlug: "uno" }, ...definition.steps] }], posts)).toThrow();
+  });
+});
+
+describe("Discovery hubs", () => {
+  const siteUrl = "https://example.com";
+  const definition = {
+    slug: "front-web",
+    title: "Frontend",
+    description: "Frontend y web",
+    goal: "Entender una interfaz",
+    tagIds: ["astro", "ts"],
+    curatedPostSlugs: ["c", "external", "other"],
+    readingPathSlugs: ["interfaces"],
+  };
+
+  it("resolves only indexable posts matching actual tags or exact editorial type, without duplicate curated items", () => {
+    const posts = [
+      makePost({ id: "a", slug: "a", type: "guide", publishedAt: "2026-04-04T10:00:00Z" }),
+      makePost({ id: "b", slug: "b", type: "guide", tags: [tagTs], publishedAt: "2026-04-03T10:00:00Z" }),
+      makePost({ id: "c", slug: "c", type: "guide", publishedAt: "2026-04-02T10:00:00Z" }),
+      makePost({ id: "other", slug: "other", type: "opinion", tags: [tagSeo] }),
+      makePost({ id: "private", slug: "private", type: "guide", seo: { noindex: true } }),
+      makePost({ id: "external", slug: "external", type: "guide", seo: { canonicalUrl: "https://other.example/article/" } }),
+    ];
+    const result = resolveDiscoveryHubs([definition], posts, siteUrl);
+    const hub = result.themes[0]!;
+    expect(hub.posts.map((p) => p.slug)).toEqual(["a", "b", "c"]);
+    expect(hub.curated.map((p) => p.slug)).toEqual(["c"]);
+    expect(hubArchive(hub).map((p) => p.slug)).toEqual(["a", "b"]);
+    expect(hubPageCount(hub, 1)).toBe(2);
+    expect(result.formats.map((f) => [f.postType, f.posts.length])).toEqual([["guide", 3]]);
+    expect(result.smallFormats.map((f) => [f.type, f.posts.length])).toEqual([["opinion", 1]]);
+  });
+
+  it("does not generate empty or thin hubs, and keeps sparse formats directly discoverable", () => {
+    const post = makePost({ id: "a", slug: "a", type: "tutorial" });
+    const result = resolveDiscoveryHubs([definition], [post], siteUrl);
+    expect(result.themes).toEqual([]);
+    expect(result.formats).toEqual([]);
+    expect(result.smallFormats[0]?.posts).toEqual([post]);
+  });
+
+  it("rejects invalid group configuration and yields stable independent URLs", () => {
+    expect(() => resolveDiscoveryHubs([definition, definition], [], siteUrl)).toThrow();
+    expect(() => resolveDiscoveryHubs([{ ...definition, slug: "../bad" }], [], siteUrl)).toThrow();
+    expect(routes.discoveryHub("tema", "front-web")).toBe("/explorar/tema/front-web/");
+    expect(routes.discoveryHub("formato", "guias", 2)).toBe("/explorar/formato/guias/page/2/");
   });
 });
