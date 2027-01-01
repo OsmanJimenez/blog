@@ -1,0 +1,83 @@
+{
+  "id": "angular-spa-html-inicial-indexabilidad-prerender",
+  "slug": "angular-spa-html-inicial-indexabilidad-prerender",
+  "title": "Angular y buscadores: comprueba el HTML inicial antes de decidir entre CSR, SSR y prerender",
+  "description": "Distingue HTML inicial, DOM renderizado e hidratación en Angular; elige CSR, SSR o prerender y valida contenido, canonical y JSON-LD con pruebas reales.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/frontend.json",
+    "tags/architecture.json",
+    "tags/seo.json",
+    "tags/web-performance.json"
+  ],
+  "type": "guide",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2027-01-01T02:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Una lupa examina una hoja impresa con formas geométricas mientras una lámina translúcida levantada añade otra capa.",
+    "credit": "Ilustración editorial original generada con IA"
+  },
+  "sources": [
+    {
+      "title": "Angular: renderizado híbrido y SSR",
+      "url": "https://angular.dev/guide/ssr"
+    },
+    {
+      "title": "Angular: hidratación",
+      "url": "https://angular.dev/guide/hydration"
+    },
+    {
+      "title": "Angular: servicio Meta",
+      "url": "https://angular.dev/api/platform-browser/Meta"
+    },
+    {
+      "title": "Angular: servicio Title",
+      "url": "https://angular.dev/api/platform-browser/Title"
+    },
+    {
+      "title": "Google Search Central: fundamentos de SEO JavaScript",
+      "url": "https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics"
+    },
+    {
+      "title": "Google Search Central: consolidar URL duplicadas",
+      "url": "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls"
+    },
+    {
+      "title": "Google Search Central: enlaces rastreables",
+      "url": "https://developers.google.com/search/docs/crawling-indexing/links-crawlable"
+    },
+    {
+      "title": "Google Search Central: política de datos estructurados",
+      "url": "https://developers.google.com/search/docs/appearance/structured-data/sd-policies"
+    },
+    {
+      "title": "Google Search Central: funciones generativas de búsqueda",
+      "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+    },
+    {
+      "title": "Google Search Console: inspección de URL",
+      "url": "https://support.google.com/webmasters/answer/9012289/"
+    },
+    {
+      "title": "Schema.org: WebApplication",
+      "url": "https://schema.org/WebApplication"
+    },
+    {
+      "title": "Portafolio público de Osman Jimenez",
+      "url": "https://osmanjimenez.dev/"
+    },
+    {
+      "title": "Store: ficha pública de Hilavero",
+      "url": "https://store.osmanjimenez.dev/fichas/hilavero/"
+    },
+    {
+      "title": "Store: demo web pública de Hilavero",
+      "url": "https://store.osmanjimenez.dev/apps/hilavero/"
+    }
+  ]
+}

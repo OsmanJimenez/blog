@@ -1,0 +1,50 @@
+{
+  "id": "java-string-length-codepoints-grafemas",
+  "slug": "java-string-length-codepoints-grafemas",
+  "title": "Java: String.length(), puntos de código y grafemas al limitar texto",
+  "description": "Compara unidades UTF-16, puntos Unicode, grafemas y bytes UTF-8; prueba límites y recortes sin partir acentos, emojis ni banderas en Java 21.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/api-design.json",
+    "tags/architecture.json",
+    "tags/frontend.json"
+  ],
+  "type": "guide",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2027-01-01T02:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Manos de un tipógrafo unen una pequeña tilde metálica con la pieza de una letra e; al lado, el resultado impreso en relieve.",
+    "credit": "Ilustración editorial original generada con IA"
+  },
+  "sources": [
+    {
+      "title": "Java SE 21: String, length, codePointCount y offsetByCodePoints",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html"
+    },
+    {
+      "title": "Unicode Standard Annex #29: Unicode Text Segmentation",
+      "url": "https://www.unicode.org/reports/tr29/"
+    },
+    {
+      "title": "Java SE 21: BreakIterator y límites de caracteres",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/text/BreakIterator.html"
+    },
+    {
+      "title": "Java SE 21: Pattern y clústeres de grafemas",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/regex/Pattern.html"
+    },
+    {
+      "title": "Java SE 21: Normalizer y formas de normalización",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/text/Normalizer.html"
+    },
+    {
+      "title": "Java SE 21: CharsetEncoder y tratamiento de datos mal formados",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/charset/CharsetEncoder.html"
+    }
+  ]
+}

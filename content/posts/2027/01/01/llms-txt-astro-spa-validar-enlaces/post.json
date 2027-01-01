@@ -1,0 +1,76 @@
+{
+  "id": "llms-txt-astro-spa-validar-enlaces",
+  "slug": "llms-txt-astro-spa-validar-enlaces",
+  "title": "llms.txt v2.1 en Astro y SPA: publícalo y verifica sus enlaces canónicos",
+  "description": "Implementa llms.txt v2.1 en Astro o una SPA, distingue su función de robots.txt y sitemap, y verifica respuestas HTTP y URLs canónicas con pruebas reales.",
+  "author": "authors/editorial-team.json",
+  "category": "categories/software.json",
+  "tags": [
+    "tags/astro.json",
+    "tags/seo.json",
+    "tags/llm.json",
+    "tags/frontend.json",
+    "tags/architecture.json"
+  ],
+  "type": "guide",
+  "content": "./content.md",
+  "status": "published",
+  "publishedAt": "2027-01-01T02:00:00-05:00",
+  "updatedAt": null,
+  "featured": false,
+  "cover": {
+    "src": "./cover.webp",
+    "alt": "Una tarjeta crema con tres orificios, una cinta dorada, dos libros y una carpeta naranja sobre una mesa azul petróleo.",
+    "credit": "Ilustración editorial original generada con IA"
+  },
+  "sources": [
+    {
+      "title": "Jeremy Howard: The /llms.txt file, v2.1",
+      "url": "https://llmstxt.org/"
+    },
+    {
+      "title": "llms.txt: historial de cambios v2 y v2.1",
+      "url": "https://llmstxt.org/changes.html"
+    },
+    {
+      "title": "Google Search Central: optimización para funciones generativas de Search",
+      "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+    },
+    {
+      "title": "Google Search Central: introducción a robots.txt",
+      "url": "https://developers.google.com/search/docs/crawling-indexing/robots/intro"
+    },
+    {
+      "title": "Google Search Central: creación y publicación de sitemaps",
+      "url": "https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap"
+    },
+    {
+      "title": "Google Search Central: URLs canónicas y métodos de canonicalización",
+      "url": "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls"
+    },
+    {
+      "title": "Astro Docs: referencia de importaciones y directorio public",
+      "url": "https://docs.astro.build/en/guides/imports/"
+    },
+    {
+      "title": "Astro Docs: endpoints y generación estática",
+      "url": "https://docs.astro.build/en/guides/endpoints/"
+    },
+    {
+      "title": "Vite Docs: Static Asset Handling, public directory",
+      "url": "https://vite.dev/guide/assets.html#the-public-directory"
+    },
+    {
+      "title": "Google Search Central: JavaScript SEO basics",
+      "url": "https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics"
+    },
+    {
+      "title": "Portafolio: índice llms.txt público comprobado",
+      "url": "https://osmanjimenez.dev/llms.txt"
+    },
+    {
+      "title": "Blog: índice llms.txt público comprobado",
+      "url": "https://blog.osmanjimenez.dev/llms.txt"
+    }
+  ]
+}
